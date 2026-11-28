@@ -2186,6 +2186,66 @@
       { id: 'add-ervilha', nome: 'Ervilha Extra', preco: 2.50 }
     ];
 
+    function alternarSeletorSaborRefriUpsell() {
+      const chk = document.getElementById('checkUpsellRefri');
+      const box = document.getElementById('seletorSaborRefriUpsell');
+      if (chk && box) {
+        box.style.display = chk.checked ? 'block' : 'none';
+      }
+    }
+
+    function renderizarUpsellModal(catId, isModoEvento) {
+      const upsellGroup = document.getElementById('upsellGroup');
+      if (!upsellGroup) return;
+
+      if (catId === 'hotdogs') {
+        upsellGroup.style.display = 'block';
+        const precoDoce = isModoEvento ? '5,00' : '9,00';
+        const valorDoceNum = isModoEvento ? 5.00 : 9.00;
+
+        upsellGroup.innerHTML = `
+          <div style="background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #fde68a; border-radius: 12px; padding: 12px; margin-top: 10px;">
+            <span style="font-size: 12px; font-weight: 900; color: #92400e; text-transform: uppercase; display: block; margin-bottom: 6px;">
+              🔥 Deseja turbinar seu pedido?
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              
+              <!-- TURBINAR COM REFRIGERANTE (COM ESCOLHA DO SABOR) -->
+              <div style="background: #ffffff; border: 1.5px solid #fde68a; border-radius: 8px; padding: 8px 10px;">
+                <label class="check-option" style="cursor: pointer; margin: 0; padding: 0; background: transparent; border: none;">
+                  <input type="checkbox" id="checkUpsellRefri" class="check-upsell" data-nome="Refri Lata 350ml Extra" data-preco="5.00" onchange="alternarSeletorSaborRefriUpsell(); recalcularPrecoModal();">
+                  <span><strong>🥤 Turbinar com + 1 Refri Lata 350ml</strong> • <strong style="color: #15803d;">+ R$ 5,00</strong></span>
+                </label>
+                
+                <div id="seletorSaborRefriUpsell" style="display: none; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fde68a;">
+                  <label style="font-size: 11.5px; font-weight: 800; color: #92400e; display: block; margin-bottom: 3px;">Escolha o refrigerante:</label>
+                  <select id="selectSaborRefriUpsell" class="form-control" style="font-size: 12px; font-weight: 700; padding: 6px 8px; background: #fffbeb;">
+                    <option value="Coca-Cola Original 350ml (Lata)">🔴 Coca-Cola Original 350ml (Lata)</option>
+                    <option value="Coca-Cola Zero 350ml (Lata)">⚫ Coca-Cola Zero 350ml (Lata)</option>
+                    <option value="Suco Del Valle Goiaba 290ml (Lata)">🧃 Suco Del Valle Goiaba 290ml (Lata)</option>
+                    <option value="Suco Del Valle Pêssego 290ml (Lata)">🍑 Suco Del Valle Pêssego 290ml (Lata)</option>
+                    <option value="Refresco Del Valle Limon Tropical 290ml">🍋 Refresco Del Valle Limon Tropical 290ml</option>
+                    <option value="Cerveja Original 350ml (Lata)">🍺 Cerveja Original 350ml (Lata)</option>
+                    <option value="Água Mineral Cristal Gold 510ml">💧 Água Mineral 510ml</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- SOBREMESA COM DESCONTO -->
+              <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; font-size: 12.5px; border-radius: 8px; background: #ffffff; border: 1.5px solid #fde68a;">
+                <input type="checkbox" class="check-upsell" data-nome="Tortinha de Limão no Pote (160ml)" data-preco="${valorDoceNum}" onchange="recalcularPrecoModal()">
+                <span><strong>🍋 + 1 Tortinha de Limão no Pote</strong> • <strong style="color: #15803d;">+ R$ ${precoDoce}</strong></span>
+              </label>
+
+            </div>
+          </div>
+        `;
+      } else {
+        upsellGroup.style.display = 'none';
+        upsellGroup.innerHTML = '';
+      }
+    }
+
     function abrirModalPersonalizacao(item, catId = 'hotdogs') {
       itemSelecionadoTemp = { ...item, catId };
       document.getElementById('modalItemTitle').innerText = item.nome;
@@ -2614,66 +2674,10 @@
         }
       }
 
-      // UPSELL INTELIGENTE (TURBINAR COM REFRI OU SOBREMESA)
-      const upsellGroup = document.getElementById('upsellGroup');
-      if (catId === 'hotdogs') {
-        upsellGroup.style.display = 'block';
-        const precoDoce = isModoEvento ? '5,00' : '9,00';
-        const valorDoceNum = isModoEvento ? 5.00 : 9.00;
-
-        upsellGroup.innerHTML = `
-          <div style="background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #fde68a; border-radius: 12px; padding: 12px; margin-top: 10px;">
-            <span style="font-size: 12px; font-weight: 900; color: #92400e; text-transform: uppercase; display: block; margin-bottom: 6px;">
-              🔥 Deseja turbinar seu pedido?
-            </span>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              
-              <!-- TURBINAR COM REFRIGERANTE (COM ESCOLHA DO SABOR) -->
-              <div style="background: #ffffff; border: 1.5px solid #fde68a; border-radius: 8px; padding: 8px 10px;">
-                <label class="check-option" style="cursor: pointer; margin: 0; padding: 0; background: transparent; border: none;">
-                  <input type="checkbox" id="checkUpsellRefri" class="check-upsell" data-nome="Refri Lata 350ml Extra" data-preco="5.00" onchange="alternarSeletorSaborRefriUpsell(); recalcularPrecoModal();">
-                  <span><strong>🥤 Turbinar com + 1 Refri Lata 350ml</strong> • <strong style="color: #15803d;">+ R$ 5,00</strong></span>
-                </label>
-                
-                <div id="seletorSaborRefriUpsell" style="display: none; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fde68a;">
-                  <label style="font-size: 11.5px; font-weight: 800; color: #92400e; display: block; margin-bottom: 3px;">Escolha o refrigerante:</label>
-                  <select id="selectSaborRefriUpsell" class="form-control" style="font-size: 12px; font-weight: 700; padding: 6px 8px; background: #fffbeb;">
-                    <option value="Coca-Cola Original 350ml (Lata)">🔴 Coca-Cola Original 350ml (Lata)</option>
-                    <option value="Coca-Cola Zero 350ml (Lata)">⚫ Coca-Cola Zero 350ml (Lata)</option>
-                    <option value="Suco Del Valle Goiaba 290ml (Lata)">🧃 Suco Del Valle Goiaba 290ml (Lata)</option>
-                    <option value="Suco Del Valle Pêssego 290ml (Lata)">🍑 Suco Del Valle Pêssego 290ml (Lata)</option>
-                    <option value="Refresco Del Valle Limon Tropical 290ml">🍋 Refresco Del Valle Limon Tropical 290ml</option>
-                    <option value="Cerveja Original 350ml (Lata)">🍺 Cerveja Original 350ml (Lata)</option>
-                    <option value="Água Mineral Cristal Gold 510ml">💧 Água Mineral 510ml</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- SOBREMESA COM DESCONTO -->
-              <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; font-size: 12.5px; border-radius: 8px; background: #ffffff; border: 1.5px solid #fde68a;">
-                <input type="checkbox" class="check-upsell" data-nome="Tortinha de Limão no Pote (160ml)" data-preco="${valorDoceNum}" onchange="recalcularPrecoModal()">
-                <span><strong>🍋 + 1 Tortinha de Limão no Pote</strong> • <strong style="color: #15803d;">+ R$ ${precoDoce}</strong></span>
-              </label>
-
-            </div>
-          </div>
-        `;
-      } else {
-        upsellGroup.style.display = 'none';
-        upsellGroup.innerHTML = '';
-      }
-
+      renderizarUpsellModal(catId, isModoEvento);
       recalcularPrecoModal();
       abrirModal('itemModal');
       dispararPixel('ViewContent', { content_name: item.nome, value: item.preco, currency: 'BRL' });
-    }
-
-    function alternarSeletorSaborRefriUpsell() {
-      const chk = document.getElementById('checkUpsellRefri');
-      const box = document.getElementById('seletorSaborRefriUpsell');
-      if (chk && box) {
-        box.style.display = chk.checked ? 'block' : 'none';
-      }
     }
 
     function confirmarAdicaoItem() {
