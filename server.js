@@ -841,27 +841,21 @@ app.get(['/api/cardapio', '/cardapio'], (req, res) => {
   let categoriasBase = CARDAPIO.categorias;
 
   if (statusLojaCache.modoEvento) {
-    const catDegustacao = {
-      id: "degustacao",
-      nome: "🌭 Monte o seu Combo Degustação (R$ 20,00)",
-      itens: [
-        {
-          id: "combo-degustacao-familia",
-          nome: "Combo Degustação da Família",
-          descricao: "Incluso: 1 Hot Dog à sua escolha (qualquer um do cardápio!) + 1 Bebida em lata à sua escolha + Maioneses artesanais da casa. Adicione a sobremesa Tortinha de Limão por apenas + R$ 5,00!",
-          preco: 20.00,
-          destaque: true,
-          isComboDegustacao: true,
-          isLanche: true,
-          permiteFormato: true
-        }
-      ]
-    };
-
-    // Remove todos os outros combos do cardápio para simplificar 100% no evento presencial
-    const categoriasSemCombos = CARDAPIO.categorias
+    // No modo evento, remove todos os combos e ajusta o cardapio para a Noite de Degustacao
+    categoriasBase = CARDAPIO.categorias
       .filter(cat => cat.id !== 'combos')
       .map(cat => {
+        if (cat.id === 'hotdogs') {
+          return {
+            ...cat,
+            nome: "🌭 Escolha o seu Hot Dog (R$ 20,00 • Bebida em Lata Inclusa)",
+            itens: cat.itens.map(i => ({
+              ...i,
+              preco: 20.00,
+              descricao: i.descricao + " • Incluso no Combo Degustação: 1 Bebida em Lata à sua escolha!"
+            }))
+          };
+        }
         if (cat.id === 'sobremesas') {
           return {
             ...cat,
@@ -869,14 +863,12 @@ app.get(['/api/cardapio', '/cardapio'], (req, res) => {
             itens: cat.itens.filter(i => i.id.includes('limao')).map(i => ({
               ...i,
               preco: 5.00,
-              descricao: "Exclusiva de hoje: Farofinha amanteigada com creme aveludado de limão fresco e raspas verdes no pote de 160ml! (Apenas R$ 5,00!)"
+              descricao: "Farofinha amanteigada com creme aveludado de limão fresco e raspas verdes no pote de 160ml! (Apenas R$ 5,00 hoje!)"
             }))
           };
         }
         return cat;
       });
-
-    categoriasBase = [catDegustacao, ...categoriasSemCombos];
   }
 
   const categoriasOrdenadas = categoriasBase.map(cat => ({
