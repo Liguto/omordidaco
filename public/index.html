@@ -2275,6 +2275,16 @@
 
           </div>
         `;
+
+        const molhosGroup = document.getElementById('molhosCortesiaGroup');
+        if (molhosGroup) { molhosGroup.style.display = 'none'; molhosGroup.innerHTML = ''; }
+
+        // Renderiza o upsell de turbinar no evento e finaliza a abertura do modal
+        renderizarUpsellModal(catId, isModoEvento);
+        recalcularPrecoModal();
+        abrirModal('itemModal');
+        dispararPixel('ViewContent', { content_name: item.nome, value: item.preco, currency: 'BRL' });
+        return;
       }
       // SE FOR COMBO COM MÚLTIPLOS LANCHES (PERSONALIZAÇÃO COMPLETA POR DOG)
       else if (item.lanchesCombo && Array.isArray(item.lanchesCombo) && item.lanchesCombo.length > 0) {
