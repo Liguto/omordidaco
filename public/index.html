@@ -2240,8 +2240,6 @@
       // 1. NO MODO EVENTO (NOITE DE DEGUSTAÇÃO): CADA HOT DOG VEM COM BEBIDA INCLUSA POR R$ 20,00
       if (isModoEvento && (catId === 'hotdogs' || item.isLanche)) {
         formatoGroup.style.display = 'block';
-        if (adicionaisGroup) { adicionaisGroup.style.display = 'none'; adicionaisGroup.innerHTML = ''; }
-        if (retirarGroup) { retirarGroup.style.display = 'none'; retirarGroup.innerHTML = ''; }
         const comboBebidaGroup = document.getElementById('comboBebidaGroup');
         if (comboBebidaGroup) { comboBebidaGroup.style.display = 'none'; comboBebidaGroup.innerHTML = ''; }
 
@@ -2312,6 +2310,53 @@
 
           </div>
         `;
+
+        // Renderiza opções de retirar ingredientes
+        if (retirarGroup) {
+          retirarGroup.style.display = 'block';
+          const ingrs = obterIngredientesDoDog(item.nome);
+          let htmlRet = `
+            <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span>❌ Deseja retirar algo deste dog?</span>
+              <span style="font-size: 11px; font-weight: 700; color: #64748b;">(Opcional)</span>
+            </label>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          `;
+          ingrs.forEach(ing => {
+            htmlRet += `
+              <label class="chip-checkbox">
+                <input type="checkbox" class="check-remover-item" data-item="${ing}">
+                <span>Sem ${ing}</span>
+              </label>
+            `;
+          });
+          htmlRet += `</div>`;
+          retirarGroup.innerHTML = htmlRet;
+        }
+
+        // Renderiza opções de adicionais extras
+        if (adicionaisGroup) {
+          adicionaisGroup.style.display = 'block';
+          let htmlAdic = `
+            <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span>➕ Deseja turbinar com adicionais extras?</span>
+              <span style="font-size: 11px; font-weight: 700; color: #64748b;">(Opcional)</span>
+            </label>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 200px; overflow-y: auto; padding-right: 4px;">
+          `;
+          LISTA_ADICIONAIS_OPCOES.forEach(ad => {
+            htmlAdic += `
+              <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; font-size: 12.5px; border-radius: 8px; background: ${ad.destaque ? '#fef3c7' : '#f8fafc'}; border: 1.5px solid ${ad.destaque ? '#fde68a' : '#e2e8f0'};">
+                <input type="checkbox" class="check-adicional" data-id="${ad.id}" data-nome="${ad.nome}" data-preco="${ad.preco}" onchange="recalcularPrecoModal()">
+                <span>
+                  <strong>+ ${ad.nome}</strong> • <strong style="color: #15803d;">+ R$ ${ad.preco.toFixed(2).replace('.', ',')}</strong>
+                </span>
+              </label>
+            `;
+          });
+          htmlAdic += `</div>`;
+          adicionaisGroup.innerHTML = htmlAdic;
+        }
 
         const molhosGroup = document.getElementById('molhosCortesiaGroup');
         if (molhosGroup) { molhosGroup.style.display = 'none'; molhosGroup.innerHTML = ''; }
@@ -2675,10 +2720,30 @@
         obs.push(`🥤 Bebida Inclusa: ${bebidaEscolhida}`);
         obs.push(`🌿 Maioneses: ${molhoEscolhido}`);
 
+        // Retiradas
+        const retiradas = [];
+        document.querySelectorAll('.check-remover-item:checked').forEach(chk => {
+          retiradas.push(`Sem ${chk.dataset.item}`);
+        });
+        if (retiradas.length > 0) {
+          obs.push(`❌ ${retiradas.join(', ')}`);
+        }
+
+        // Adicionais Extras
+        const adicionaisEscolhidos = [];
+        document.querySelectorAll('.check-adicional:checked').forEach(chk => {
+          const pAdd = Number(chk.dataset.preco) || 0;
+          precoFinal += pAdd;
+          adicionaisEscolhidos.push(`+ ${chk.dataset.nome} (+ R$ ${pAdd.toFixed(2).replace('.', ',')})`);
+        });
+        if (adicionaisEscolhidos.length > 0) {
+          obs.push(`➕ ${adicionaisEscolhidos.join(', ')}`);
+        }
+
         // Sobremesa
         document.querySelectorAll('.check-upsell:checked').forEach(chk => {
-          obs.push(`🍰 Sobremesa: ${chk.dataset.nome} (+ R$ ${chk.dataset.preco})`);
-          precoFinal += Number(chk.dataset.preco) || 0;
+          obs.push(`🍰 Sobremesa: ${chk.dataset.nome} (+ R$ 5,00)`);
+          precoFinal += 5.00;
         });
 
         const obsTexto = document.getElementById('itemObs') ? document.getElementById('itemObs').value.trim() : '';
