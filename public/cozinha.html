@@ -820,6 +820,11 @@
         ⚙️ Ferramentas
       </button>
 
+      <!-- BOTÃO FULLSCREEN / TELA CHEIA (NOTEBOOK KDS) -->
+      <button class="btn-top" id="btnFullscreen" onclick="alternarTelaCheia()" style="background: #475569; color: #ffffff; display: inline-flex; align-items: center; gap: 6px;" title="Alternar modo Tela Cheia (F11 / Ideal para o Notebook da Cozinha)">
+        <span id="iconeFullscreen">⛶</span> <span id="textoFullscreen">Tela Cheia</span>
+      </button>
+
       <button class="btn-top" style="background: #1e293b; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.15);" onclick="bloquearPainelPin()" title="Bloquear painel com PIN de segurança">
         🔒 Bloquear
       </button>
@@ -3357,6 +3362,55 @@
         label.innerText = 'Degustação: OFF';
       }
     }
+
+    // CONTROLE DE TELA CHEIA (FULLSCREEN KDS)
+    function alternarTelaCheia() {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const el = document.documentElement;
+        if (el.requestFullscreen) {
+          el.requestFullscreen().catch(e => console.warn(e));
+        } else if (el.webkitRequestFullscreen) {
+          el.webkitRequestFullscreen();
+        } else if (el.msRequestFullscreen) {
+          el.msRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(e => console.warn(e));
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+          document.msExitFullscreen();
+        }
+      }
+    }
+
+    function atualizarIconeFullscreen() {
+      const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const icone = document.getElementById('iconeFullscreen');
+      const texto = document.getElementById('textoFullscreen');
+      const btn = document.getElementById('btnFullscreen');
+      if (isFull) {
+        if (icone) icone.innerText = '🗗';
+        if (texto) texto.innerText = 'Sair Tela Cheia';
+        if (btn) {
+          btn.style.background = '#6366f1';
+          btn.style.color = '#ffffff';
+          btn.style.boxShadow = '0 0 10px rgba(99, 102, 241, 0.5)';
+        }
+      } else {
+        if (icone) icone.innerText = '⛶';
+        if (texto) texto.innerText = 'Tela Cheia';
+        if (btn) {
+          btn.style.background = '#475569';
+          btn.style.color = '#ffffff';
+          btn.style.boxShadow = 'none';
+        }
+      }
+    }
+
+    document.addEventListener('fullscreenchange', atualizarIconeFullscreen);
+    document.addEventListener('webkitfullscreenchange', atualizarIconeFullscreen);
 
     async function definirStatusLoja(novoStatus) {
       atualizarBotoesStatusLoja(novoStatus);
