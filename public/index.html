@@ -1378,7 +1378,7 @@
           </span>
         </div>
         <div style="display: flex; gap: 6px;">
-          <input type="text" id="inputCupomDesconto" placeholder="Código do cupom" maxlength="20" style="flex: 1; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--card-border); font-size: 13px; font-weight: 800; text-transform: uppercase;">
+          <input type="text" id="inputCupomDesconto" placeholder="Código do cupom" maxlength="20" onkeydown="if(event.key==='Enter'){event.preventDefault(); aplicarCupomDesconto();}" style="flex: 1; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--card-border); font-size: 13px; font-weight: 800; text-transform: uppercase;">
           <button type="button" id="btnAplicarCupom" onclick="aplicarCupomDesconto()" style="background: #0f172a; color: #ffffff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 850; font-size: 12.5px; cursor: pointer; transition: all 0.2s;">
             Aplicar
           </button>
@@ -3205,23 +3205,6 @@
 
     let cupomAplicado = null; // { codigo: 'INAUGURA10', percentual: 10 }
 
-    function ativarCupomRapido(codigo = 'INAUGURA10') {
-      try {
-        navigator.clipboard.writeText(codigo);
-      } catch(e) {}
-      cupomAplicado = { codigo: codigo.toUpperCase(), percentual: 10 };
-      const input = document.getElementById('inputCupomDesconto');
-      if (input) input.value = codigo;
-      const btn = document.getElementById('btnCopiarCupom');
-      if (btn) {
-        btn.innerText = '✓ Copiado & Ativo!';
-        btn.style.background = '#22c55e';
-        btn.style.color = '#ffffff';
-      }
-      mostrarToastAviso(`🎁 Cupom ${codigo} ativado com sucesso! (10% OFF no checkout)`, 'sucesso');
-      recalcularTotaisCarrinho();
-    }
-
     function aplicarCupomDesconto() {
       const input = document.getElementById('inputCupomDesconto');
       const msg = document.getElementById('msgCupomDesconto');
@@ -3247,7 +3230,9 @@
           msg.style.color = '#15803d';
           msg.innerText = `✓ Cupom ${codigo} aplicado com sucesso! (10% de desconto)`;
         }
-        mostrarToastAviso(`🎉 Cupom ${codigo} aplicado: 10% de desconto!`, 'sucesso');
+        if (typeof mostrarToast === 'function') {
+          mostrarToast(`🎉 Cupom ${codigo} aplicado: 10% de desconto!`);
+        }
       } else {
         cupomAplicado = null;
         if (msg) {
