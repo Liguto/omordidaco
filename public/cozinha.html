@@ -793,8 +793,8 @@
       </div>
 
       <!-- BOTÃO TOGGLE: MODO DEGUSTAÇÃO FAMÍLIA -->
-      <button type="button" id="btnToggleModoEvento" onclick="alternarModoEvento()" title="Alternar Modo Noite de Degustação da Família" style="background: #ea1d2c; border: 1.5px solid #fbbf24; color: #ffffff; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s; box-shadow: 0 0 10px rgba(234, 29, 44, 0.4);">
-        <span>🎉</span> <span id="labelModoEvento">Degustação: LIGADO</span>
+      <button type="button" id="btnToggleModoEvento" onclick="alternarModoEvento()" title="Alternar Modo Noite de Degustação da Família" style="background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2); color: #94a3b8; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s;">
+        <span>🎉</span> <span id="labelModoEvento">Degustação: OFF</span>
       </button>
 
       <div id="statusSincronizacao" style="display: flex; align-items: center; gap: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #4ade80; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 800;">
@@ -3310,7 +3310,7 @@
       } catch (e) {}
     }
 
-    let modoEventoAtivo = true;
+    let modoEventoAtivo = false;
 
     // GERENCIAMENTO OPERACIONAL DO STATUS DA LOJA (ABERTA / PAUSADA / FECHADA)
     async function carregarStatusLoja() {
