@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "CLI-1795994963572-891",
+    "nome": "Nathia Marrafon",
+    "telefone": "0800 705 2030 (PIN/Ramal: 49979885)",
+    "endereco": "R. Hermantino Coelho, nº 743 - Apto 301 Bloco 4",
+    "bairro": "Mansões Santo Antônio - Campinas (CEP 13087500)",
+    "totalPedidos": 1,
+    "totalGasto": 79.36,
+    "primeiroPedido": "29/11/2026, 18:21:37",
+    "ultimoPedido": "29/11/2026, 18:21:37"
+  }
+]
