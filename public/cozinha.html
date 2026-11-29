@@ -2369,6 +2369,13 @@
 
               <div class="order-time-large" style="font-size: 13.5px; font-weight: 700; color: #64748b; margin-top: 6px;">⏰ ${p.dataHora}</div>
               <div style="font-size: 22px; font-weight: 950; color: ${isIFood ? '#dc2626' : (is99Food ? '#d97706' : '#15803d')}; margin-top: 4px;">R$ ${Number(p.total || 0).toFixed(2).replace('.', ',')}</div>
+              ${p.desconto && p.desconto > 0 ? `
+                <div style="margin-top: 4px;">
+                  <span style="background: #dcfce7; border: 1.5px solid #86efac; color: #15803d; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px;">
+                    🎟️ Cupom ${p.cupom || '10% OFF'}: - R$ ${Number(p.desconto).toFixed(2).replace('.', ',')}
+                  </span>
+                </div>
+              ` : ''}
             </div>
 
             <div class="client-info" style="border-left: 5px solid ${isRetirada ? '#86198f' : (isIFood ? '#ea1d2c' : (is99Food ? '#f59e0b' : '#0f172a'))}; padding: 10px 12px; margin-bottom: 12px; background: ${isRetirada ? '#fdf4ff' : (isIFood ? '#fff8f8' : (is99Food ? '#fffdf7' : '#f8fafc'))}; border-radius: 0 8px 8px 0;">
@@ -3248,6 +3255,12 @@
             <span>Subtotal:</span>
             <span>R$ ${(Number(p.subtotal) || 0).toFixed(2).replace('.', ',')}</span>
           </div>
+          ${p.desconto && p.desconto > 0 ? `
+            <div style="display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 900; color: #000000;">
+              <span>Desconto (${p.cupom || '10% OFF'}):</span>
+              <span>- R$ ${Number(p.desconto).toFixed(2).replace('.', ',')}</span>
+            </div>
+          ` : ''}
           <div style="display: flex; justify-content: space-between; font-size: 9.5pt;">
             <span>Taxa Entrega:</span>
             <span>${(isRetirada) ? 'Grátis (Balcão)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ',')}</span>

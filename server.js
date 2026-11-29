@@ -1043,7 +1043,7 @@ app.post(['/api/pedidos', '/pedidos'], async (req, res) => {
   }
   try {
     const body = req.body || {};
-    const { cliente, itens, entrega, pagamento, observacoes, subtotal, taxaEntrega, total, acompanharWhatsapp } = body;
+    const { cliente, itens, entrega, pagamento, observacoes, subtotal, taxaEntrega, total, acompanharWhatsapp, desconto, cupom } = body;
 
     if (!cliente || !cliente.nome || !cliente.telefone || !itens || itens.length === 0) {
       return res.status(400).json({ error: 'Dados incompletos do pedido.' });
@@ -1066,6 +1066,8 @@ app.post(['/api/pedidos', '/pedidos'], async (req, res) => {
       pagamento: pagamento || 'A Combinar na Entrega',
       observacoes: observacoes || '',
       subtotal: Number(subtotal) || 0,
+      desconto: Number(desconto) || 0,
+      cupom: cupom || null,
       taxaEntrega: Number(taxaEntrega) || 0,
       total: Number(total) || 0
     };
