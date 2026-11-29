@@ -1,1 +1,40 @@
-[]
+[
+  {
+    "id": "ifood_59db0749-5558-4e4f-a216-44bbf6d30f3c",
+    "ifoodOrderId": "59db0749-5558-4e4f-a216-44bbf6d30f3c",
+    "origem": "iFood",
+    "numero": "8225",
+    "cliente": {
+      "nome": "Nathia Marrafon",
+      "telefone": "0800 705 2030 (PIN/Ramal: 49979885)"
+    },
+    "entrega": {
+      "endereco": "R. Hermantino Coelho, nº 743 - Apto 301 Bloco 4",
+      "bairro": "Mansões Santo Antônio - Campinas (CEP 13087500)",
+      "referencia": "🛵 Entrega Parceira iFood (Motoboy da plataforma busca no local) | Ref: Ed Spazio Copenhagen"
+    },
+    "itens": [
+      {
+        "nome": "Mordidaço Bacon",
+        "quantidade": 1,
+        "preco": 33.9,
+        "formato": "Tradicional de Rua (No Pão Bambini 70g) + 1x Molho Verde +  1x Molho Azeitona + Sem Ervilha",
+        "observacoes": ""
+      },
+      {
+        "nome": "Mordidaço em Dobro",
+        "quantidade": 1,
+        "preco": 28.9,
+        "formato": "Tradicional de Rua (No Pão Bambini 70g) + 1x Molho Verde +  1x Molho Azeitona",
+        "observacoes": ""
+      }
+    ],
+    "subtotal": 62.8,
+    "taxaEntrega": 24.99,
+    "total": 79.36,
+    "pagamento": "CREDIT (Pagar na Entrega)",
+    "status": "Entregue",
+    "dataHora": "29/11/2026, 18:21:37",
+    "statusAtualizadoEm": 1795989264877
+  }
+]

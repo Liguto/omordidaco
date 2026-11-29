@@ -543,8 +543,8 @@ function iniciarRadarIFood({ onNovoPedido, onAtualizacaoStatus }) {
   // Executa imediatamente a primeira vez
   rodarCiclo();
 
-  // Mantém loop ativo a cada 20 segundos
-  intervalRadar = setInterval(rodarCiclo, 20000);
+  // Mantém loop ativo a cada 10 segundos (radar rápido)
+  intervalRadar = setInterval(rodarCiclo, 10000);
 }
 
 module.exports = {
