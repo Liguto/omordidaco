@@ -616,7 +616,7 @@ const CARDAPIO = {
           permiteFormato: true,
           destaque: false,
           isLanche: true,
-          imagem: "assets/produtos/dog_classico.jpg"
+          imagem: "assets/produtos/combo_solo_classico.jpg"
         },
         {
           id: "combo-solo-campeao",
@@ -627,7 +627,7 @@ const CARDAPIO = {
           permiteFormato: true,
           destaque: true,
           isLanche: true,
-          imagem: "assets/produtos/dog_em_dobro.jpg"
+          imagem: "assets/produtos/combo_solo_campeao.jpg"
         },
         {
           id: "combo-completo-sobremesa",
@@ -638,7 +638,7 @@ const CARDAPIO = {
           permiteFormato: true,
           destaque: true,
           isLanche: true,
-          imagem: "assets/produtos/dog_em_dobro.jpg"
+          imagem: "assets/produtos/combo_completo_sobremesa.jpg"
         },
         {
           id: "combo-solo-tudao",
@@ -649,7 +649,7 @@ const CARDAPIO = {
           permiteFormato: true,
           destaque: false,
           isLanche: true,
-          imagem: "assets/produtos/dog_tudao.jpg"
+          imagem: "assets/produtos/combo_solo_tudao.jpg"
         },
         {
           id: "combo-casal",
@@ -664,7 +664,7 @@ const CARDAPIO = {
           ],
           destaque: true,
           isLanche: true,
-          imagem: "assets/produtos/dog_em_dobro.jpg"
+          imagem: "assets/produtos/combo_casal.jpg"
         },
         {
           id: "combo-familia-mordidaco",
@@ -681,7 +681,7 @@ const CARDAPIO = {
           ],
           destaque: false,
           isLanche: true,
-          imagem: "assets/produtos/dog_em_dobro.jpg"
+          imagem: "assets/produtos/combo_familia.jpg"
         },
         {
           id: "combo-casal-vip",
