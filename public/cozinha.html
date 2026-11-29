@@ -705,19 +705,20 @@
         position: static !important; /* Altura exata pelo fluxo real */
         box-sizing: border-box !important;
         width: 100% !important;
-        max-width: 58mm !important;
+        max-width: 48mm !important; /* Limite exato da área de impressão física de cabeçotes 58mm (48mm) */
         margin: 0 !important;
-        padding: 2mm 2mm 4mm 4.5mm !important; /* Margem esquerda de 4.5mm elimina cortes da cabeça térmica e rolete */
+        padding: 2mm 2.5mm 4mm 3.5mm !important; /* Margem esquerda de 3.5mm e direita de 2.5mm protege contra cortes bilaterais */
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
         font-family: Arial, Helvetica, sans-serif !important;
-        font-size: 10pt !important;
+        font-size: 9.5pt !important;
         font-weight: 800 !important;
-        line-height: 1.35 !important;
+        line-height: 1.32 !important;
         color: #000000 !important;
         background: #ffffff !important;
+        overflow: hidden !important;
       }
 
       #printReceipt * {
@@ -3199,33 +3200,33 @@
           const subtotalItem = Number(i.preco || 0).toFixed(2).replace('.', ',');
 
           itensClienteHtml += `
-            <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 3px; margin-bottom: 4px;">
-              <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 11pt;">
-                <span>• ${qtd}x ${nomeLimpo}</span>
-                <span>R$ ${subtotalItem}</span>
+            <div style="border-bottom: 1px dashed #000000; padding-bottom: 3px; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 10pt; gap: 4px;">
+                <span style="max-width: 68%; word-break: break-word;">• ${qtd}x ${nomeLimpo}</span>
+                <span style="white-space: nowrap;">R$ ${subtotalItem}</span>
               </div>
-              ${i.formato ? `<div style="font-size: 9pt; color: #333; margin-left: 2mm;">${i.formato}</div>` : ''}
-              ${i.observacoes ? `<div style="font-size: 9pt; color: #444; margin-left: 2mm; font-style: italic;">${i.observacoes}</div>` : ''}
+              ${i.formato ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm;">${i.formato}</div>` : ''}
+              ${i.observacoes ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm; font-style: italic;">${i.observacoes}</div>` : ''}
             </div>
           `;
         });
 
         return `
-          <div style="height: 4mm;"></div>
+          <div style="height: 3mm;"></div>
           <div class="ticket-center" style="margin-bottom: 3px;">
             <img src="assets/logo_carimbo_termica.jpg" class="ticket-logo" alt="O Mordidaço">
           </div>
           <div class="ticket-center ticket-large ticket-bold">O MORDIDAÇO</div>
           <div class="ticket-center" style="font-size: 8.5pt;">Hot-Dogueria Artesanal • Campinas/SP</div>
           <div class="ticket-divider"></div>
-          <div class="ticket-center" style="font-size: 13pt; font-weight: 950;">RECIBO DO CLIENTE / SACOLA</div>
+          <div class="ticket-center" style="font-size: 12pt; font-weight: 950;">RECIBO DO CLIENTE / SACOLA</div>
           <div class="ticket-center" style="font-size: 11pt; font-weight: 900;">PEDIDO #${p.numero}</div>
           <div class="ticket-center" style="font-size: 8.5pt;">${p.dataHora}</div>
           ${p.origem ? `<div class="ticket-center" style="font-size: 9pt; font-weight: bold;">CANAL: ${p.origem.toUpperCase()}</div>` : ''}
           <div class="ticket-divider"></div>
 
-          <div><span class="ticket-bold" style="font-size: 10.5pt;">CLIENTE:</span> <strong style="font-size: 11.5pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
-          <div><span class="ticket-bold" style="font-size: 10pt;">TEL/ZAP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
+          <div><span class="ticket-bold" style="font-size: 10pt;">CLIENTE:</span> <strong style="font-size: 11pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
+          <div><span class="ticket-bold" style="font-size: 9.5pt;">TEL/ZAP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
           ${isRetirada ? `
             <div><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO</div>
             <div><span class="ticket-bold">LOCAL:</span> O Mordidaço (Jardim Tamoio)</div>
@@ -3236,15 +3237,21 @@
           `}
 
           <div class="ticket-double-divider"></div>
-          <div class="ticket-bold" style="font-size: 11pt; text-align: center;">RESUMO DO PEDIDO:</div>
+          <div class="ticket-bold" style="font-size: 10.5pt; text-align: center;">RESUMO DO PEDIDO:</div>
           <div class="ticket-divider"></div>
 
           ${itensClienteHtml}
 
           <div class="ticket-divider"></div>
-          <div style="font-size: 9.5pt;">Subtotal: R$ ${(Number(p.subtotal) || 0).toFixed(2).replace('.', ',')}</div>
-          <div style="font-size: 9.5pt;">Taxa Entrega: ${(isRetirada) ? 'R$ 0,00 (Grátis - Retirada)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ',')}</div>
-          <div class="ticket-large ticket-bold ticket-right" style="margin-top: 3px; font-size: 12pt;">
+          <div style="display: flex; justify-content: space-between; font-size: 9.5pt;">
+            <span>Subtotal:</span>
+            <span>R$ ${(Number(p.subtotal) || 0).toFixed(2).replace('.', ',')}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 9.5pt;">
+            <span>Taxa Entrega:</span>
+            <span>${(isRetirada) ? 'Grátis (Balcão)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ',')}</span>
+          </div>
+          <div class="ticket-bold ticket-right" style="margin-top: 3px; font-size: 12pt; padding-right: 1mm;">
             TOTAL: R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
           </div>
           <div class="ticket-double-divider"></div>
