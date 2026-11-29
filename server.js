@@ -1501,6 +1501,17 @@ app.get(['/api/ifood/logs', '/ifood/logs'], (req, res) => {
   });
 });
 
+// Rastreamento em Tempo Real do Motoboy no iFood (ETA & Localização GPS)
+app.get(['/api/ifood/orders/:id/tracking', '/ifood/orders/:id/tracking'], async (req, res) => {
+  try {
+    const { id } = req.params;
+    const tracking = await integracaoIFood.buscarTrackingMotoboyIFood(id);
+    res.json(tracking);
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Simular Pedido de Teste do iFood (Para testes rápidos de KDS e Impressora)
 app.post(['/api/ifood/simular-teste', '/ifood/simular-teste'], (req, res) => {
   recarregarPedidosDoDisco();

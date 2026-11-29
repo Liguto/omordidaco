@@ -239,6 +239,31 @@ async function despacharPedidoNoIFood(orderId) {
 }
 
 /**
+ * Consulta o rastreamento em tempo real do motoboy no iFood (ETA e GPS)
+ */
+async function buscarTrackingMotoboyIFood(orderId) {
+  const token = await obterTokenAcesso();
+  try {
+    const cleanId = String(orderId).replace(/^ifood_/, '');
+    const res = await fetch(`${BASE_URL_ORDER}/orders/${cleanId}/tracking`, {
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    if (!res.ok) {
+      if (res.status === 404) return { success: false, mensagem: 'Motoboy ainda não alocado pelo iFood ou entrega própria da loja.' };
+      throw new Error(`Status ${res.status}`);
+    }
+
+    const data = await res.json();
+    return { success: true, tracking: data };
+  } catch (err) {
+    return { success: false, erro: err.message };
+  }
+}
+
+/**
  * Consulta motivos de cancelamento disponíveis para um pedido no iFood
  */
 async function obterMotivosCancelamento(orderId) {
@@ -613,6 +638,7 @@ module.exports = {
   obterMotivosCancelamento,
   cancelarPedidoIFood,
   converterPedidoIFoodParaInterno,
+  buscarTrackingMotoboyIFood,
   iniciarRadarIFood,
   obterLogs,
   registrarLog
