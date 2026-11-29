@@ -671,7 +671,7 @@
     }
 
     @page {
-      size: 58mm auto; /* Formato contínuo de bobina */
+      size: auto;
       margin: 0mm;      /* Sem margens de folha A4 */
     }
 
@@ -680,7 +680,8 @@
         color: #000000 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-        text-shadow: 0 0 0.4px #000000 !important; /* Força queima dupla no cabeçote térmico para preto ultra-escuro */
+        text-shadow: 0 0 0.35px #000000 !important; /* Força queima dupla no cabeçote térmico para preto ultra-escuro */
+        box-sizing: border-box !important;
       }
 
       /* Oculta tudo que não for a comanda física para eliminar a 2ª página em branco */
@@ -689,8 +690,8 @@
       }
 
       html, body {
-        width: 58mm !important;
-        max-width: 58mm !important;
+        width: 100% !important;
+        max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
@@ -705,9 +706,9 @@
         position: static !important; /* Altura exata pelo fluxo real */
         box-sizing: border-box !important;
         width: 100% !important;
-        max-width: 48mm !important; /* Limite exato da área de impressão física de cabeçotes 58mm (48mm) */
-        margin: 0 !important;
-        padding: 2mm 2.5mm 4mm 3.5mm !important; /* Margem esquerda de 3.5mm e direita de 2.5mm protege contra cortes bilaterais */
+        max-width: 53mm !important;
+        margin: 0 auto !important; /* Centralização automática no centro da bobina */
+        padding: 2mm 3mm 4mm 4mm !important; /* Margens balanceadas: 4mm esquerda e 3mm direita impedem cortes em ambos os lados */
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         page-break-after: avoid !important;
@@ -715,10 +716,10 @@
         font-family: Arial, Helvetica, sans-serif !important;
         font-size: 9.5pt !important;
         font-weight: 800 !important;
-        line-height: 1.32 !important;
+        line-height: 1.35 !important;
         color: #000000 !important;
         background: #ffffff !important;
-        overflow: hidden !important;
+        word-break: break-word !important;
       }
 
       #printReceipt * {
