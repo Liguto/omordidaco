@@ -309,9 +309,64 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
 
   // Itens do pedido
   const itensFormatados = (ifoodOrder.items || []).map(item => {
-    let formatoExtra = '';
-    if (Array.isArray(item.options) && item.options.length > 0) {
-      formatoExtra = item.options.map(opt => `${opt.quantity > 1 ? opt.quantity + 'x ' : ''}${opt.name}`).join(' + ');
+    let formatoFinal = '';
+    const retiradas = [];
+    const adicionais = [];
+    const molhos = [];
+    const bebidas = [];
+    const outros = [];
+
+    const opcoes = Array.isArray(item.options) ? item.options : (Array.isArray(item.subItems) ? item.subItems : []);
+    opcoes.forEach(opt => {
+      const nomeOpt = (opt.name || '').trim();
+      const groupOpt = (opt.groupName || opt.category || '').toLowerCase();
+      const nLower = nomeOpt.toLowerCase();
+
+      // 1. Formato (No Pão vs No Prato)
+      if (nLower.includes('prato') || nLower.includes('marmita') || (groupOpt.includes('formato') && nLower.includes('prato'))) {
+        formatoFinal = 'No Prato (Sem Pão)';
+      } else if (nLower.includes('pão') || nLower.includes('pao') || nLower.includes('tradicional') || (groupOpt.includes('formato') && (nLower.includes('pão') || nLower.includes('pao')))) {
+        if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
+      }
+      // 2. Retiradas (Sem ...)
+      else if (nLower.startsWith('sem ') || nLower.includes('retirar') || nLower.includes('remover') || groupOpt.includes('retirar') || groupOpt.includes('remover')) {
+        let rNome = nomeOpt;
+        if (!/^sem\s/i.test(rNome)) rNome = 'Sem ' + rNome;
+        retiradas.push(`❌ ${rNome}`);
+      }
+      // 3. Adicionais extras
+      else if (
+        nLower.includes('extra') || nLower.includes('adicional') || nLower.includes('dobro') ||
+        groupOpt.includes('adicional') || groupOpt.includes('extra') ||
+        (Number(opt.unitPrice || opt.price || 0) > 0)
+      ) {
+        const qtdStr = opt.quantity && opt.quantity > 1 ? `${opt.quantity}x ` : '';
+        adicionais.push(`➕ + ${qtdStr}${nomeOpt}`);
+      }
+      // 4. Molhos cortesia / especiais
+      else if (nLower.includes('molho') || nLower.includes('maionese') || nLower.includes('ervas') || nLower.includes('azeitona') || groupOpt.includes('molho')) {
+        molhos.push(`🌿 Molhos: ${nomeOpt}`);
+      }
+      // 5. Bebidas inclusas
+      else if (nLower.includes('coca') || nLower.includes('guaraná') || nLower.includes('guarana') || nLower.includes('del valle') || nLower.includes('água') || nLower.includes('cerveja') || nLower.includes('lata') || groupOpt.includes('bebida') || groupOpt.includes('refri')) {
+        bebidas.push(`🥤 Bebida: ${nomeOpt}`);
+      } else {
+        outros.push(nomeOpt);
+      }
+    });
+
+    if (!formatoFinal) {
+      formatoFinal = 'Tradicional no Pão';
+    }
+
+    const obsPartes = [];
+    if (retiradas.length > 0) obsPartes.push(retiradas.join(', '));
+    if (adicionais.length > 0) obsPartes.push(adicionais.join(' | '));
+    if (molhos.length > 0) obsPartes.push(molhos.join(' | '));
+    if (bebidas.length > 0) obsPartes.push(bebidas.join(' | '));
+    if (outros.length > 0) obsPartes.push(outros.join(' | '));
+    if (item.observations && item.observations.trim()) {
+      obsPartes.push(`Obs: ${item.observations.trim()}`);
     }
 
     let nomeFinal = item.name;
@@ -329,8 +384,8 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
       nome: nomeFinal,
       quantidade: item.quantity || 1,
       preco: Number(item.totalPrice || (item.unitPrice * (item.quantity || 1))) || 0,
-      formato: formatoExtra || 'Tradicional',
-      observacoes: item.observations || ''
+      formato: formatoFinal,
+      observacoes: obsPartes.join(' | ')
     };
   });
 

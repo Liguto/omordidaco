@@ -170,19 +170,60 @@ function converterPedido99ParaInterno(rawOrder) {
   // Converte itens e adicionais
   const itensFormatados = (order99.order_items || rawOrder.order_items || []).map(item => {
     let precoUnit = (item.total_price || item.sku_price || 0) / 100;
-    let adicionaisStr = '';
 
-    if (item.sub_item_list && item.sub_item_list.length > 0) {
-      adicionaisStr = item.sub_item_list.map(s => s.name || s.app_item_id).join(', ');
+    let formatoFinal = '';
+    const retiradas = [];
+    const adicionais = [];
+    const molhos = [];
+    const bebidas = [];
+    const outros = [];
+
+    const subItens = Array.isArray(item.sub_item_list) ? item.sub_item_list : [];
+    subItens.forEach(opt => {
+      const nomeOpt = (opt.name || opt.app_item_id || '').trim();
+      const nLower = nomeOpt.toLowerCase();
+
+      if (nLower.includes('prato') || nLower.includes('marmita')) {
+        formatoFinal = 'No Prato (Sem Pão)';
+      } else if (nLower.includes('pão') || nLower.includes('pao') || nLower.includes('tradicional')) {
+        if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
+      } else if (nLower.startsWith('sem ') || nLower.includes('retirar') || nLower.includes('remover')) {
+        let rNome = nomeOpt;
+        if (!/^sem\s/i.test(rNome)) rNome = 'Sem ' + rNome;
+        retiradas.push(`❌ ${rNome}`);
+      } else if (nLower.includes('extra') || nLower.includes('adicional') || nLower.includes('dobro') || (Number(opt.price || 0) > 0)) {
+        const qtdStr = opt.amount && opt.amount > 1 ? `${opt.amount}x ` : '';
+        adicionais.push(`➕ + ${qtdStr}${nomeOpt}`);
+      } else if (nLower.includes('molho') || nLower.includes('maionese') || nLower.includes('verde') || nLower.includes('azeitona')) {
+        molhos.push(`🌿 Molhos: ${nomeOpt}`);
+      } else if (nLower.includes('coca') || nLower.includes('guaraná') || nLower.includes('guarana') || nLower.includes('del valle') || nLower.includes('água') || nLower.includes('cerveja') || nLower.includes('lata')) {
+        bebidas.push(`🥤 Bebida: ${nomeOpt}`);
+      } else {
+        outros.push(nomeOpt);
+      }
+    });
+
+    if (!formatoFinal) {
+      formatoFinal = 'Tradicional no Pão';
+    }
+
+    const obsPartes = [];
+    if (retiradas.length > 0) obsPartes.push(retiradas.join(', '));
+    if (adicionais.length > 0) obsPartes.push(adicionais.join(' | '));
+    if (molhos.length > 0) obsPartes.push(molhos.join(' | '));
+    if (bebidas.length > 0) obsPartes.push(bebidas.join(' | '));
+    if (outros.length > 0) obsPartes.push(outros.join(' | '));
+    if (item.remark && item.remark.trim()) {
+      obsPartes.push(`Obs: ${item.remark.trim()}`);
     }
 
     return {
       id: item.app_item_id || '99_item',
       nome: item.name || 'Cachorro Quente 99Food',
-      formato: adicionaisStr ? `Opções: ${adicionaisStr}` : 'Tradicional no Pão',
+      formato: formatoFinal,
       preco: precoUnit,
       quantidade: item.amount || 1,
-      observacoes: item.remark || ''
+      observacoes: obsPartes.join(' | ')
     };
   });
 
