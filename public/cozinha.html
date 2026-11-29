@@ -704,9 +704,9 @@
         break-inside: avoid !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
-        font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
-        font-size: 9pt;
-        line-height: 1.25;
+        font-family: 'JetBrains Mono', 'Courier New', Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.3;
         color: #000000;
         background: #ffffff;
       }
@@ -1975,7 +1975,7 @@
       `;
     }
 
-    // Quebra de observações com delimitador |
+    // Quebra de observações com delimitador | e badges de alto contraste para cozinha
     function formatarObservacoesHtml(obsStr) {
       if (!obsStr || typeof obsStr !== 'string') return '';
       const obs = obsStr.trim();
@@ -1984,26 +1984,52 @@
       const partes = obs.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
       if (partes.length === 0) return '';
 
-      if (partes.length === 1) {
-        return `
-          <div style="background: #fee2e2; border-left: 4px solid #ef4444; padding: 5px 9px; border-radius: 6px; margin: 4px 0 0 32px; color: #991b1b; font-size: 12.5px; font-weight: 800; line-height: 1.35;">
-            ⚠️ OBS: ${partes[0]}
-          </div>
-        `;
-      }
-
       return `
-        <div style="background: #fee2e2; border-left: 4px solid #ef4444; padding: 7px 10px; border-radius: 6px; margin: 6px 0 0 28px; color: #991b1b; font-size: 12.5px; font-weight: 800; line-height: 1.45;">
-          <div style="font-weight: 950; margin-bottom: 4px; display: flex; align-items: center; gap: 5px;">
-            <span>⚠️ OBSERVAÇÕES & BEBIDAS:</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 4px;">
-            ${partes.map(p => `
-              <div style="display: flex; align-items: flex-start; gap: 6px; background: rgba(255, 255, 255, 0.75); padding: 3px 8px; border-radius: 4px; color: #7f1d1d; font-weight: 850;">
-                <span style="color: #ef4444; font-weight: 950;">•</span>
-                <span>${p}</span>
-              </div>
-            `).join('')}
+        <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; margin: 6px 0 0 28px;">
+          <div style="display: flex; flex-direction: column; gap: 5px;">
+            ${partes.map(p => {
+              const pUpper = p.toUpperCase();
+              if (pUpper.includes('SEM ') || pUpper.includes('RETIRAR') || pUpper.includes('❌')) {
+                return `
+                  <div style="background: #dc2626; color: #ffffff; padding: 5px 9px; border-radius: 5px; font-size: 13.5px; font-weight: 950; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(220,38,38,0.3);">
+                    <span>⚠️</span> <span>${p.toUpperCase()}</span>
+                  </div>
+                `;
+              }
+              if (pUpper.includes('ADICION') || pUpper.includes('➕') || pUpper.includes('+')) {
+                return `
+                  <div style="background: #15803d; color: #ffffff; padding: 5px 9px; border-radius: 5px; font-size: 13.5px; font-weight: 950; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(21,128,61,0.3);">
+                    <span>➕</span> <span>${p.toUpperCase()}</span>
+                  </div>
+                `;
+              }
+              if (pUpper.includes('BEBIDA') || pUpper.includes('REFRI') || pUpper.includes('COCA') || pUpper.includes('LATA')) {
+                return `
+                  <div style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 4px 8px; border-radius: 4px; font-size: 12.5px; font-weight: 850;">
+                    ${p}
+                  </div>
+                `;
+              }
+              if (pUpper.includes('MOLHO') || pUpper.includes('MAIONESE')) {
+                return `
+                  <div style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 4px; font-size: 12.5px; font-weight: 850;">
+                    ${p}
+                  </div>
+                `;
+              }
+              if (pUpper.includes('SOBREMESA') || pUpper.includes('TORTINHA') || pUpper.includes('ESCONDIDINHO')) {
+                return `
+                  <div style="background: #faf5ff; color: #6b21a8; border: 1px solid #e9d5ff; padding: 4px 8px; border-radius: 4px; font-size: 12.5px; font-weight: 850;">
+                    ${p}
+                  </div>
+                `;
+              }
+              return `
+                <div style="background: #fff; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 4px; font-size: 12.5px; font-weight: 800; color: #334155;">
+                  ${p}
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -2945,8 +2971,8 @@
         })()}
         <div class="ticket-divider"></div>
         
-        <div><span class="ticket-bold">CLIENTE:</span> ${p.cliente ? p.cliente.nome : 'Cliente'}</div>
-        <div><span class="ticket-bold">TEL/ZAP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
+        <div><span class="ticket-bold" style="font-size: 11pt;">CLIENTE:</span> <strong style="font-size: 12pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
+        <div><span class="ticket-bold" style="font-size: 10pt;">TEL/ZAP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
         ${(p.entrega && (p.entrega.tipo === 'Retirada' || (p.entrega.endereco && p.entrega.endereco.includes('Balcão')))) ? `
           <div><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO</div>
           <div><span class="ticket-bold">LOCAL:</span> O Mordidaço (Jardim Tamoio)</div>
@@ -2957,61 +2983,155 @@
         `}
         
         <div class="ticket-double-divider"></div>
-        <div class="ticket-bold">ITENS DO PEDIDO:</div>
+        <div class="ticket-bold" style="font-size: 12pt; text-align: center; letter-spacing: 0.5px;">📋 ITENS DA COMANDA:</div>
         <div class="ticket-divider"></div>
       `;
 
       p.itens.forEach(i => {
-        let formatoTicketHtml = '';
-        if (i.formato) {
-          const dogs = decomporFormatoItem(i.formato);
-          if (dogs.length > 1 || (dogs.length === 1 && /1º|2º|3º|^\d+º/i.test(dogs[0].nomeDog))) {
-            dogs.forEach(d => {
-              const tagFmt = d.isPrato ? '[NO PRATO (Marmita)]' : '[NO PÃO]';
-              formatoTicketHtml += `<div style="font-weight: bold; margin-left: 2mm; margin-top: 1mm; font-size: 8.5pt;">  » ${d.nomeDog} ${tagFmt}</div>`;
-              if (d.retiradas && d.retiradas.length > 0) {
-                d.retiradas.forEach(r => {
-                  formatoTicketHtml += `<div style="margin-left: 4.5mm; font-size: 8pt;">    - ${r}</div>`;
-                });
-              }
-              if (d.adicionais && d.adicionais.length > 0) {
-                d.adicionais.forEach(a => {
-                  formatoTicketHtml += `<div style="margin-left: 4.5mm; font-size: 8pt; font-weight: bold;">    + ${a}</div>`;
-                });
-              }
-              if (d.outros && d.outros.length > 0) {
-                d.outros.forEach(o => {
-                  formatoTicketHtml += `<div style="margin-left: 4.5mm; font-size: 8pt;">    • ${o}</div>`;
-                });
-              }
-            });
-          } else {
-            const isPrato = /prato|marmita/i.test(i.formato);
-            formatoTicketHtml = `<div style="margin-left: 2mm; font-size: 8.5pt;">  [${isPrato ? 'NO PRATO (Marmita)' : i.formato}]</div>`;
-          }
-        }
-
-        let obsTicketHtml = '';
-        if (i.observacoes) {
-          const partesObs = i.observacoes.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
-          if (partesObs.length > 1) {
-            obsTicketHtml += `<div class="ticket-bold" style="margin-left: 2mm; margin-top: 1mm; font-size: 8pt;">  *Obs/Bebidas:*</div>`;
-            partesObs.forEach(o => {
-              obsTicketHtml += `<div style="margin-left: 4.5mm; font-size: 8pt; font-weight: bold;">    - ${o}</div>`;
-            });
-          } else if (partesObs.length === 1) {
-            obsTicketHtml += `<div class="ticket-bold" style="margin-left: 2mm; margin-top: 0.8mm; font-size: 8pt;">  *Obs: ${partesObs[0]}*</div>`;
-          }
-        }
-
         const qtd = i.quantidade || 1;
         const nomeLimpo = i.nome ? i.nome.replace(/^\d+x\s*/i, '') : 'Item';
+
+        let formatoTicketHtml = '';
+        const dogs = decomporFormatoItem(i.formato);
+        const isMultiplosDogs = dogs.length > 1 || (dogs.length === 1 && /1º|2º|3º|^\d+º/i.test(dogs[0].nomeDog));
+
+        if (isMultiplosDogs) {
+          dogs.forEach(d => {
+            const tagFmt = d.isPrato 
+              ? `<div style="background: #000000; color: #ffffff; font-size: 11pt; font-weight: 950; text-align: center; padding: 2px 4px; margin: 3px 0; letter-spacing: 0.5px;">🍲 >>> NO PRATO (MARMITA C/ TALHERES) <<<</div>`
+              : `<div style="font-size: 10.5pt; font-weight: 950; margin: 2px 0;">🥖 >>> NO PÃO BAMBINI (18CM) <<<</div>`;
+            
+            let retHtml = '';
+            if (d.retiradas && d.retiradas.length > 0) {
+              retHtml = `
+                <div style="background: #000000; color: #ffffff; padding: 4px 6px; font-size: 12pt; font-weight: 950; margin: 3px 0; border-radius: 2px; line-height: 1.25;">
+                  ⚠️ ATENÇÃO RETIRAR:<br>
+                  ${d.retiradas.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
+                </div>
+              `;
+            }
+
+            let adicHtml = '';
+            if (d.adicionais && d.adicionais.length > 0) {
+              adicHtml = `
+                <div style="border: 2.5px solid #000000; padding: 3px 6px; font-size: 11pt; font-weight: 950; margin: 3px 0; line-height: 1.25;">
+                  ➕ ADICIONAR:<br>
+                  ${d.adicionais.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
+                </div>
+              `;
+            }
+
+            formatoTicketHtml += `
+              <div style="margin-left: 1mm; margin-top: 2.5mm; border-left: 2.5px solid #000; padding-left: 2mm;">
+                <div style="font-weight: 950; font-size: 11.5pt; text-transform: uppercase;">👉 ${d.nomeDog}</div>
+                ${tagFmt}
+                ${retHtml}
+                ${adicHtml}
+              </div>
+            `;
+          });
+        } else if (i.formato) {
+          const isPrato = /prato|marmita/i.test(i.formato);
+          formatoTicketHtml += isPrato 
+            ? `<div style="background: #000000; color: #ffffff; font-size: 11.5pt; font-weight: 950; text-align: center; padding: 3px 4px; margin: 3px 0; letter-spacing: 0.5px;">🍲 >>> NO PRATO (MARMITA C/ TALHERES) <<<</div>`
+            : `<div style="font-size: 11pt; font-weight: 950; margin: 2px 0;">🥖 >>> NO PÃO BAMBINI (18CM) <<<</div>`;
+        }
+
+        // Processamento detalhado das observações do item
+        let retiradasObs = [];
+        let adicionaisObs = [];
+        let molhosObs = [];
+        let bebidasObs = [];
+        let sobremesasObs = [];
+        let outrosObs = [];
+
+        if (i.observacoes) {
+          const partesObs = i.observacoes.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+          partesObs.forEach(o => {
+            const oUpper = o.toUpperCase();
+            if (oUpper.includes('SEM ') || oUpper.includes('RETIRAR') || oUpper.includes('❌')) {
+              retiradasObs.push(o.replace(/^❌\s*/, ''));
+            } else if (oUpper.includes('ADICION') || oUpper.includes('➕') || oUpper.includes('+') || oUpper.includes('TURBINAR')) {
+              adicionaisObs.push(o.replace(/^➕\s*/, ''));
+            } else if (oUpper.includes('MOLHO') || oUpper.includes('MAIONESE') || oUpper.includes('POTE')) {
+              molhosObs.push(o.replace(/^🌿\s*/, ''));
+            } else if (oUpper.includes('SOBREMESA') || oUpper.includes('TORTINHA') || oUpper.includes('ESCONDIDINHO')) {
+              sobremesasObs.push(o.replace(/^🍰\s*/, ''));
+            } else if (oUpper.includes('BEBIDA') || oUpper.includes('REFRI') || oUpper.includes('COCA') || oUpper.includes('VALLE') || oUpper.includes('CERVEJA') || oUpper.includes('ÁGUA')) {
+              bebidasObs.push(o.replace(/^🥤\s*/, ''));
+            } else if (!oUpper.includes('FORMATO') && !oUpper.includes('DOG:')) {
+              outrosObs.push(o);
+            }
+          });
+        }
+
+        let retiradasTicketHtml = '';
+        if (retiradasObs.length > 0 && !isMultiplosDogs) {
+          retiradasTicketHtml = `
+            <div style="background: #000000; color: #ffffff; padding: 4px 6px; font-size: 12.5pt; font-weight: 950; margin: 4px 0; border-radius: 2px; line-height: 1.3;">
+              ⚠️ ATENÇÃO RETIRAR:<br>
+              ${retiradasObs.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
+            </div>
+          `;
+        }
+
+        let adicionaisTicketHtml = '';
+        if (adicionaisObs.length > 0 && !isMultiplosDogs) {
+          adicionaisTicketHtml = `
+            <div style="border: 2.5px solid #000000; padding: 4px 6px; font-size: 11.5pt; font-weight: 950; margin: 4px 0; line-height: 1.3;">
+              ➕ ADICIONAIS EXTRAS:<br>
+              ${adicionaisObs.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
+            </div>
+          `;
+        }
+
+        let molhosTicketHtml = '';
+        if (molhosObs.length > 0) {
+          molhosTicketHtml = `
+            <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+              🌿 MOLHOS: ${molhosObs.join(' | ')}
+            </div>
+          `;
+        }
+
+        let bebidasTicketHtml = '';
+        if (bebidasObs.length > 0) {
+          bebidasTicketHtml = `
+            <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+              🥤 BEBIDA: ${bebidasObs.join(' | ')}
+            </div>
+          `;
+        }
+
+        let sobremesasTicketHtml = '';
+        if (sobremesasObs.length > 0) {
+          sobremesasTicketHtml = `
+            <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+              🍰 SOBREMESA: ${sobremesasObs.join(' | ')}
+            </div>
+          `;
+        }
+
+        let outrosTicketHtml = '';
+        if (outrosObs.length > 0) {
+          outrosTicketHtml = `
+            <div style="font-size: 10pt; font-weight: 900; font-style: italic; border-left: 3px solid #000; padding-left: 4px; margin: 3px 0;">
+              Obs: ${outrosObs.join(' | ')}
+            </div>
+          `;
+        }
+
         html += `
-          <div class="ticket-item" style="margin-bottom: 4px;">
-            <div class="ticket-bold">• ${qtd}x ${nomeLimpo}</div>
+          <div class="ticket-item" style="border-bottom: 1.5px dashed #000000; padding-bottom: 5px; margin-bottom: 8px;">
+            <div style="font-size: 13pt; font-weight: 950; text-transform: uppercase; line-height: 1.25;">• ${qtd}x ${nomeLimpo}</div>
             ${formatoTicketHtml}
-            ${obsTicketHtml}
-            <div class="ticket-right" style="margin-top: 1mm;">R$ ${Number(i.preco || 0).toFixed(2).replace('.', ',')}</div>
+            ${retiradasTicketHtml}
+            ${adicionaisTicketHtml}
+            ${molhosTicketHtml}
+            ${bebidasTicketHtml}
+            ${sobremesasTicketHtml}
+            ${outrosTicketHtml}
+            <div class="ticket-right" style="margin-top: 1mm; font-size: 10pt; font-weight: bold;">R$ ${Number(i.preco || 0).toFixed(2).replace('.', ',')}</div>
           </div>
         `;
       });
