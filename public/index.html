@@ -1159,20 +1159,6 @@
       <!-- BANNER DINÂMICO DE STATUS OPERACIONAL DA LOJA (ABERTA / PAUSADA / FECHADA) -->
       <div id="bannerStatusLoja" style="display: none; margin: 14px 16px 0 16px; padding: 13px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.06); transition: all 0.3s ease;"></div>
 
-      <!-- BANNER DE MIMO DE INAUGURAÇÃO (CUPOM 10% OFF) -->
-      <div id="bannerCupomInauguracao" style="margin: 14px 16px 0 16px; padding: 12px 16px; border-radius: 12px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1.5px solid #f59e0b; color: #ffffff; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 24px;">🎁</span>
-          <div>
-            <strong style="color: #fbbf24; font-size: 14px; display: block; letter-spacing: -0.2px;">MIMO DE ESTREIA: 10% DE DESCONTO NO SITE!</strong>
-            <span style="font-size: 12px; color: #cbd5e1;">Use o cupom <code style="background: rgba(245,158,11,0.2); color: #fbbf24; padding: 1px 5px; border-radius: 4px; font-weight: 900;">INAUGURA10</code> no checkout hoje!</span>
-          </div>
-        </div>
-        <button type="button" onclick="ativarCupomRapido('INAUGURA10')" style="background: #f59e0b; color: #0f172a; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 900; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px;" id="btnCopiarCupom">
-          🎟️ Copiar Cupom
-        </button>
-      </div>
-
       <!-- BANNER EXCLUSIVO: NOITE DE DEGUSTAÇÃO DA FAMÍLIA -->
       <div id="bannerEventoDegustacao" style="display: none; margin: 14px 16px 0 16px; padding: 18px 22px; border-radius: 14px; background: linear-gradient(135deg, #7c2d12 0%, #ea1d2c 100%); color: #ffffff; box-shadow: 0 4px 16px rgba(234, 29, 44, 0.28); text-align: center;">
         <div style="font-size: 17px; font-weight: 950; letter-spacing: -0.3px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -1388,12 +1374,11 @@
       <div style="background: #ffffff; border: 1.5px dashed #cbd5e1; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
           <span style="font-size: 12.5px; font-weight: 850; color: #0f172a; display: flex; align-items: center; gap: 5px;">
-            <span>🎟️</span> <span>Cupom de Desconto:</span>
+            <span>🎟️</span> <span>Possui um Cupom de Desconto?</span>
           </span>
-          <span style="font-size: 11px; font-weight: 800; color: #15803d; background: #dcfce7; padding: 2px 7px; border-radius: 12px;">10% OFF</span>
         </div>
         <div style="display: flex; gap: 6px;">
-          <input type="text" id="inputCupomDesconto" placeholder="Digite INAUGURA10" maxlength="20" style="flex: 1; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--card-border); font-size: 13px; font-weight: 800; text-transform: uppercase;">
+          <input type="text" id="inputCupomDesconto" placeholder="Código do cupom" maxlength="20" style="flex: 1; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--card-border); font-size: 13px; font-weight: 800; text-transform: uppercase;">
           <button type="button" id="btnAplicarCupom" onclick="aplicarCupomDesconto()" style="background: #0f172a; color: #ffffff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 850; font-size: 12.5px; cursor: pointer; transition: all 0.2s;">
             Aplicar
           </button>
@@ -3260,7 +3245,7 @@
         if (msg) {
           msg.style.display = 'block';
           msg.style.color = '#dc2626';
-          msg.innerText = '❌ Cupom inválido. Use o cupom oficial INAUGURA10!';
+          msg.innerText = '❌ Cupom inválido ou expirado.';
         }
       }
       recalcularTotaisCarrinho();
