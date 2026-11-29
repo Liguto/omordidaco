@@ -2248,12 +2248,18 @@
           <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="width: 100%; background: #2563eb; color: #ffffff; padding: 14px; font-weight: 900; border-radius: 10px; border: none; cursor: pointer; font-size: 15px; margin-bottom: 8px; box-shadow: 0 4px 14px rgba(37,99,235,0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
             <span>🔥 Iniciar Preparo</span> ➔
           </button>
-          <div style="display: flex; gap: 8px;">
-            <button type="button" onclick="imprimirComanda('${p.id}')" style="flex: 1; background: #0f172a; color: #ffffff; padding: 11px; font-weight: 800; border-radius: 10px; border: none; cursor: pointer; font-size: 13px;">
-              🖨️ Comanda
+          <div style="display: flex; gap: 6px;">
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="flex: 1.2; background: #0f172a; color: #ffffff; padding: 10px 4px; font-weight: 850; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Imprimir Via Curta da Cozinha (Bancada da Monique)">
+              👨‍🍳 <span>Cozinha</span>
             </button>
-            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 14px; font-weight: 800; border-radius: 10px; cursor: pointer; font-size: 12.5px; display: flex; align-items: center; gap: 4px;" title="Cancelar Pedido">
-              ❌ Cancelar
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1.1; background: #0284c7; color: #ffffff; padding: 10px 4px; font-weight: 850; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Imprimir Recibo de Entrega / Sacola do Motoboy">
+              🛵 <span>Entrega</span>
+            </button>
+            <button type="button" onclick="imprimirComanda('${p.id}', 'ambas')" style="background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #475569; padding: 10px 8px; font-weight: 900; border-radius: 8px; cursor: pointer; font-size: 11.5px;" title="Imprimir as 2 Vias (Cozinha + Entrega juntas com linha de corte)">
+              ✂️ 2 Vias
+            </button>
+            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 10px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Cancelar Pedido">
+              ❌
             </button>
           </div>
         `;
@@ -2262,14 +2268,20 @@
           <button type="button" onclick="alterarStatus('${p.id}', '${isRetirada ? 'Entregue' : 'Saiu p/ Entrega'}')" style="width: 100%; background: ${isRetirada ? '#16a34a' : '#7c3aed'}; color: #ffffff; padding: 14px; font-weight: 900; border-radius: 10px; border: none; cursor: pointer; font-size: 15px; margin-bottom: 8px; box-shadow: 0 4px 14px ${isRetirada ? 'rgba(22,163,74,0.3)' : 'rgba(124,58,237,0.3)'}; display: flex; align-items: center; justify-content: center; gap: 8px;">
             <span>${isRetirada ? '🛍️ Entregar ao Cliente no Balcão' : '🛵 Despachar (Com Motoboy)'}</span> ➔
           </button>
-          <div style="display: flex; gap: 8px;">
-            <button type="button" onclick="imprimirComanda('${p.id}')" style="flex: 1; background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 13px;">
-              🖨️ Re-imprimir
+          <div style="display: flex; gap: 6px;">
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="flex: 1.2; background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 4px; font-weight: 850; border-radius: 8px; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Re-imprimir Via da Cozinha">
+              👨‍🍳 <span>Cozinha</span>
             </button>
-            <button type="button" onclick="alterarStatus('${p.id}', 'Pendente')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 12px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para pendente">
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1.1; background: #0284c7; color: #ffffff; padding: 10px 4px; font-weight: 850; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Imprimir Recibo de Entrega / Sacola">
+              🛵 <span>Entrega</span>
+            </button>
+            <button type="button" onclick="imprimirComanda('${p.id}', 'ambas')" style="background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #475569; padding: 10px 8px; font-weight: 900; border-radius: 8px; cursor: pointer; font-size: 11.5px;" title="Imprimir as 2 Vias">
+              ✂️ 2 Vias
+            </button>
+            <button type="button" onclick="alterarStatus('${p.id}', 'Pendente')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para pendente">
               ↩️
             </button>
-            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 12px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12.5px;" title="Cancelar Pedido">
+            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 10px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Cancelar Pedido">
               ❌
             </button>
           </div>
@@ -2279,26 +2291,32 @@
           <button type="button" onclick="alterarStatus('${p.id}', 'Entregue')" style="width: 100%; background: #16a34a; color: #ffffff; padding: 14px; font-weight: 900; border-radius: 10px; border: none; cursor: pointer; font-size: 15px; margin-bottom: 8px; box-shadow: 0 4px 14px rgba(22,163,74,0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
             <span>✅ Concluir (Marcar Entregue)</span> ➔
           </button>
-          <div style="display: flex; gap: 8px;">
-            <button type="button" onclick="abrirWhatsAppAviso('${p.id}')" style="flex: 1; background: #25d366; color: #ffffff; border: none; padding: 10px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 13px;">
+          <div style="display: flex; gap: 6px;">
+            <button type="button" onclick="abrirWhatsAppAviso('${p.id}')" style="flex: 1.2; background: #25d366; color: #ffffff; border: none; padding: 10px 6px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12.5px;">
               📲 Avisar no Zap
             </button>
-            <button type="button" onclick="imprimirComanda('${p.id}')" style="background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;" title="Imprimir">
-              🖨️
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1; background: #0284c7; color: #ffffff; border: none; padding: 10px 6px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Re-imprimir Recibo de Entrega">
+              🛵 Entrega
             </button>
-            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 12px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para preparo">
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 10px; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Re-imprimir Via Cozinha">
+              👨‍🍳
+            </button>
+            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para preparo">
               ↩️
             </button>
           </div>
         `;
       } else if (p.status === 'Entregue') {
         acoesFluxoHtml = `
-          <div style="display: flex; gap: 8px;">
-            <button type="button" onclick="imprimirComanda('${p.id}')" style="flex: 1; background: #ffffff; color: #15803d; border: 1.5px solid #86efac; padding: 10px; font-weight: 800; border-radius: 8px; font-size: 13px; cursor: pointer;">
-              🖨️ Comanda
+          <div style="display: flex; gap: 6px;">
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1; background: #ffffff; color: #0284c7; border: 1.5px solid #38bdf8; padding: 10px; font-weight: 800; border-radius: 8px; font-size: 12.5px; cursor: pointer;">
+              🛵 Recibo Entrega
             </button>
-            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 12px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;">
-              ↩️ Reabrir
+            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="flex: 1; background: #ffffff; color: #15803d; border: 1.5px solid #86efac; padding: 10px; font-weight: 800; border-radius: 8px; font-size: 12.5px; cursor: pointer;">
+              👨‍🍳 Via Cozinha
+            </button>
+            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;">
+              ↩️
             </button>
           </div>
         `;
@@ -2981,273 +2999,303 @@
       }
     }
 
-    // Gerar Comanda e Mandar para Impressora Térmica
-    async function imprimirComanda(id) {
+    // Gerar Comanda e Mandar para Impressora Térmica (Opções: 'cozinha', 'cliente' ou 'ambas')
+    async function imprimirComanda(id, tipo = 'cozinha') {
       const p = pedidosLocais.find(item => item.id === id);
       if (!p) return;
 
       const printArea = document.getElementById('printReceipt');
-      
-      // Link oficial de avaliação do Google Meu Negócio
-      const googleReviewUrl = localStorage.getItem('mordidaco_google_review_url') || GOOGLE_REVIEW_LINK_PADRAO;
-      
-      // Utiliza a imagem oficial gerada pelo Google ou gera dinamicamente se link for customizado
-      let qrCodeImgSrc = 'assets/qrcode_google.png';
-      if (googleReviewUrl !== GOOGLE_REVIEW_LINK_PADRAO) {
-        try {
-          if (typeof QRCode !== 'undefined' && QRCode.toDataURL) {
-            qrCodeImgSrc = await QRCode.toDataURL(googleReviewUrl, {
-              width: 140,
-              margin: 1,
-              color: { dark: '#000000', light: '#ffffff' }
+      const isRetirada = p.entrega && (p.entrega.tipo === 'Retirada' || (p.entrega.endereco && p.entrega.endereco.includes('Balcão')));
+
+      // GERADOR DA VIA DA COZINHA (SUPER ENXUTO, RÁPIDO E DIRETO PARA PENDURAR NA BANCADA)
+      function gerarViaCozinhaHtml() {
+        let itensCozinhaHtml = '';
+        (p.itens || []).forEach(i => {
+          const qtd = i.quantidade || 1;
+          const nomeLimpo = i.nome ? i.nome.replace(/^\d+x\s*/i, '') : 'Item';
+          const lancheComboIncluso = identificarLancheDoCombo(nomeLimpo, i.id);
+
+          let bannerLancheCombo = '';
+          if (lancheComboIncluso) {
+            bannerLancheCombo = `
+              <div style="font-size: 11pt; font-weight: 950; color: #000000; margin: 2px 0 3px 0; border-left: 3px solid #000000; padding-left: 2mm;">
+                🌭 LANCHE: ${lancheComboIncluso}
+              </div>
+            `;
+          }
+
+          let formatoTicketHtml = '';
+          const dogs = decomporFormatoItem(i.formato);
+          const isMultiplosDogs = dogs.length > 1 || (dogs.length === 1 && /1º|2º|3º|^\d+º/i.test(dogs[0].nomeDog));
+
+          if (isMultiplosDogs) {
+            dogs.forEach(d => {
+              const tagFmt = d.isPrato 
+                ? `<div style="border: 3px solid #000000; font-size: 11pt; font-weight: 950; text-align: center; padding: 2px 4px; margin: 3px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`
+                : `<div style="font-size: 10.5pt; font-weight: 950; margin: 2px 0; color: #000000;">🥖 >>> [ NO PÃO BAMBINI (18CM) ] <<<</div>`;
+              
+              let retHtml = '';
+              if (d.retiradas && d.retiradas.length > 0) {
+                const retLimpo = [];
+                d.retiradas.forEach(r => retLimpo.push(...sanitizarListaRetiradas(r)));
+                retHtml = `
+                  <div style="border: 3px solid #000000; padding: 4px 6px; font-size: 12.5pt; font-weight: 950; margin: 4px 0; line-height: 1.35; color: #000000;">
+                    🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
+                    ${retLimpo.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
+                  </div>
+                `;
+              }
+
+              let adicHtml = '';
+              if (d.adicionais && d.adicionais.length > 0) {
+                const adicLimpo = [];
+                d.adicionais.forEach(a => adicLimpo.push(...sanitizarListaAdicionais(a)));
+                adicHtml = `
+                  <div style="border: 2.5px dashed #000000; padding: 3px 6px; font-size: 11.5pt; font-weight: 950; margin: 3px 0; line-height: 1.3; color: #000000;">
+                    ➕ [ ADICIONAR ] ➕<br>
+                    ${adicLimpo.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
+                  </div>
+                `;
+              }
+
+              formatoTicketHtml += `
+                <div style="margin-left: 1mm; margin-top: 2.5mm; border-left: 2.5px solid #000; padding-left: 2mm;">
+                  <div style="font-weight: 950; font-size: 11.5pt; text-transform: uppercase; color: #000000;">👉 ${d.nomeDog}</div>
+                  ${tagFmt}
+                  ${retHtml}
+                  ${adicHtml}
+                </div>
+              `;
+            });
+          } else if (i.formato) {
+            const isPrato = /prato|marmita/i.test(i.formato);
+            formatoTicketHtml += isPrato 
+              ? `<div style="border: 3px solid #000000; font-size: 11.5pt; font-weight: 950; text-align: center; padding: 3px 4px; margin: 3px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`
+              : `<div style="font-size: 11pt; font-weight: 950; margin: 2px 0; color: #000000;">🥖 >>> [ NO PÃO BAMBINI (18CM) ] <<<</div>`;
+          }
+
+          let retiradasObs = [];
+          let adicionaisObs = [];
+          let molhosObs = [];
+          let bebidasObs = [];
+          let sobremesasObs = [];
+          let outrosObs = [];
+
+          if (i.observacoes) {
+            const partesObs = i.observacoes.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+            partesObs.forEach(o => {
+              const oUpper = o.toUpperCase();
+              if (oUpper.includes('SEM ') || oUpper.includes('RETIRAR') || oUpper.includes('❌')) {
+                retiradasObs.push(...sanitizarListaRetiradas(o));
+              } else if (oUpper.includes('ADICION') || oUpper.includes('➕') || oUpper.includes('+') || oUpper.includes('TURBINAR')) {
+                adicionaisObs.push(...sanitizarListaAdicionais(o));
+              } else if (oUpper.includes('MOLHO') || oUpper.includes('MAIONESE') || oUpper.includes('POTE')) {
+                molhosObs.push(o.replace(/^🌿\s*/, ''));
+              } else if (oUpper.includes('SOBREMESA') || oUpper.includes('TORTINHA') || oUpper.includes('ESCONDIDINHO')) {
+                sobremesasObs.push(o.replace(/^🍰\s*/, ''));
+              } else if (oUpper.includes('BEBIDA') || oUpper.includes('REFRI') || oUpper.includes('COCA') || oUpper.includes('VALLE') || oUpper.includes('CERVEJA') || oUpper.includes('ÁGUA')) {
+                bebidasObs.push(o.replace(/^🥤\s*/, ''));
+              } else if (!oUpper.includes('FORMATO') && !oUpper.includes('DOG:')) {
+                outrosObs.push(o);
+              }
             });
           }
-        } catch (e) {
-          console.warn('Erro ao gerar QRCode customizado:', e);
-        }
+
+          let retiradasTicketHtml = '';
+          if (retiradasObs.length > 0 && !isMultiplosDogs) {
+            retiradasTicketHtml = `
+              <div style="border: 3.5px solid #000000; padding: 5px 6px; font-size: 13pt; font-weight: 950; margin: 4px 0; line-height: 1.35; color: #000000;">
+                🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
+                ${retiradasObs.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
+              </div>
+            `;
+          }
+
+          let adicionaisTicketHtml = '';
+          if (adicionaisObs.length > 0 && !isMultiplosDogs) {
+            adicionaisTicketHtml = `
+              <div style="border: 2.5px dashed #000000; padding: 4px 6px; font-size: 12pt; font-weight: 950; margin: 4px 0; line-height: 1.3; color: #000000;">
+                ➕ [ ADICIONAIS EXTRAS ] ➕<br>
+                ${adicionaisObs.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
+              </div>
+            `;
+          }
+
+          let molhosTicketHtml = '';
+          if (molhosObs.length > 0) {
+            molhosTicketHtml = `
+              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+                🌿 MOLHOS: ${molhosObs.join(' | ')}
+              </div>
+            `;
+          }
+
+          let bebidasTicketHtml = '';
+          if (bebidasObs.length > 0) {
+            bebidasTicketHtml = `
+              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+                🥤 BEBIDA: ${bebidasObs.join(' | ')}
+              </div>
+            `;
+          }
+
+          let sobremesasTicketHtml = '';
+          if (sobremesasObs.length > 0) {
+            sobremesasTicketHtml = `
+              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+                🍰 SOBREMESA: ${sobremesasObs.join(' | ')}
+              </div>
+            `;
+          }
+
+          let outrosTicketHtml = '';
+          if (outrosObs.length > 0) {
+            outrosTicketHtml = `
+              <div style="font-size: 10pt; font-weight: 900; font-style: italic; border-left: 3px solid #000; padding-left: 4px; margin: 3px 0;">
+                Obs: ${outrosObs.join(' | ')}
+              </div>
+            `;
+          }
+
+          itensCozinhaHtml += `
+            <div class="ticket-item" style="border-bottom: 1.5px dashed #000000; padding-bottom: 5px; margin-bottom: 6px;">
+              <div style="font-size: 13pt; font-weight: 950; text-transform: uppercase; line-height: 1.25;">• ${qtd}x ${nomeLimpo}</div>
+              ${bannerLancheCombo}
+              ${formatoTicketHtml}
+              ${retiradasTicketHtml}
+              ${adicionaisTicketHtml}
+              ${molhosTicketHtml}
+              ${bebidasTicketHtml}
+              ${sobremesasTicketHtml}
+              ${outrosTicketHtml}
+            </div>
+          `;
+        });
+
+        return `
+          <div style="height: 4mm;"></div>
+          <div class="ticket-center" style="border-bottom: 2.5px solid #000; padding-bottom: 2px; margin-bottom: 4px;">
+            <div style="font-size: 13pt; font-weight: 950; letter-spacing: 0.5px;">👨‍🍳 VIA DA COZINHA (PRODUÇÃO)</div>
+            <div style="font-size: 9pt; font-weight: bold; color: #333;">O MORDIDAÇO • BANCADA</div>
+          </div>
+          <div class="ticket-center" style="font-size: 16pt; font-weight: 950;">PEDIDO #${p.numero}</div>
+          <div class="ticket-center" style="font-size: 9pt; font-weight: bold;">${p.dataHora} • ${p.origem ? p.origem.toUpperCase() : 'SITE'}</div>
+          
+          <div style="margin: 4px 0 2px 0;">
+            <span class="ticket-bold" style="font-size: 11pt;">CLIENTE:</span> <strong style="font-size: 12pt;">${p.cliente ? p.cliente.nome.toUpperCase() : 'CLIENTE'}</strong>
+          </div>
+          ${isRetirada ? `
+            <div class="ticket-center" style="border: 3px solid #000000; padding: 3px 0; margin: 3px 0; font-size: 11.5pt; font-weight: 950;">
+              *** 🛍️ RETIRADA NO BALCÃO ***
+            </div>
+          ` : `
+            <div style="font-size: 10pt; font-weight: bold; margin-bottom: 2px;">
+              MODALIDADE: 🛵 ENTREGA (${p.entrega ? p.entrega.bairro : ''})
+            </div>
+          `}
+          
+          <div class="ticket-double-divider"></div>
+          <div class="ticket-bold" style="font-size: 12pt; text-align: center; letter-spacing: 0.5px;">📋 ITENS PARA MONTAR:</div>
+          <div class="ticket-divider"></div>
+          
+          ${itensCozinhaHtml}
+          
+          <div class="ticket-divider"></div>
+          <div class="ticket-center" style="font-size: 9pt; font-weight: 900; margin-top: 2px;">
+            --- FIM DA VIA DE PRODUÇÃO #${p.numero} ---
+          </div>
+          <div style="height: 4mm;"></div>
+        `;
       }
 
-      let html = `
-        <div style="height: 6mm;"></div>
-        <div class="ticket-center" style="margin-bottom: 4px;">
-          <img src="assets/logo_carimbo_termica.jpg" class="ticket-logo" alt="O Mordidaço">
-        </div>
-        <div class="ticket-center ticket-large ticket-bold" style="letter-spacing: 0.5px;">O MORDIDAÇO</div>
-        <div class="ticket-center" style="font-size: 8.5pt;">Hot-Dogueria Artesanal</div>
-        <div class="ticket-center" style="font-size: 8pt; color: #333;">Jardim Tamoio - Campinas/SP</div>
-        <div class="ticket-divider"></div>
-        <div class="ticket-center ticket-large ticket-bold">PEDIDO #${p.numero}</div>
-        <div class="ticket-center" style="font-size: 8.5pt;">${p.dataHora}</div>
-        ${(() => {
-          const isRetirada = p.entrega && (p.entrega.tipo === 'Retirada' || (p.entrega.endereco && p.entrega.endereco.includes('Balcão')));
-          if (isRetirada) {
-            return `
-              <div class="ticket-center" style="border: 3.5px solid #000000; padding: 4px 2px; margin: 4px 0; font-size: 12pt; font-weight: 900; color: #000000; letter-spacing: 0.5px;">
-                *** 🛍️ RETIRADA NO BALCÃO ***
+      // GERADOR DA VIA DE ENTREGA / CLIENTE (COMPLETO PARA A SACOLA DO MOTOBOY)
+      function gerarViaClienteHtml() {
+        let itensClienteHtml = '';
+        (p.itens || []).forEach(i => {
+          const qtd = i.quantidade || 1;
+          const nomeLimpo = i.nome ? i.nome.replace(/^\d+x\s*/i, '') : 'Item';
+          const subtotalItem = Number(i.preco || 0).toFixed(2).replace('.', ',');
+
+          itensClienteHtml += `
+            <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 3px; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 11pt;">
+                <span>• ${qtd}x ${nomeLimpo}</span>
+                <span>R$ ${subtotalItem}</span>
               </div>
-            `;
-          }
-          if (p.origem === 'iFood') {
-            return `
-              <div class="ticket-center" style="border: 2px solid #000000; padding: 3px 0; margin: 4px 0; font-size: 11pt; font-weight: 900; color: #000000;">
-                *** CANAL: IFOOD MARKETPLACE ***
-              </div>
-            `;
-          }
-          if (p.origem === '99Food') {
-            return `
-              <div class="ticket-center" style="border: 2px solid #000000; padding: 3px 0; margin: 4px 0; font-size: 11pt; font-weight: 900; color: #000000;">
-                *** CANAL: 99FOOD MARKETPLACE ***
-              </div>
-            `;
-          }
-          return '';
-        })()}
-        <div class="ticket-divider"></div>
-        
-        <div><span class="ticket-bold" style="font-size: 11pt;">CLIENTE:</span> <strong style="font-size: 12pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
-        <div><span class="ticket-bold" style="font-size: 10pt;">TEL/ZAP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
-        ${(p.entrega && (p.entrega.tipo === 'Retirada' || (p.entrega.endereco && p.entrega.endereco.includes('Balcão')))) ? `
-          <div><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO</div>
-          <div><span class="ticket-bold">LOCAL:</span> O Mordidaço (Jardim Tamoio)</div>
-        ` : `
-          <div><span class="ticket-bold">ENDEREÇO:</span> ${p.entrega ? p.entrega.endereco : 'Balcão'}</div>
-          <div><span class="ticket-bold">BAIRRO:</span> ${p.entrega ? p.entrega.bairro : ''}</div>
-          ${p.entrega && p.entrega.referencia ? `<div><span class="ticket-bold">REF:</span> ${p.entrega.referencia}</div>` : ''}
-        `}
-        
-        <div class="ticket-double-divider"></div>
-        <div class="ticket-bold" style="font-size: 12pt; text-align: center; letter-spacing: 0.5px;">📋 ITENS DA COMANDA:</div>
-        <div class="ticket-divider"></div>
-      `;
-
-      p.itens.forEach(i => {
-        const qtd = i.quantidade || 1;
-        const nomeLimpo = i.nome ? i.nome.replace(/^\d+x\s*/i, '') : 'Item';
-        const lancheComboIncluso = identificarLancheDoCombo(nomeLimpo, i.id);
-
-        let bannerLancheCombo = '';
-        if (lancheComboIncluso) {
-          bannerLancheCombo = `
-            <div style="font-size: 11pt; font-weight: 950; color: #000000; margin: 3px 0 3px 0; border-left: 3px solid #000000; padding-left: 2mm;">
-              🌭 LANCHE: ${lancheComboIncluso}
+              ${i.formato ? `<div style="font-size: 9pt; color: #333; margin-left: 2mm;">${i.formato}</div>` : ''}
+              ${i.observacoes ? `<div style="font-size: 9pt; color: #444; margin-left: 2mm; font-style: italic;">${i.observacoes}</div>` : ''}
             </div>
           `;
-        }
+        });
 
-        let formatoTicketHtml = '';
-        const dogs = decomporFormatoItem(i.formato);
-        const isMultiplosDogs = dogs.length > 1 || (dogs.length === 1 && /1º|2º|3º|^\d+º/i.test(dogs[0].nomeDog));
-
-        if (isMultiplosDogs) {
-          dogs.forEach(d => {
-            const tagFmt = d.isPrato 
-              ? `<div style="border: 3px solid #000000; font-size: 11pt; font-weight: 950; text-align: center; padding: 2px 4px; margin: 3px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`
-              : `<div style="font-size: 10.5pt; font-weight: 950; margin: 2px 0; color: #000000;">🥖 >>> [ NO PÃO BAMBINI (18CM) ] <<<</div>`;
-            
-            let retHtml = '';
-            if (d.retiradas && d.retiradas.length > 0) {
-              const retLimpo = [];
-              d.retiradas.forEach(r => retLimpo.push(...sanitizarListaRetiradas(r)));
-              retHtml = `
-                <div style="border: 3px solid #000000; padding: 4px 6px; font-size: 12.5pt; font-weight: 950; margin: 4px 0; line-height: 1.35; color: #000000;">
-                  🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
-                  ${retLimpo.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
-                </div>
-              `;
-            }
-
-            let adicHtml = '';
-            if (d.adicionais && d.adicionais.length > 0) {
-              const adicLimpo = [];
-              d.adicionais.forEach(a => adicLimpo.push(...sanitizarListaAdicionais(a)));
-              adicHtml = `
-                <div style="border: 2.5px dashed #000000; padding: 3px 6px; font-size: 11.5pt; font-weight: 950; margin: 3px 0; line-height: 1.3; color: #000000;">
-                  ➕ [ ADICIONAR ] ➕<br>
-                  ${adicLimpo.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
-                </div>
-              `;
-            }
-
-            formatoTicketHtml += `
-              <div style="margin-left: 1mm; margin-top: 2.5mm; border-left: 2.5px solid #000; padding-left: 2mm;">
-                <div style="font-weight: 950; font-size: 11.5pt; text-transform: uppercase; color: #000000;">👉 ${d.nomeDog}</div>
-                ${tagFmt}
-                ${retHtml}
-                ${adicHtml}
-              </div>
-            `;
-          });
-        } else if (i.formato) {
-          const isPrato = /prato|marmita/i.test(i.formato);
-          formatoTicketHtml += isPrato 
-            ? `<div style="border: 3px solid #000000; font-size: 11.5pt; font-weight: 950; text-align: center; padding: 3px 4px; margin: 3px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`
-            : `<div style="font-size: 11pt; font-weight: 950; margin: 2px 0; color: #000000;">🥖 >>> [ NO PÃO BAMBINI (18CM) ] <<<</div>`;
-        }
-
-        // Processamento detalhado das observações do item
-        let retiradasObs = [];
-        let adicionaisObs = [];
-        let molhosObs = [];
-        let bebidasObs = [];
-        let sobremesasObs = [];
-        let outrosObs = [];
-
-        if (i.observacoes) {
-          const partesObs = i.observacoes.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
-          partesObs.forEach(o => {
-            const oUpper = o.toUpperCase();
-            if (oUpper.includes('SEM ') || oUpper.includes('RETIRAR') || oUpper.includes('❌')) {
-              const lista = sanitizarListaRetiradas(o);
-              retiradasObs.push(...lista);
-            } else if (oUpper.includes('ADICION') || oUpper.includes('➕') || oUpper.includes('+') || oUpper.includes('TURBINAR')) {
-              const lista = sanitizarListaAdicionais(o);
-              adicionaisObs.push(...lista);
-            } else if (oUpper.includes('MOLHO') || oUpper.includes('MAIONESE') || oUpper.includes('POTE')) {
-              molhosObs.push(o.replace(/^🌿\s*/, ''));
-            } else if (oUpper.includes('SOBREMESA') || oUpper.includes('TORTINHA') || oUpper.includes('ESCONDIDINHO')) {
-              sobremesasObs.push(o.replace(/^🍰\s*/, ''));
-            } else if (oUpper.includes('BEBIDA') || oUpper.includes('REFRI') || oUpper.includes('COCA') || oUpper.includes('VALLE') || oUpper.includes('CERVEJA') || oUpper.includes('ÁGUA')) {
-              bebidasObs.push(o.replace(/^🥤\s*/, ''));
-            } else if (!oUpper.includes('FORMATO') && !oUpper.includes('DOG:')) {
-              outrosObs.push(o);
-            }
-          });
-        }
-
-        let retiradasTicketHtml = '';
-        if (retiradasObs.length > 0 && !isMultiplosDogs) {
-          retiradasTicketHtml = `
-            <div style="border: 3.5px solid #000000; padding: 5px 6px; font-size: 13pt; font-weight: 950; margin: 4px 0; line-height: 1.35; color: #000000;">
-              🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
-              ${retiradasObs.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
-            </div>
-          `;
-        }
-
-        let adicionaisTicketHtml = '';
-        if (adicionaisObs.length > 0 && !isMultiplosDogs) {
-          adicionaisTicketHtml = `
-            <div style="border: 2.5px dashed #000000; padding: 4px 6px; font-size: 12pt; font-weight: 950; margin: 4px 0; line-height: 1.3; color: #000000;">
-              ➕ [ ADICIONAIS EXTRAS ] ➕<br>
-              ${adicionaisObs.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
-            </div>
-          `;
-        }
-
-        let molhosTicketHtml = '';
-        if (molhosObs.length > 0) {
-          molhosTicketHtml = `
-            <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
-              🌿 MOLHOS: ${molhosObs.join(' | ')}
-            </div>
-          `;
-        }
-
-        let bebidasTicketHtml = '';
-        if (bebidasObs.length > 0) {
-          bebidasTicketHtml = `
-            <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
-              🥤 BEBIDA: ${bebidasObs.join(' | ')}
-            </div>
-          `;
-        }
-
-        let sobremesasTicketHtml = '';
-        if (sobremesasObs.length > 0) {
-          sobremesasTicketHtml = `
-            <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
-              🍰 SOBREMESA: ${sobremesasObs.join(' | ')}
-            </div>
-          `;
-        }
-
-        let outrosTicketHtml = '';
-        if (outrosObs.length > 0) {
-          outrosTicketHtml = `
-            <div style="font-size: 10pt; font-weight: 900; font-style: italic; border-left: 3px solid #000; padding-left: 4px; margin: 3px 0;">
-              Obs: ${outrosObs.join(' | ')}
-            </div>
-          `;
-        }
-
-        html += `
-          <div class="ticket-item" style="border-bottom: 1.5px dashed #000000; padding-bottom: 5px; margin-bottom: 8px;">
-            <div style="font-size: 13pt; font-weight: 950; text-transform: uppercase; line-height: 1.25;">• ${qtd}x ${nomeLimpo}</div>
-            ${bannerLancheCombo}
-            ${formatoTicketHtml}
-            ${retiradasTicketHtml}
-            ${adicionaisTicketHtml}
-            ${molhosTicketHtml}
-            ${bebidasTicketHtml}
-            ${sobremesasTicketHtml}
-            ${outrosTicketHtml}
-            <div class="ticket-right" style="margin-top: 1mm; font-size: 10pt; font-weight: bold;">R$ ${Number(i.preco || 0).toFixed(2).replace('.', ',')}</div>
+        return `
+          <div style="height: 4mm;"></div>
+          <div class="ticket-center" style="margin-bottom: 3px;">
+            <img src="assets/logo_carimbo_termica.jpg" class="ticket-logo" alt="O Mordidaço">
           </div>
+          <div class="ticket-center ticket-large ticket-bold">O MORDIDAÇO</div>
+          <div class="ticket-center" style="font-size: 8.5pt;">Hot-Dogueria Artesanal • Campinas/SP</div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-center" style="font-size: 13pt; font-weight: 950;">RECIBO DO CLIENTE / SACOLA</div>
+          <div class="ticket-center" style="font-size: 11pt; font-weight: 900;">PEDIDO #${p.numero}</div>
+          <div class="ticket-center" style="font-size: 8.5pt;">${p.dataHora}</div>
+          ${p.origem ? `<div class="ticket-center" style="font-size: 9pt; font-weight: bold;">CANAL: ${p.origem.toUpperCase()}</div>` : ''}
+          <div class="ticket-divider"></div>
+
+          <div><span class="ticket-bold" style="font-size: 10.5pt;">CLIENTE:</span> <strong style="font-size: 11.5pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
+          <div><span class="ticket-bold" style="font-size: 10pt;">TEL/ZAP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
+          ${isRetirada ? `
+            <div><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO</div>
+            <div><span class="ticket-bold">LOCAL:</span> O Mordidaço (Jardim Tamoio)</div>
+          ` : `
+            <div><span class="ticket-bold">ENDEREÇO:</span> ${p.entrega ? p.entrega.endereco : 'Balcão'}</div>
+            <div><span class="ticket-bold">BAIRRO:</span> ${p.entrega ? p.entrega.bairro : ''}</div>
+            ${p.entrega && p.entrega.referencia ? `<div><span class="ticket-bold">REF:</span> ${p.entrega.referencia}</div>` : ''}
+          `}
+
+          <div class="ticket-double-divider"></div>
+          <div class="ticket-bold" style="font-size: 11pt; text-align: center;">RESUMO DO PEDIDO:</div>
+          <div class="ticket-divider"></div>
+
+          ${itensClienteHtml}
+
+          <div class="ticket-divider"></div>
+          <div style="font-size: 9.5pt;">Subtotal: R$ ${(Number(p.subtotal) || 0).toFixed(2).replace('.', ',')}</div>
+          <div style="font-size: 9.5pt;">Taxa Entrega: ${(isRetirada) ? 'R$ 0,00 (Grátis - Retirada)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ',')}</div>
+          <div class="ticket-large ticket-bold ticket-right" style="margin-top: 3px; font-size: 12pt;">
+            TOTAL: R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
+          </div>
+          <div class="ticket-double-divider"></div>
+
+          <div class="ticket-bold" style="font-size: 10pt;">FORMA DE PAGAMENTO:</div>
+          <div class="ticket-bold" style="font-size: 11pt;">${p.pagamento}</div>
+
+          <div class="ticket-divider"></div>
+          <div class="ticket-center" style="font-size: 8.5pt; font-weight: bold; margin-top: 4px;">
+            Feito com amor de nossa família para a sua!<br>
+            Instagram: @omordidaco.dogs • WhatsApp: (19) 99788-1550
+          </div>
+          <div style="height: 5mm;"></div>
         `;
-      });
+      }
 
-      html += `
-        <div class="ticket-divider"></div>
-        <div>Subtotal: R$ ${(Number(p.subtotal) || 0).toFixed(2).replace('.', ',')}</div>
-        <div>Taxa Entrega: ${(p.entrega && (p.entrega.tipo === 'Retirada' || (p.entrega.endereco && p.entrega.endereco.includes('Balcão')))) ? 'R$ 0,00 (Grátis - Retirada)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ',')}</div>
-        <div class="ticket-large ticket-bold ticket-right" style="margin-top: 4px;">
-          TOTAL: R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
-        </div>
-        <div class="ticket-double-divider"></div>
-        
-        <div class="ticket-bold">PAGAMENTO NA ENTREGA:</div>
-        <div class="ticket-bold" style="font-size: 11pt;">${p.pagamento}</div>
+      let htmlFinal = '';
+      if (tipo === 'cozinha') {
+        htmlFinal = gerarViaCozinhaHtml();
+      } else if (tipo === 'cliente') {
+        htmlFinal = gerarViaClienteHtml();
+      } else {
+        htmlFinal = `
+          ${gerarViaCozinhaHtml()}
+          <div style="margin: 4mm 0; border-top: 2.5px dashed #000000; text-align: center; font-size: 9pt; font-weight: 950; padding-top: 2mm;">
+            ✂️ ----------------- CORTE AQUI ----------------- ✂️<br>
+            VIA DA SACOLA / ENTREGA
+          </div>
+          ${gerarViaClienteHtml()}
+        `;
+      }
 
-        <div class="ticket-divider"></div>
-        <div class="ticket-center" style="font-size: 8.5pt; font-weight: bold; margin-top: 4px;">
-          Feito com amor de nossa família para a sua!<br>
-          Instagram: @omordidaco.dogs • WhatsApp: (19) 99788-1550
-        </div>
-        <div style="height: 6mm;"></div>
-      `;
-
-      printArea.innerHTML = html;
+      printArea.innerHTML = htmlFinal;
       window.print();
     }
 
