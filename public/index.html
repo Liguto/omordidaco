@@ -3113,9 +3113,7 @@
         const btnConfirmar = document.getElementById('btnConfirmarPedidoCheckout');
         if (btnConfirmar) btnConfirmar.style.display = 'flex';
 
-        if (resumoTaxa) resumoTaxa.innerText = 'R$ 0,00 (Grátis)';
-        const subtotal = carrinho.reduce((acc, item) => acc + item.preco, 0);
-        if (resumoTotal) resumoTotal.innerText = 'R$ ' + subtotal.toFixed(2).replace('.', ',');
+        recalcularTotaisCarrinho();
         mostrarToast('🛍️ Retirada no Balcão selecionada (Sem taxa de entrega)!');
       } else {
         isRetiradaBalcao = false;
@@ -3133,10 +3131,7 @@
         if (secaoRetirada) secaoRetirada.style.display = 'none';
         if (tituloDados) tituloDados.innerText = '📍 Dados para Entrega em Domicílio';
 
-        const taxa = cardapioGlobal ? cardapioGlobal.restaurante.taxaEntregaPadrao : 5.00;
-        if (resumoTaxa) resumoTaxa.innerText = 'R$ ' + taxa.toFixed(2).replace('.', ',');
-        const subtotal = carrinho.reduce((acc, item) => acc + item.preco, 0);
-        if (resumoTotal) resumoTotal.innerText = 'R$ ' + (subtotal + taxa).toFixed(2).replace('.', ',');
+        recalcularTotaisCarrinho();
       }
     }
 
@@ -3192,11 +3187,7 @@
               statusEl.style.color = '#16a34a';
               isRetiradaBalcao = false;
 
-              // Restaura taxa padrão
-              const taxa = cardapioGlobal ? cardapioGlobal.restaurante.taxaEntregaPadrao : 5.00;
-              document.getElementById('resumoTaxa').innerText = 'R$ ' + taxa.toFixed(2).replace('.', ',');
-              const subtotal = carrinho.reduce((acc, item) => acc + item.preco, 0);
-              document.getElementById('resumoTotal').innerText = 'R$ ' + (subtotal + taxa).toFixed(2).replace('.', ',');
+              recalcularTotaisCarrinho();
             } else {
               if (alerta) alerta.style.display = 'block';
               const nomeBairroEl = document.getElementById('nomeBairroDistante');
