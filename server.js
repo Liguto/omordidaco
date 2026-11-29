@@ -170,6 +170,7 @@ function salvarPedidos() {
   } catch (err) {
     console.warn('Aviso: Gravação em disco ignorada em ambiente Serverless (dados preservados em memória):', err.message);
   }
+  salvarPedidosNuvem();
 }
 
 function recarregarPedidosDoDisco() {
