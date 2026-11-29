@@ -676,6 +676,13 @@
     }
 
     @media print {
+      * {
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        text-shadow: 0 0 0.4px #000000 !important; /* Força queima dupla no cabeçote térmico para preto ultra-escuro */
+      }
+
       /* Oculta tudo que não for a comanda física para eliminar a 2ª página em branco */
       body > *:not(#printReceipt) {
         display: none !important;
@@ -697,18 +704,19 @@
         visibility: visible !important;
         position: static !important; /* Altura exata pelo fluxo real */
         width: 100% !important;
-        max-width: 54mm !important;
+        max-width: 56mm !important;
         margin: 0 auto !important;
-        padding: 4mm 1.5mm 4mm 1.5mm !important;
+        padding: 2mm 1mm 4mm 1mm !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
-        font-family: 'JetBrains Mono', 'Courier New', Arial, sans-serif;
-        font-size: 10pt;
-        line-height: 1.3;
-        color: #000000;
-        background: #ffffff;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 10.5pt !important;
+        font-weight: 800 !important;
+        line-height: 1.35 !important;
+        color: #000000 !important;
+        background: #ffffff !important;
       }
 
       #printReceipt * {
@@ -2948,21 +2956,21 @@
           const isRetirada = p.entrega && (p.entrega.tipo === 'Retirada' || (p.entrega.endereco && p.entrega.endereco.includes('Balcão')));
           if (isRetirada) {
             return `
-              <div class="ticket-center ticket-bold" style="background: #000000; color: #ffffff; padding: 4px 0; margin: 4px 0; font-size: 11pt; letter-spacing: 0.5px;">
+              <div class="ticket-center" style="border: 3.5px solid #000000; padding: 4px 2px; margin: 4px 0; font-size: 12pt; font-weight: 900; color: #000000; letter-spacing: 0.5px;">
                 *** 🛍️ RETIRADA NO BALCÃO ***
               </div>
             `;
           }
           if (p.origem === 'iFood') {
             return `
-              <div class="ticket-center ticket-bold" style="background: #000000; color: #ffffff; padding: 3px 0; margin: 4px 0; font-size: 10.5pt; letter-spacing: 0.5px;">
+              <div class="ticket-center" style="border: 2px solid #000000; padding: 3px 0; margin: 4px 0; font-size: 11pt; font-weight: 900; color: #000000;">
                 *** CANAL: IFOOD MARKETPLACE ***
               </div>
             `;
           }
           if (p.origem === '99Food') {
             return `
-              <div class="ticket-center ticket-bold" style="background: #000000; color: #ffffff; padding: 3px 0; margin: 4px 0; font-size: 10.5pt; letter-spacing: 0.5px;">
+              <div class="ticket-center" style="border: 2px solid #000000; padding: 3px 0; margin: 4px 0; font-size: 11pt; font-weight: 900; color: #000000;">
                 *** CANAL: 99FOOD MARKETPLACE ***
               </div>
             `;
@@ -2998,14 +3006,14 @@
         if (isMultiplosDogs) {
           dogs.forEach(d => {
             const tagFmt = d.isPrato 
-              ? `<div style="background: #000000; color: #ffffff; font-size: 11pt; font-weight: 950; text-align: center; padding: 2px 4px; margin: 3px 0; letter-spacing: 0.5px;">🍲 >>> NO PRATO (MARMITA C/ TALHERES) <<<</div>`
-              : `<div style="font-size: 10.5pt; font-weight: 950; margin: 2px 0;">🥖 >>> NO PÃO BAMBINI (18CM) <<<</div>`;
+              ? `<div style="border: 3px solid #000000; font-size: 11pt; font-weight: 950; text-align: center; padding: 2px 4px; margin: 3px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`
+              : `<div style="font-size: 10.5pt; font-weight: 950; margin: 2px 0; color: #000000;">🥖 >>> [ NO PÃO BAMBINI (18CM) ] <<<</div>`;
             
             let retHtml = '';
             if (d.retiradas && d.retiradas.length > 0) {
               retHtml = `
-                <div style="background: #000000; color: #ffffff; padding: 4px 6px; font-size: 12pt; font-weight: 950; margin: 3px 0; border-radius: 2px; line-height: 1.25;">
-                  ⚠️ ATENÇÃO RETIRAR:<br>
+                <div style="border: 3px solid #000000; padding: 4px 6px; font-size: 12.5pt; font-weight: 950; margin: 4px 0; line-height: 1.35; color: #000000;">
+                  🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
                   ${d.retiradas.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
                 </div>
               `;
@@ -3014,8 +3022,8 @@
             let adicHtml = '';
             if (d.adicionais && d.adicionais.length > 0) {
               adicHtml = `
-                <div style="border: 2.5px solid #000000; padding: 3px 6px; font-size: 11pt; font-weight: 950; margin: 3px 0; line-height: 1.25;">
-                  ➕ ADICIONAR:<br>
+                <div style="border: 2.5px dashed #000000; padding: 3px 6px; font-size: 11.5pt; font-weight: 950; margin: 3px 0; line-height: 1.3; color: #000000;">
+                  ➕ [ ADICIONAR ] ➕<br>
                   ${d.adicionais.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
                 </div>
               `;
@@ -3023,7 +3031,7 @@
 
             formatoTicketHtml += `
               <div style="margin-left: 1mm; margin-top: 2.5mm; border-left: 2.5px solid #000; padding-left: 2mm;">
-                <div style="font-weight: 950; font-size: 11.5pt; text-transform: uppercase;">👉 ${d.nomeDog}</div>
+                <div style="font-weight: 950; font-size: 11.5pt; text-transform: uppercase; color: #000000;">👉 ${d.nomeDog}</div>
                 ${tagFmt}
                 ${retHtml}
                 ${adicHtml}
@@ -3033,8 +3041,8 @@
         } else if (i.formato) {
           const isPrato = /prato|marmita/i.test(i.formato);
           formatoTicketHtml += isPrato 
-            ? `<div style="background: #000000; color: #ffffff; font-size: 11.5pt; font-weight: 950; text-align: center; padding: 3px 4px; margin: 3px 0; letter-spacing: 0.5px;">🍲 >>> NO PRATO (MARMITA C/ TALHERES) <<<</div>`
-            : `<div style="font-size: 11pt; font-weight: 950; margin: 2px 0;">🥖 >>> NO PÃO BAMBINI (18CM) <<<</div>`;
+            ? `<div style="border: 3px solid #000000; font-size: 11.5pt; font-weight: 950; text-align: center; padding: 3px 4px; margin: 3px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`
+            : `<div style="font-size: 11pt; font-weight: 950; margin: 2px 0; color: #000000;">🥖 >>> [ NO PÃO BAMBINI (18CM) ] <<<</div>`;
         }
 
         // Processamento detalhado das observações do item
@@ -3068,8 +3076,8 @@
         let retiradasTicketHtml = '';
         if (retiradasObs.length > 0 && !isMultiplosDogs) {
           retiradasTicketHtml = `
-            <div style="background: #000000; color: #ffffff; padding: 4px 6px; font-size: 12.5pt; font-weight: 950; margin: 4px 0; border-radius: 2px; line-height: 1.3;">
-              ⚠️ ATENÇÃO RETIRAR:<br>
+            <div style="border: 3.5px solid #000000; padding: 5px 6px; font-size: 13pt; font-weight: 950; margin: 4px 0; line-height: 1.35; color: #000000;">
+              🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
               ${retiradasObs.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
             </div>
           `;
@@ -3078,8 +3086,8 @@
         let adicionaisTicketHtml = '';
         if (adicionaisObs.length > 0 && !isMultiplosDogs) {
           adicionaisTicketHtml = `
-            <div style="border: 2.5px solid #000000; padding: 4px 6px; font-size: 11.5pt; font-weight: 950; margin: 4px 0; line-height: 1.3;">
-              ➕ ADICIONAIS EXTRAS:<br>
+            <div style="border: 2.5px dashed #000000; padding: 4px 6px; font-size: 12pt; font-weight: 950; margin: 4px 0; line-height: 1.3; color: #000000;">
+              ➕ [ ADICIONAIS EXTRAS ] ➕<br>
               ${adicionaisObs.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
             </div>
           `;
