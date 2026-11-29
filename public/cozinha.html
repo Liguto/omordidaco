@@ -2029,6 +2029,8 @@
       return limpo.split(/\s*,\s*|\s*\|\s*/).map(item => {
         let t = item.trim().replace(/^[❌\-\s]+/, '').trim();
         if (!/^sem\s/i.test(t)) t = 'Sem ' + t;
+        // Simplifica "Sem Maionese Hellmann's" ou "Sem Maionese Hellmans" para "Sem Maionese"
+        t = t.replace(/sem\s+maionese\s+hellmann'?s?/i, 'Sem Maionese');
         return t;
       }).filter(Boolean);
     }
@@ -3236,19 +3238,9 @@
         
         <div class="ticket-bold">PAGAMENTO NA ENTREGA:</div>
         <div class="ticket-bold" style="font-size: 11pt;">${p.pagamento}</div>
-        
-        <!-- BLOCO DE AVALIAÇÃO NO GOOGLE COM QR CODE -->
-        <div class="ticket-divider"></div>
-        <div class="ticket-center" style="margin: 6px 0;">
-          <div class="ticket-bold" style="font-size: 9pt; letter-spacing: 0.3px;">⭐ GOSTOU? AVALIE NO GOOGLE! ⭐</div>
-          <div style="font-size: 7.5pt; margin-top: 2px;">Sua nota 5 estrelas ajuda muito nossa família!</div>
-          <img src="${qrCodeImgSrc}" class="ticket-qr" alt="QR Code Google Reviews">
-          <div style="font-size: 7.5pt; font-weight: bold; letter-spacing: 0.2px; margin-top: 2px;">g.page/r/CYlsHKSBQvTzEBI/review</div>
-          <div style="font-size: 7pt; margin-top: 2px;">Aponte a câmera do celular para avaliar</div>
-        </div>
 
         <div class="ticket-divider"></div>
-        <div class="ticket-center" style="font-size: 8pt; margin-top: 4px;">
+        <div class="ticket-center" style="font-size: 8.5pt; font-weight: bold; margin-top: 4px;">
           Feito com amor de nossa família para a sua!<br>
           Instagram: @omordidaco.dogs • WhatsApp: (19) 99788-1550
         </div>
