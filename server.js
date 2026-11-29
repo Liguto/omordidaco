@@ -1369,6 +1369,45 @@ app.delete(['/api/pedidos/:id', '/pedidos/:id'], async (req, res) => {
   res.json({ success: true, message: `Pedido ${id} removido com sucesso.` });
 });
 
+// Endpoint de Restauração / Lançamento Retroativo de Pedidos para o Histórico e Baixa Automática no Estoque
+app.post(['/api/pedidos/restaurar-lote', '/pedidos/restaurar-lote'], async (req, res) => {
+  const { pedidosParaRestaurar, deduzirEstoque } = req.body || {};
+  if (!Array.isArray(pedidosParaRestaurar) || pedidosParaRestaurar.length === 0) {
+    return res.status(400).json({ error: 'Nenhum pedido fornecido para restauração.' });
+  }
+
+  recarregarHistoricoDoDisco();
+  recarregarPedidosDoDisco();
+
+  let restaurados = 0;
+  pedidosParaRestaurar.forEach(p => {
+    if (!p || !p.id) return;
+    const jaExiste = historicoPedidos.some(h => h.id === p.id) || pedidos.some(ativo => ativo.id === p.id);
+    if (!jaExiste) {
+      historicoPedidos.push({ ...p, status: p.status || 'Entregue' });
+      restaurados++;
+      if (deduzirEstoque) {
+        try {
+          gestaoEstoque.deduzirEstoquePorPedido(p);
+        } catch (e) {
+          console.warn('[RESTAURAÇÃO ESTOQUE] Falha ao deduzir:', e.message);
+        }
+      }
+    }
+  });
+
+  salvarHistorico();
+  if (KV_URL && KV_TOKEN) {
+    await salvarPedidosNuvem();
+  }
+
+  res.json({
+    sucesso: true,
+    totalRestaurados: restaurados,
+    totalHistorico: historicoPedidos.length
+  });
+});
+
 // Limpar Apenas Pedidos Entregues / Concluídos da Bancada
 app.post(['/api/pedidos/limpar-entregues', '/pedidos/limpar-entregues'], async (req, res) => {
   recarregarPedidosDoDisco();

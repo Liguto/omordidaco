@@ -758,6 +758,9 @@
       <a href="/homologacao_ifood.html" class="nav-switcher-btn" target="_blank" style="background: rgba(234, 29, 44, 0.15); border: 1px solid rgba(234, 29, 44, 0.35); color: #f87171;">
         <span>📹</span> <span>Homologação</span>
       </a>
+      <button onclick="abrirModalRecuperacao()" style="background: rgba(234, 29, 44, 0.2); border: 1px solid #ef4444; color: #fca5a5; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px;" title="Recuperar dados do cache ou lançar pedidos das sessões anteriores">
+        📥 Recuperar / Lançamento
+      </button>
       <button onclick="bloquearPainelPin()" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px;">
         🔒 Bloquear
       </button>
@@ -1178,6 +1181,120 @@
         <button onclick="salvarAjusteEstoque()" style="background: var(--dark); color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 900; font-size: 13px; cursor: pointer;">
           Salvar Saldo
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RECUPERAÇÃO DE DADOS & LANÇAMENTO RETROATIVO DE SESSÕES -->
+  <div class="modal-overlay" id="modalRecuperacaoEstoque" onclick="if(event.target === this) fecharModalRecuperacao()">
+    <div class="modal-box" style="max-width: 580px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;">
+        <div>
+          <h3 style="font-size: 17px; font-weight: 900; color: #0f172a; margin: 0;">📥 Recuperar Dados / Lançamento Retroativo</h3>
+          <span style="font-size: 12px; color: #64748b;">Recupere pedidos do cache do navegador ou lance o que saiu nos dias 27 e 28</span>
+        </div>
+        <button onclick="fecharModalRecuperacao()" style="background: none; border: none; font-size: 20px; font-weight: 900; cursor: pointer; color: #64748b;">✕</button>
+      </div>
+
+      <!-- SELETOR DE MODO (ABAS) -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
+        <button type="button" id="btnAbaScanCache" onclick="alternarAbaRecuperacao('scan')" style="padding: 10px; border-radius: 8px; border: 2px solid #ea1d2c; background: #fff1f2; color: #9f1239; font-weight: 900; font-size: 12.5px; cursor: pointer;">
+          🔍 1. Varrer Cache Local
+        </button>
+        <button type="button" id="btnAbaLancamentoManual" onclick="alternarAbaRecuperacao('manual')" style="padding: 10px; border-radius: 8px; border: 2px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 900; font-size: 12.5px; cursor: pointer;">
+          📝 2. Lançar Sessão (Dias 27/28)
+        </button>
+      </div>
+
+      <!-- ABA 1: SCAN DO CACHE DO NAVEGADOR -->
+      <div id="secaoScanCache">
+        <div style="background: #f8fafc; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 12.5px; color: #475569;">
+          Esta ferramenta varre o histórico de pedidos armazenado no cache local deste navegador (notebook ou celular da cozinha) e os restaura para o banco de dados oficial e estoque.
+        </div>
+        <div id="resultadoScanCache" style="margin-bottom: 14px; max-height: 220px; overflow-y: auto;">
+          <p style="text-align: center; color: #64748b; font-size: 12.5px; padding: 10px;">Clique no botão abaixo para escanear o cache deste dispositivo.</p>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button onclick="escanearCacheLocal()" style="background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+            🔍 Escanear Este Navegador
+          </button>
+          <button id="btnRestaurarCache" onclick="confirmarRestauracaoCache()" style="display: none; background: #15803d; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 900; font-size: 12.5px; cursor: pointer;">
+            🚀 Restaurar Pedidos e Dar Baixa
+          </button>
+        </div>
+      </div>
+
+      <!-- ABA 2: LANÇADOR RETROATIVO DE SESSÃO -->
+      <div id="secaoLancamentoManual" style="display: none;">
+        <div style="background: #fefce8; border: 1.5px solid #fde047; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 12.5px; color: #854d0e;">
+          Digite abaixo quantos lanches, bebidas e sobremesas foram preparados na sessão dos amigos (27/11) ou da família (28/11). O sistema dará baixa automática exata de cada pão, salsicha, queijo, purê e embalagem no estoque!
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">Data da Sessão:</label>
+            <select id="recupDataSessao" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 12.5px; font-weight: 700;">
+              <option value="2026-11-27T21:00:00.000Z">27/11/2026 (Sessão Amigos)</option>
+              <option value="2026-11-28T22:00:00.000Z">28/11/2026 (Sessão Família)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">Identificação:</label>
+            <input type="text" id="recupDescSessao" value="Sessão de Feedbacks Presencial" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 12.5px; font-weight: 700;">
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px;">
+          <span style="font-size: 12px; font-weight: 900; color: #0f172a; text-transform: uppercase; display: block; margin-bottom: 8px;">Quantidades Preparadas na Sessão:</span>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>⭐ Mordidaço em Dobro:</span>
+              <input type="number" min="0" value="0" id="recupQtdDobro" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>🌭 Mordidaço Clássico:</span>
+              <input type="number" min="0" value="0" id="recupQtdClassico" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>👑 Mordidaço Tudão:</span>
+              <input type="number" min="0" value="0" id="recupQtdTudao" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>🥓 Mordidaço Bacon:</span>
+              <input type="number" min="0" value="0" id="recupQtdBacon" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>🍗 Mordidaço Cremoso:</span>
+              <input type="number" min="0" value="0" id="recupQtdCremoso" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>🌱 Mordidaço Queijudo (VEG):</span>
+              <input type="number" min="0" value="0" id="recupQtdQueijudo" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>🍋 Tortinhas de Limão (160ml):</span>
+              <input type="number" min="0" value="0" id="recupQtdTortinha" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+              <span>🍫 Escondidinhos Ninho (160ml):</span>
+              <input type="number" min="0" value="0" id="recupQtdEscondidinho" style="width: 50px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 6px; grid-column: span 2;">
+              <span>🥤 Refrigerantes em Lata (Consumo Total):</span>
+              <input type="number" min="0" value="0" id="recupQtdRefris" style="width: 60px; text-align: center; font-weight: 900; padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1;">
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button onclick="fecharModalRecuperacao()" style="background: #f1f5f9; color: #475569; border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+            Cancelar
+          </button>
+          <button onclick="lancarSessaoRetroativa()" style="background: #15803d; color: #ffffff; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 900; font-size: 13px; cursor: pointer;">
+            💾 Gravar Sessão & Abater do Estoque
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1809,6 +1926,224 @@
           input.value = '';
           input.focus();
         }
+      }
+    }
+
+    let pedidosCacheDetectados = [];
+
+    function abrirModalRecuperacao() {
+      document.getElementById('modalRecuperacaoEstoque').style.display = 'flex';
+      alternarAbaRecuperacao('scan');
+      escanearCacheLocal();
+    }
+
+    function fecharModalRecuperacao() {
+      document.getElementById('modalRecuperacaoEstoque').style.display = 'none';
+    }
+
+    function alternarAbaRecuperacao(aba) {
+      const btnScan = document.getElementById('btnAbaScanCache');
+      const btnManual = document.getElementById('btnAbaLancamentoManual');
+      const secScan = document.getElementById('secaoScanCache');
+      const secManual = document.getElementById('secaoLancamentoManual');
+
+      if (aba === 'scan') {
+        btnScan.style.borderColor = '#ea1d2c';
+        btnScan.style.background = '#fff1f2';
+        btnScan.style.color = '#9f1239';
+        btnManual.style.borderColor = '#cbd5e1';
+        btnManual.style.background = '#ffffff';
+        btnManual.style.color = '#475569';
+        secScan.style.display = 'block';
+        secManual.style.display = 'none';
+      } else {
+        btnManual.style.borderColor = '#15803d';
+        btnManual.style.background = '#f0fdf4';
+        btnManual.style.color = '#166534';
+        btnScan.style.borderColor = '#cbd5e1';
+        btnScan.style.background = '#ffffff';
+        btnScan.style.color = '#475569';
+        secScan.style.display = 'none';
+        secManual.style.display = 'block';
+      }
+    }
+
+    function escanearCacheLocal() {
+      const container = document.getElementById('resultadoScanCache');
+      const btnRestaurar = document.getElementById('btnRestaurarCache');
+      pedidosCacheDetectados = [];
+
+      try {
+        const histCache = JSON.parse(localStorage.getItem('mordidaco_historico_cache') || '[]');
+        const pedCache = JSON.parse(localStorage.getItem('mordidaco_pedidos_cache') || '[]');
+        const meusCache = JSON.parse(localStorage.getItem('mordidaco_meus_pedidos') || '[]');
+
+        const mapa = new Map();
+        [...histCache, ...pedCache, ...meusCache].forEach(p => {
+          if (p && p.id) mapa.set(String(p.id), p);
+        });
+
+        pedidosCacheDetectados = Array.from(mapa.values());
+      } catch (e) {
+        console.warn('Erro ao ler cache local:', e);
+      }
+
+      if (pedidosCacheDetectados.length === 0) {
+        container.innerHTML = `
+          <div style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 8px; padding: 16px; text-align: center;">
+            <span style="font-size: 24px;">📭</span>
+            <p style="font-size: 13px; font-weight: 800; color: #475569; margin: 6px 0 2px 0;">Nenhum pedido encontrado no cache deste navegador.</p>
+            <small style="color: #64748b;">(Se os testes foram feitos em outro aparelho ou guia anônima, use a aba <strong>"2. Lançar Sessão (Dias 27/28)"</strong> acima para registrar em 1 clique!)</small>
+          </div>
+        `;
+        if (btnRestaurar) btnRestaurar.style.display = 'none';
+      } else {
+        let html = `
+          <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 12.5px; color: #166534; font-weight: 800;">
+            ✓ Encontrados <strong>${pedidosCacheDetectados.length} pedidos</strong> salvos na memória deste dispositivo!
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+        `;
+        pedidosCacheDetectados.forEach(p => {
+          const valor = Number(p.total || 0).toFixed(2).replace('.', ',');
+          const cliente = p.cliente ? p.cliente.nome : 'Cliente';
+          const dataFmt = p.criadoEm ? new Date(p.criadoEm).toLocaleDateString('pt-BR') : '';
+          html += `
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; font-size: 12px;">
+              <div>
+                <strong>#${p.numero || '?'} - ${cliente}</strong> <small style="color: #64748b;">(${dataFmt})</small><br>
+                <span style="color: #64748b;">${(p.itens || []).map(i => i.nome).join(', ')}</span>
+              </div>
+              <strong style="color: #15803d; font-size: 13px;">R$ ${valor}</strong>
+            </div>
+          `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+        if (btnRestaurar) btnRestaurar.style.display = 'inline-block';
+      }
+    }
+
+    async function confirmarRestauracaoCache() {
+      if (!pedidosCacheDetectados || pedidosCacheDetectados.length === 0) return;
+      if (!confirm(`Confirmar a restauração de ${pedidosCacheDetectados.length} pedidos e dar baixa automática no estoque?`)) return;
+
+      try {
+        const res = await fetch('/api/pedidos/restaurar-lote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pedidosParaRestaurar: pedidosCacheDetectados,
+            deduzirEstoque: true
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert(`✓ Sucesso! ${data.totalRestaurados} pedidos restaurados com baixa realizada no estoque!`);
+          fecharModalRecuperacao();
+          carregarDashboardBusiness();
+        } else {
+          alert('Erro ao restaurar: ' + (data.error || 'Erro desconhecido'));
+        }
+      } catch (e) {
+        alert('Erro ao conectar ao servidor: ' + e.message);
+      }
+    }
+
+    async function lancarSessaoRetroativa() {
+      const dataSessao = document.getElementById('recupDataSessao').value;
+      const descSessao = document.getElementById('recupDescSessao').value.trim() || 'Sessão Presencial';
+
+      const qDobro = Number(document.getElementById('recupQtdDobro').value) || 0;
+      const qClassico = Number(document.getElementById('recupQtdClassico').value) || 0;
+      const qTudao = Number(document.getElementById('recupQtdTudao').value) || 0;
+      const qBacon = Number(document.getElementById('recupQtdBacon').value) || 0;
+      const qCremoso = Number(document.getElementById('recupQtdCremoso').value) || 0;
+      const qQueijudo = Number(document.getElementById('recupQtdQueijudo').value) || 0;
+      const qTortinha = Number(document.getElementById('recupQtdTortinha').value) || 0;
+      const qEscondidinho = Number(document.getElementById('recupQtdEscondidinho').value) || 0;
+      const qRefris = Number(document.getElementById('recupQtdRefris').value) || 0;
+
+      const totalLanches = qDobro + qClassico + qTudao + qBacon + qCremoso + qQueijudo;
+      if (totalLanches === 0 && qTortinha === 0 && qEscondidinho === 0 && qRefris === 0) {
+        alert('Por favor, informe ao menos 1 item preparado para lançar a sessão.');
+        return;
+      }
+
+      if (!confirm(`Confirmar o lançamento retroativo de ${totalLanches} hot dogs, ${qRefris} bebidas e ${qTortinha + qEscondidinho} sobremesas com baixa automática no estoque?`)) return;
+
+      const itens = [];
+      let totalGeral = 0;
+
+      if (qDobro > 0) {
+        itens.push({ id: 'mordidaco-em-dobro', nome: 'Mordidaço em Dobro', formato: 'Tradicional no Pão', preco: 20.00, quantidade: qDobro });
+        totalGeral += (qDobro * 20.00);
+      }
+      if (qClassico > 0) {
+        itens.push({ id: 'mordidaco-classico', nome: 'Mordidaço Clássico', formato: 'Tradicional no Pão', preco: 20.00, quantidade: qClassico });
+        totalGeral += (qClassico * 20.00);
+      }
+      if (qTudao > 0) {
+        itens.push({ id: 'mordidaco-tudao', nome: 'Mordidaço Tudão', formato: 'Tradicional no Pão', preco: 20.00, quantidade: qTudao });
+        totalGeral += (qTudao * 20.00);
+      }
+      if (qBacon > 0) {
+        itens.push({ id: 'mordidaco-bacon', nome: 'Mordidaço Bacon', formato: 'Tradicional no Pão', preco: 20.00, quantidade: qBacon });
+        totalGeral += (qBacon * 20.00);
+      }
+      if (qCremoso > 0) {
+        itens.push({ id: 'mordidaco-cremoso', nome: 'Mordidaço Cremoso', formato: 'Tradicional no Pão', preco: 20.00, quantidade: qCremoso });
+        totalGeral += (qCremoso * 20.00);
+      }
+      if (qQueijudo > 0) {
+        itens.push({ id: 'mordidaco-queijudo', nome: 'Mordidaço Queijudo (VEG)', formato: 'Tradicional no Pão', preco: 20.00, quantidade: qQueijudo });
+        totalGeral += (qQueijudo * 20.00);
+      }
+      if (qTortinha > 0) {
+        itens.push({ id: 'sobremesa-tortinha-limao', nome: 'Tortinha de Limão no Pote (160ml)', preco: 5.00, quantidade: qTortinha });
+        totalGeral += (qTortinha * 5.00);
+      }
+      if (qEscondidinho > 0) {
+        itens.push({ id: 'sobremesa-escondidinho-nutella', nome: 'Escondidinho de Ninho com Nutella e Brownie (160ml)', preco: 15.90, quantidade: qEscondidinho });
+        totalGeral += (qEscondidinho * 15.90);
+      }
+      if (qRefris > 0) {
+        itens.push({ id: 'refri-coca-lata', nome: 'Coca-Cola 350ml Lata', preco: 6.00, quantidade: qRefris });
+      }
+
+      const pedidoRetroativo = {
+        id: `PED-RETRO-${Date.now()}`,
+        numero: Math.floor(100 + Math.random() * 800),
+        criadoEm: dataSessao,
+        cliente: { nome: descSessao, telefone: '(19) 99788-1550' },
+        entrega: { tipo: 'Presencial', endereco: 'Rua Virgínio Vescovi, 400 - Casa A', bairro: 'Jardim Tamoio', taxa: 0 },
+        itens: itens,
+        pagamento: 'Pix omordidaco@gmail.com',
+        subtotal: totalGeral,
+        taxaEntrega: 0,
+        total: totalGeral,
+        status: 'Entregue'
+      };
+
+      try {
+        const res = await fetch('/api/pedidos/restaurar-lote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pedidosParaRestaurar: [pedidoRetroativo],
+            deduzirEstoque: true
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert('✓ Sessão registrada com sucesso! Estoque e métricas financeiras atualizados com precisão!');
+          fecharModalRecuperacao();
+          carregarDashboardBusiness();
+        } else {
+          alert('Erro ao registrar: ' + (data.error || 'Erro desconhecido'));
+        }
+      } catch (e) {
+        alert('Erro de conexão: ' + e.message);
       }
     }
 
