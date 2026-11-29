@@ -2248,18 +2248,12 @@
           <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="width: 100%; background: #2563eb; color: #ffffff; padding: 14px; font-weight: 900; border-radius: 10px; border: none; cursor: pointer; font-size: 15px; margin-bottom: 8px; box-shadow: 0 4px 14px rgba(37,99,235,0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
             <span>🔥 Iniciar Preparo</span> ➔
           </button>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="flex: 1.2; background: #0f172a; color: #ffffff; padding: 10px 4px; font-weight: 850; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Imprimir Via Curta da Cozinha (Bancada da Monique)">
-              👨‍🍳 <span>Cozinha</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" onclick="imprimirComanda('${p.id}')" style="flex: 1; background: #0f172a; color: #ffffff; padding: 11px; font-weight: 850; border-radius: 10px; border: none; cursor: pointer; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+              🖨️ <span>Imprimir Comanda</span>
             </button>
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1.1; background: #0284c7; color: #ffffff; padding: 10px 4px; font-weight: 850; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Imprimir Recibo de Entrega / Sacola do Motoboy">
-              🛵 <span>Entrega</span>
-            </button>
-            <button type="button" onclick="imprimirComanda('${p.id}', 'ambas')" style="background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #475569; padding: 10px 8px; font-weight: 900; border-radius: 8px; cursor: pointer; font-size: 11.5px;" title="Imprimir as 2 Vias (Cozinha + Entrega juntas com linha de corte)">
-              ✂️ 2 Vias
-            </button>
-            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 10px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Cancelar Pedido">
-              ❌
+            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 14px; font-weight: 800; border-radius: 10px; cursor: pointer; font-size: 12.5px; display: flex; align-items: center; gap: 4px;" title="Cancelar Pedido">
+              ❌ Cancelar
             </button>
           </div>
         `;
@@ -2268,20 +2262,14 @@
           <button type="button" onclick="alterarStatus('${p.id}', '${isRetirada ? 'Entregue' : 'Saiu p/ Entrega'}')" style="width: 100%; background: ${isRetirada ? '#16a34a' : '#7c3aed'}; color: #ffffff; padding: 14px; font-weight: 900; border-radius: 10px; border: none; cursor: pointer; font-size: 15px; margin-bottom: 8px; box-shadow: 0 4px 14px ${isRetirada ? 'rgba(22,163,74,0.3)' : 'rgba(124,58,237,0.3)'}; display: flex; align-items: center; justify-content: center; gap: 8px;">
             <span>${isRetirada ? '🛍️ Entregar ao Cliente no Balcão' : '🛵 Despachar (Com Motoboy)'}</span> ➔
           </button>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="flex: 1.2; background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 4px; font-weight: 850; border-radius: 8px; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Re-imprimir Via da Cozinha">
-              👨‍🍳 <span>Cozinha</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" onclick="imprimirComanda('${p.id}')" style="flex: 1; background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 11px; font-weight: 850; border-radius: 10px; cursor: pointer; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+              🖨️ <span>Re-imprimir Comanda</span>
             </button>
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1.1; background: #0284c7; color: #ffffff; padding: 10px 4px; font-weight: 850; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 3px;" title="Imprimir Recibo de Entrega / Sacola">
-              🛵 <span>Entrega</span>
-            </button>
-            <button type="button" onclick="imprimirComanda('${p.id}', 'ambas')" style="background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #475569; padding: 10px 8px; font-weight: 900; border-radius: 8px; cursor: pointer; font-size: 11.5px;" title="Imprimir as 2 Vias">
-              ✂️ 2 Vias
-            </button>
-            <button type="button" onclick="alterarStatus('${p.id}', 'Pendente')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para pendente">
+            <button type="button" onclick="alterarStatus('${p.id}', 'Pendente')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 12px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para pendente">
               ↩️
             </button>
-            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 10px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Cancelar Pedido">
+            <button type="button" onclick="abrirModalCancelar('${p.id}')" style="background: #fff1f2; border: 1.5px solid #fca5a5; color: #dc2626; padding: 10px 12px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12.5px;" title="Cancelar Pedido">
               ❌
             </button>
           </div>
@@ -2291,32 +2279,26 @@
           <button type="button" onclick="alterarStatus('${p.id}', 'Entregue')" style="width: 100%; background: #16a34a; color: #ffffff; padding: 14px; font-weight: 900; border-radius: 10px; border: none; cursor: pointer; font-size: 15px; margin-bottom: 8px; box-shadow: 0 4px 14px rgba(22,163,74,0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
             <span>✅ Concluir (Marcar Entregue)</span> ➔
           </button>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" onclick="abrirWhatsAppAviso('${p.id}')" style="flex: 1.2; background: #25d366; color: #ffffff; border: none; padding: 10px 6px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12.5px;">
+          <div style="display: flex; gap: 8px;">
+            <button type="button" onclick="abrirWhatsAppAviso('${p.id}')" style="flex: 1; background: #25d366; color: #ffffff; border: none; padding: 11px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 13px;">
               📲 Avisar no Zap
             </button>
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1; background: #0284c7; color: #ffffff; border: none; padding: 10px 6px; font-weight: 800; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Re-imprimir Recibo de Entrega">
-              🛵 Entrega
+            <button type="button" onclick="imprimirComanda('${p.id}')" style="background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 11px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;" title="Imprimir Comanda">
+              🖨️
             </button>
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 10px; border-radius: 8px; cursor: pointer; font-size: 12px;" title="Re-imprimir Via Cozinha">
-              👨‍🍳
-            </button>
-            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para preparo">
+            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 11px 12px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;" title="Voltar para preparo">
               ↩️
             </button>
           </div>
         `;
       } else if (p.status === 'Entregue') {
         acoesFluxoHtml = `
-          <div style="display: flex; gap: 6px;">
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cliente')" style="flex: 1; background: #ffffff; color: #0284c7; border: 1.5px solid #38bdf8; padding: 10px; font-weight: 800; border-radius: 8px; font-size: 12.5px; cursor: pointer;">
-              🛵 Recibo Entrega
+          <div style="display: flex; gap: 8px;">
+            <button type="button" onclick="imprimirComanda('${p.id}')" style="flex: 1; background: #ffffff; color: #15803d; border: 1.5px solid #86efac; padding: 10px; font-weight: 800; border-radius: 8px; font-size: 13px; cursor: pointer;">
+              🖨️ Imprimir Comanda
             </button>
-            <button type="button" onclick="imprimirComanda('${p.id}', 'cozinha')" style="flex: 1; background: #ffffff; color: #15803d; border: 1.5px solid #86efac; padding: 10px; font-weight: 800; border-radius: 8px; font-size: 12.5px; cursor: pointer;">
-              👨‍🍳 Via Cozinha
-            </button>
-            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;">
-              ↩️
+            <button type="button" onclick="alterarStatus('${p.id}', 'Em Preparo')" style="background: none; border: 1.5px dashed #cbd5e1; color: #64748b; padding: 10px 12px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer;">
+              ↩️ Reabrir
             </button>
           </div>
         `;
@@ -3279,21 +3261,14 @@
         `;
       }
 
-      let htmlFinal = '';
-      if (tipo === 'cozinha') {
-        htmlFinal = gerarViaCozinhaHtml();
-      } else if (tipo === 'cliente') {
-        htmlFinal = gerarViaClienteHtml();
-      } else {
-        htmlFinal = `
-          ${gerarViaCozinhaHtml()}
-          <div style="margin: 4mm 0; border-top: 2.5px dashed #000000; text-align: center; font-size: 9pt; font-weight: 950; padding-top: 2mm;">
-            ✂️ ----------------- CORTE AQUI ----------------- ✂️<br>
-            VIA DA SACOLA / ENTREGA
-          </div>
-          ${gerarViaClienteHtml()}
-        `;
-      }
+      const htmlFinal = `
+        ${gerarViaCozinhaHtml()}
+        <div style="margin: 4mm 0; border-top: 2.5px dashed #000000; border-bottom: 2.5px dashed #000000; padding: 2.5mm 0; text-align: center; font-size: 10.5pt; font-weight: 950; letter-spacing: 0.5px; line-height: 1.35; color: #000000;">
+          ✂️ - - - - - - CORTE NA TESOURA - - - - - - ✂️<br>
+          <span style="font-size: 9pt;">▲ CIMA: MONIQUE (BANCADA) • ▼ BAIXO: SACOLA (ENTREGA)</span>
+        </div>
+        ${gerarViaClienteHtml()}
+      `;
 
       printArea.innerHTML = htmlFinal;
       window.print();
