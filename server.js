@@ -830,7 +830,7 @@ const CARDAPIO = {
           ]
         },
         { id: "suco-delvalle-goiaba", nome: "Suco Del Valle Goiaba 290ml (Lata)", preco: 6.50, imagem: "assets/produtos/dell_valle_goiaba.jpg" },
-        { id: "suco-delvalle-pessego", nome: "Suco Del Valle Pêssego 290ml (Lata)", preco: 6.50, imagem: "assets/produtos/dell_valle_goiaba.jpg" },
+        { id: "suco-delvalle-pessego", nome: "Suco Del Valle Pêssego 290ml (Lata)", preco: 6.50, imagem: "assets/produtos/dell_valle_pessego.jpg" },
         { id: "suco-delvalle-limon", nome: "Refresco Del Valle Limon Tropical 290ml", preco: 6.50, imagem: "assets/produtos/dell_valle_limonada.jpg" },
         { id: "cerveja-original-lata", nome: "Cerveja Original 350ml (Lata)", preco: 7.50, imagem: "assets/produtos/original_lata.webp" },
         { id: "cerveja-heineken-ln", nome: "Cerveja Heineken 330ml (Long Neck)", preco: 10.00, imagem: "assets/produtos/heineken_longneck.jpg" },

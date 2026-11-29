@@ -59,7 +59,7 @@ async function sincronizarCardapioCompleto() {
       app_item_ids: [
         'agua_mineral_sem_gas', 'agua_mineral_com_gas',
         'refri_coca_lata',
-        'suco_delvalle_goiaba', 'suco_delvalle_limon',
+        'suco_delvalle_goiaba', 'suco_delvalle_pessego', 'suco_delvalle_limon',
         'cerveja_original_lata', 'cerveja_heineken_ln',
         'refri_guarana_1500ml', 'refri_coca_2500ml'
       ]
@@ -104,6 +104,7 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'mod_coca_lata', item_name: '1x Coca-Cola Original 350ml (Lata)', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_coca_zero_lata', item_name: '1x Coca-Cola Zero 350ml (Lata)', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_delvalle_goiaba', item_name: '1x Suco Del Valle Goiaba 290ml (Lata)', price: 0, status: 1, is_sold_separately: false },
+    { app_item_id: 'mod_delvalle_pessego', item_name: '1x Suco Del Valle Pêssego 290ml (Lata)', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_delvalle_limon', item_name: '1x Refresco Del Valle Limon Tropical 290ml', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_agua_mineral', item_name: '1x Água Mineral Cristal Gold 510ml (sem gás)', price: 0, status: 1, is_sold_separately: false },
 
@@ -275,6 +276,7 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'agua_mineral_com_gas', item_name: 'Água Mineral Nestlé Pureza Vital 510ml (com gás)', price: 550, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/agua_com_gas.jpg', short_desc: 'Garrafa 510ml gelada' },
     { app_item_id: 'refri_coca_lata', item_name: 'Coca-Cola 350ml Lata (Normal ou Zero)', price: 790, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/coca-normal_lata.jpg', short_desc: 'Lata 350ml gelada. Escolha Normal (Original) ou Zero Açúcar.', app_modifier_group_ids: ['mg_versao_coca_lata'] },
     { app_item_id: 'suco_delvalle_goiaba', item_name: 'Suco Del Valle Goiaba 290ml (Lata)', price: 850, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/dell_valle_goiaba.jpg', short_desc: 'Lata 290ml gelada' },
+    { app_item_id: 'suco_delvalle_pessego', item_name: 'Suco Del Valle Pêssego 290ml (Lata)', price: 850, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/dell_valle_pessego.jpg', short_desc: 'Lata 290ml gelada' },
     { app_item_id: 'suco_delvalle_limon', item_name: 'Refresco Del Valle Limon Tropical 290ml', price: 850, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/dell_valle_limonada.jpg', short_desc: 'Lata 290ml refrescante e gelada' },
     { app_item_id: 'cerveja_original_lata', item_name: 'Cerveja Original 350ml (Lata)', price: 990, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/original_lata.webp', short_desc: 'Lata 350ml trincando de gelada' },
     { app_item_id: 'cerveja_heineken_ln', item_name: 'Cerveja Heineken 330ml (Long Neck)', price: 1290, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/heineken_longneck.jpg', short_desc: 'Long Neck 330ml gelada' },
@@ -461,6 +463,7 @@ async function sincronizarCardapioCompleto() {
         { app_item_id: 'mod_coca_lata', price: 0 },
         { app_item_id: 'mod_coca_zero_lata', price: 0 },
         { app_item_id: 'mod_delvalle_goiaba', price: 0 },
+        { app_item_id: 'mod_delvalle_pessego', price: 0 },
         { app_item_id: 'mod_delvalle_limon', price: 0 },
         { app_item_id: 'mod_agua_mineral', price: 0 }
       ]
@@ -476,6 +479,7 @@ async function sincronizarCardapioCompleto() {
         { app_item_id: 'mod_coca_lata', price: 0 },
         { app_item_id: 'mod_coca_zero_lata', price: 0 },
         { app_item_id: 'mod_delvalle_goiaba', price: 0 },
+        { app_item_id: 'mod_delvalle_pessego', price: 0 },
         { app_item_id: 'mod_delvalle_limon', price: 0 },
         { app_item_id: 'mod_agua_mineral', price: 0 }
       ]
