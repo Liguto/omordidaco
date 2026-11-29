@@ -7,6 +7,35 @@ const fs = require('fs');
 const path = require('path');
 
 const ARQUIVO_ESTOQUE = path.join(__dirname, 'estoque.json');
+const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+
+async function salvarEstoqueNuvem(dados) {
+  if (!KV_URL || !KV_TOKEN) return;
+  try {
+    await fetch(`${KV_URL}/set/omordidaco_estoque`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${KV_TOKEN}` },
+      body: JSON.stringify(dados)
+    });
+  } catch (e) {}
+}
+
+async function carregarEstoqueNuvem() {
+  if (!KV_URL || !KV_TOKEN) return null;
+  try {
+    const res = await fetch(`${KV_URL}/get/omordidaco_estoque`, {
+      headers: { Authorization: `Bearer ${KV_TOKEN}` }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.result) {
+        return typeof data.result === 'string' ? JSON.parse(data.result) : data.result;
+      }
+    }
+  } catch (e) {}
+  return null;
+}
 
 function carregarEstoque() {
   try {
@@ -23,11 +52,11 @@ function carregarEstoque() {
 function salvarEstoque(dados) {
   try {
     fs.writeFileSync(ARQUIVO_ESTOQUE, JSON.stringify(dados, null, 2), 'utf8');
-    return true;
   } catch (err) {
     console.error('Erro ao salvar estoque.json:', err.message);
-    return false;
   }
+  salvarEstoqueNuvem(dados);
+  return true;
 }
 
 /**
@@ -632,6 +661,8 @@ function calcularMetricasBusiness(todosPedidos, estoqueData) {
 module.exports = {
   carregarEstoque,
   salvarEstoque,
+  salvarEstoqueNuvem,
+  carregarEstoqueNuvem,
   deduzirEstoquePorPedido,
   ajustarEstoqueManual,
   adicionarEntradaEstoque,

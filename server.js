@@ -101,6 +101,34 @@ async function carregarClientesNuvem() {
   return false;
 }
 
+async function salvarHistoricoNuvem() {
+  if (!KV_URL || !KV_TOKEN) return;
+  try {
+    await fetch(`${KV_URL}/set/omordidaco_historico`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${KV_TOKEN}` },
+      body: JSON.stringify(historicoPedidos)
+    });
+  } catch (e) {}
+}
+
+async function carregarHistoricoNuvem() {
+  if (!KV_URL || !KV_TOKEN) return false;
+  try {
+    const res = await fetch(`${KV_URL}/get/omordidaco_historico`, {
+      headers: { Authorization: `Bearer ${KV_TOKEN}` }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.result) {
+        historicoPedidos = typeof data.result === 'string' ? JSON.parse(data.result) : data.result;
+        return true;
+      }
+    }
+  } catch (e) {}
+  return false;
+}
+
 async function despacharEventoNuvem(evento) {
   try {
     const isStatusUpdate = evento.tipo === 'status_atualizado';
@@ -190,6 +218,7 @@ function salvarHistorico() {
   } catch (err) {
     console.warn('Aviso: Gravação de histórico em disco ignorada em ambiente Serverless:', err.message);
   }
+  salvarHistoricoNuvem();
 }
 
 function recarregarHistoricoDoDisco() {
@@ -1836,6 +1865,34 @@ app.post(['/api/business/estoque/ajustar', '/business/estoque/ajustar'], (req, r
 
   res.json({ sucesso: true, item: itemAtualizado });
 });
+
+// Sincronização inicial com Upstash Redis ao iniciar o servidor
+(async () => {
+  if (KV_URL && KV_TOKEN) {
+    console.log('[UPSTASH REDIS] Conectado! Sincronizando dados em nuvem...');
+    try {
+      await Promise.allSettled([
+        carregarPedidosNuvem(),
+        carregarHistoricoNuvem(),
+        carregarClientesNuvem()
+      ]);
+      const estoqueNuvem = await gestaoEstoque.carregarEstoqueNuvem();
+      if (estoqueNuvem && estoqueNuvem.insumos && estoqueNuvem.insumos.length > 0) {
+        fs.writeFileSync(path.join(__dirname, 'estoque.json'), JSON.stringify(estoqueNuvem, null, 2), 'utf8');
+        console.log('[UPSTASH REDIS] ✓ Estoque restaurado da nuvem!');
+      } else {
+        const localEst = gestaoEstoque.carregarEstoque();
+        if (localEst && localEst.insumos && localEst.insumos.length > 0) {
+          await gestaoEstoque.salvarEstoqueNuvem(localEst);
+          console.log('[UPSTASH REDIS] ✓ Estoque inicial gravado na nuvem!');
+        }
+      }
+      console.log(`[UPSTASH REDIS] ✓ Concluído! Pedidos: ${pedidos.length} | Histórico: ${historicoPedidos.length} | Clientes: ${clientes.length}`);
+    } catch (e) {
+      console.warn('[UPSTASH REDIS] Aviso ao sincronizar com nuvem:', e.message);
+    }
+  }
+})();
 
 // Exporta o app para o Vercel Serverless
 module.exports = app;
