@@ -689,7 +689,8 @@ const CARDAPIO = {
             { label: "2º Mordidaço em Dobro" }
           ],
           destaque: true,
-          isLanche: true
+          isLanche: true,
+          disponivel: false
         }
       ]
     },
@@ -777,7 +778,8 @@ const CARDAPIO = {
           descricao: "Camadas cremosas de brigadeiro de Leite Ninho® (leite condensado, creme de leite, Leite Ninho puro e manteiga sem sal), pedaços generosos de brownie artesanal (chocolate meio amargo nobre, cacau 50%, ovos, farinha e manteiga) e muita Nutella® Ferrero pura. Uma explosão aveludada! Acompanha colherzinha lacrada! (~155g).",
           preco: 15.90,
           destaque: true,
-          isSobremesa: true
+          isSobremesa: true,
+          disponivel: false
         }
       ]
     },
@@ -903,7 +905,9 @@ app.get(['/api/cardapio', '/cardapio'], (req, res) => {
 
   const categoriasOrdenadas = categoriasBase.map(cat => ({
     ...cat,
-    itens: [...cat.itens].sort((a, b) => (Number(a.preco) || 0) - (Number(b.preco) || 0))
+    itens: [...cat.itens]
+      .filter(item => item.disponivel !== false)
+      .sort((a, b) => (Number(a.preco) || 0) - (Number(b.preco) || 0))
   }));
 
   const resposta = {

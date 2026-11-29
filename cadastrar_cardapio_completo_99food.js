@@ -30,7 +30,7 @@ async function sincronizarCardapioCompleto() {
       category_name: '⭐ Combos Campeões (Mais Pedidos)',
       app_item_ids: [
         'combo_solo_classico', 'combo_solo_campeao', 'combo_completo_sobremesa',
-        'combo_solo_tudao', 'combo_casal', 'combo_familia', 'combo_casal_vip'
+        'combo_solo_tudao', 'combo_casal', 'combo_familia'
       ]
     },
     {
@@ -41,7 +41,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_category_id: 'cat_sobremesas',
       category_name: '🍰 Sobremesas no Pote (160ml)',
-      app_item_ids: ['sobremesa_tortinha_limao', 'sobremesa_escondidinho_nutella']
+      app_item_ids: ['sobremesa_tortinha_limao']
     },
     {
       app_category_id: 'cat_adicionais',
@@ -177,7 +177,7 @@ async function sincronizarCardapioCompleto() {
       app_item_id: 'combo_casal_vip',
       item_name: 'Mordidaço Casal VIP (com Sobremesas)',
       price: 9690,
-      status: 1,
+      status: 2,
       is_sold_separately: true,
       short_desc: '2 Mordidaços em Dobro + 2 Bebidas Geladas Lata/Água + 1 Tortinha de Limão (160ml) + 1 Escondidinho de Ninho com Nutella e Brownie (160ml) + 2 Potes de Maionese da Casa (30ml). A experiência completa a dois!',
       app_modifier_group_ids: ['mg_formato_dog1', 'mg_formato_dog2', 'mg_refri_1', 'mg_refri_2', 'mg_molhos_casal', 'mg_adicionais']
@@ -252,7 +252,7 @@ async function sincronizarCardapioCompleto() {
       app_item_id: 'sobremesa_escondidinho_nutella',
       item_name: 'Escondidinho de Ninho com Nutella e Brownie (160ml)',
       price: 2190,
-      status: 1,
+      status: 2,
       is_sold_separately: true,
       short_desc: 'Brigadeiro cremoso de Leite Ninho® (leite condensado, creme de leite e manteiga), brownie artesanal nobre e Nutella® Ferrero pura. Acompanha colherzinha lacrada! (~155g).'
     },
