@@ -703,16 +703,17 @@
         display: block !important;
         visibility: visible !important;
         position: static !important; /* Altura exata pelo fluxo real */
+        box-sizing: border-box !important;
         width: 100% !important;
-        max-width: 56mm !important;
-        margin: 0 auto !important;
-        padding: 2mm 1mm 4mm 1mm !important;
+        max-width: 58mm !important;
+        margin: 0 !important;
+        padding: 2mm 2mm 4mm 4.5mm !important; /* Margem esquerda de 4.5mm elimina cortes da cabeça térmica e rolete */
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
         font-family: Arial, Helvetica, sans-serif !important;
-        font-size: 10.5pt !important;
+        font-size: 10pt !important;
         font-weight: 800 !important;
         line-height: 1.35 !important;
         color: #000000 !important;
@@ -1841,6 +1842,35 @@
       } catch(e) {}
     }
 
+    // Identificador automático do(s) lanche(s) que compõem cada combo
+    function identificarLancheDoCombo(nomeItem, idItem) {
+      const n = (nomeItem || '').toLowerCase();
+      const id = (idItem || '').toLowerCase();
+
+      if (n.includes('solo campeão') || n.includes('solo campeao') || id.includes('solo-campeao')) {
+        return '1x MORDIDAÇO EM DOBRO (2 Salsichas + Dobro de Muçarela)';
+      }
+      if (n.includes('solo clássico') || n.includes('solo classico') || id.includes('solo-classico')) {
+        return '1x MORDIDAÇO CLÁSSICO (1 Salsicha Sadia)';
+      }
+      if (n.includes('completo c/ sobremesa') || n.includes('completo com sobremesa') || id.includes('completo-sobremesa')) {
+        return '1x MORDIDAÇO EM DOBRO (+ 1x Tortinha de Limão 160ml)';
+      }
+      if (n.includes('solo tudão') || n.includes('solo tudao') || id.includes('solo-tudao')) {
+        return '1x MORDIDAÇO TUDÃO (O Gigante da Casa)';
+      }
+      if (n.includes('casal vip') || id.includes('casal-vip')) {
+        return '2x MORDIDAÇO EM DOBRO (+ 1x Tortinha + 1x Escondidinho Nutella)';
+      }
+      if (n.includes('combo mordidaço casal') || n.includes('combo casal') || id.includes('combo-casal')) {
+        return '2x MORDIDAÇO EM DOBRO';
+      }
+      if (n.includes('combo família') || n.includes('combo familia') || id.includes('combo-familia')) {
+        return '2x MORDIDAÇO EM DOBRO + 1x MORDIDAÇO CLÁSSICO';
+      }
+      return '';
+    }
+
     // Decomposição inteligente dos dogs de combo e itens individuais
     function decomporFormatoItem(formatoStr) {
       if (!formatoStr || typeof formatoStr !== 'string') return [];
@@ -2108,12 +2138,19 @@
           else if (pr === 21.9) nomeLimpo = 'Dog Tradicional do Mordidaço';
           else if (pr === 27.9) nomeLimpo = 'Dog Duplo Especial do Mordidaço';
         }
+        const lancheComboIncluso = identificarLancheDoCombo(nomeLimpo, i.id);
+
         itensHtml += `
           <li class="order-item-row" style="padding: 8px 0; border-bottom: 1px dashed #e2e8f0;">
             <div style="font-size: 15.5px; font-weight: 850; color: #0f172a; line-height: 1.3;">
               <span style="background: ${isIFood ? '#ea1d2c' : (is99Food ? '#d97706' : '#0f172a')}; color: #ffffff; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 900; margin-right: 6px;">${qtd}x</span>
               ${nomeLimpo}
             </div>
+            ${lancheComboIncluso ? `
+              <div style="margin: 4px 0 2px 32px; background: #fef3c7; border: 1.5px solid #fde68a; color: #92400e; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 950; display: inline-block;">
+                🌭 LANCHE: ${lancheComboIncluso}
+              </div>
+            ` : ''}
             ${i.formato ? formatarFormatoItemHtml(i.formato) : ''}
             ${i.observacoes ? formatarObservacoesHtml(i.observacoes) : ''}
           </li>
@@ -3025,6 +3062,16 @@
       p.itens.forEach(i => {
         const qtd = i.quantidade || 1;
         const nomeLimpo = i.nome ? i.nome.replace(/^\d+x\s*/i, '') : 'Item';
+        const lancheComboIncluso = identificarLancheDoCombo(nomeLimpo, i.id);
+
+        let bannerLancheCombo = '';
+        if (lancheComboIncluso) {
+          bannerLancheCombo = `
+            <div style="font-size: 11pt; font-weight: 950; color: #000000; margin: 3px 0 3px 0; border-left: 3px solid #000000; padding-left: 2mm;">
+              🌭 LANCHE: ${lancheComboIncluso}
+            </div>
+          `;
+        }
 
         let formatoTicketHtml = '';
         const dogs = decomporFormatoItem(i.formato);
@@ -3165,6 +3212,7 @@
         html += `
           <div class="ticket-item" style="border-bottom: 1.5px dashed #000000; padding-bottom: 5px; margin-bottom: 8px;">
             <div style="font-size: 13pt; font-weight: 950; text-transform: uppercase; line-height: 1.25;">• ${qtd}x ${nomeLimpo}</div>
+            ${bannerLancheCombo}
             ${formatoTicketHtml}
             ${retiradasTicketHtml}
             ${adicionaisTicketHtml}
