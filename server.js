@@ -615,7 +615,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: false,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_classico.jpg"
         },
         {
           id: "combo-solo-campeao",
@@ -625,7 +626,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: true,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_em_dobro.jpg"
         },
         {
           id: "combo-completo-sobremesa",
@@ -635,7 +637,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: true,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_em_dobro.jpg"
         },
         {
           id: "combo-solo-tudao",
@@ -645,7 +648,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: false,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_tudao.jpg"
         },
         {
           id: "combo-casal",
@@ -659,7 +663,8 @@ const CARDAPIO = {
             { label: "2º Mordidaço em Dobro" }
           ],
           destaque: true,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_em_dobro.jpg"
         },
         {
           id: "combo-familia-mordidaco",
@@ -675,7 +680,8 @@ const CARDAPIO = {
             { label: "3º Mordidaço Clássico" }
           ],
           destaque: false,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_em_dobro.jpg"
         },
         {
           id: "combo-casal-vip",
@@ -706,7 +712,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: false,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_classico.jpg"
         },
         {
           id: "mordidaco-duplo",
@@ -716,7 +723,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: true,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_em_dobro.jpg"
         },
         {
           id: "mordidaco-veg",
@@ -726,7 +734,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: false,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_queijudo.jpg"
         },
         {
           id: "mordidaco-bacon",
@@ -736,7 +745,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: false,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_bacon.jpg"
         },
         {
           id: "mordidaco-frango-catupiry",
@@ -746,7 +756,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: false,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_cremoso.jpg"
         },
         {
           id: "mordidaco-tudao",
@@ -756,7 +767,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: true,
-          isLanche: true
+          isLanche: true,
+          imagem: "assets/produtos/dog_tudao.jpg"
         }
       ]
     },
