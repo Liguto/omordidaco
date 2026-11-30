@@ -193,7 +193,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_classico',
       item_name: 'Mordidaço Clássico',
-      price: 1990,
+      price: 1690,
       status: 1,
       is_sold_separately: true,
       short_desc: 'Pão macio Bambini (70g/18cm), 1 salsicha Sadia, purê artesanal, maionese Hellmann\'s, ketchup, mostarda, milho, ervilha, vinagrete e batata palha.',
@@ -202,7 +202,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_em_dobro',
       item_name: 'Mordidaço em Dobro',
-      price: 2490,
+      price: 1990,
       status: 1,
       is_sold_separately: true,
       short_desc: 'O campeão de vendas! Pão macio Bambini (70g/18cm), 2 salsichas Sadia, o verdadeiro dobro de muçarela derretida, purê artesanal, maionese Hellmann\'s, vinagrete, milho, ervilha e batata palha.',
@@ -249,7 +249,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'mordidinha_kids',
       item_name: 'Mordidinha Kids (Clássico no Pote 250ml)',
-      price: 1390,
+      price: 990,
       status: 1,
       is_sold_separately: true,
       head_img: 'https://omordidaco.com.br/assets/produtos/dog_classico.jpg',
@@ -258,7 +258,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'mordidinha_bacon',
       item_name: 'Mordidinha Bacon & Queijo (Pote 250ml)',
-      price: 1690,
+      price: 1290,
       status: 1,
       is_sold_separately: true,
       head_img: 'https://omordidaco.com.br/assets/produtos/dog_bacon.jpg',
@@ -267,7 +267,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'mordidinha_cremoso',
       item_name: 'Mordidinha Cremoso - Frango c/ Catupiry (Pote 250ml)',
-      price: 1690,
+      price: 1290,
       status: 1,
       is_sold_separately: true,
       head_img: 'https://omordidaco.com.br/assets/produtos/dog_cremoso.jpg',
