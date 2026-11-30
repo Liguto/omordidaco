@@ -128,7 +128,8 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_solo_classico',
       item_name: 'Mordidaço Solo Clássico',
-      price: 2490,
+      price: 2890,
+      activity_price: 2190,
       status: 1,
       is_sold_separately: true,
       short_desc: '1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Bebida Gelada Lata/Água + 2 Potes de Maionese da Casa.',
@@ -164,7 +165,8 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_casal',
       item_name: 'Combo Mordidaço Casal',
-      price: 5990,
+      price: 6890,
+      activity_price: 5490,
       status: 1,
       is_sold_separately: true,
       short_desc: '2 Mordidaços em Dobro (escolha no Pão ou no Prato para cada um) + 2 Bebidas Geladas Lata/Água (escolha Coca, Del Valle ou Água) + 2 Potes de Molho Especial da Casa (30ml). A pedida perfeita para duas pessoas!',
@@ -223,6 +225,7 @@ async function sincronizarCardapioCompleto() {
       app_item_id: 'dog_bacon',
       item_name: 'Mordidaço Bacon',
       price: 2890,
+      activity_price: 2490,
       status: 1,
       is_sold_separately: true,
       short_desc: 'Pão macio Bambini (70g/18cm), 2 salsichas Sadia, bacon crocante em cubos, muçarela derretida, purê artesanal, maionese Hellmann\'s, milho, ervilha e batata palha.',
@@ -251,7 +254,8 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'mordidinha_kids',
       item_name: 'Mordidinha Kids (Clássico no Pote 250ml)',
-      price: 990,
+      price: 1390,
+      activity_price: 990,
       status: 1,
       is_sold_separately: true,
       head_img: 'https://omordidaco.com.br/assets/produtos/dog_classico.jpg',
