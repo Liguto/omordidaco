@@ -687,7 +687,7 @@ const CARDAPIO = {
           descricao: "👶 Perfeito para crianças ou como petisco! Base quentinha de purê de batata artesanal, 1 salsicha Sadia em rodelinhas no molho caseiro especial, queijo muçarela derretido, milho e chuva de batata palha crocante. Acompanha garfinho lacrado! (~180g).",
           preco: 9.90,
           destaque: true,
-          imagem: "assets/produtos/dog_classico.jpg",
+          imagem: "assets/produtos/kids_classico.jpg",
           isKids: true
         },
         {
@@ -696,7 +696,7 @@ const CARDAPIO = {
           descricao: "🥓 Deliciosa entradinha confort food! Base de purê de batata artesanal, salsicha Sadia em rodelas no molho especial, camada generosa de queijo muçarela derretido, bacon crocante em cubos e batata palha. Acompanha garfinho lacrado! (~185g).",
           preco: 12.90,
           destaque: false,
-          imagem: "assets/produtos/dog_bacon.jpg",
+          imagem: "assets/produtos/kids_bacon.jpg",
           isKids: true
         },
         {
@@ -705,7 +705,7 @@ const CARDAPIO = {
           descricao: "🍗 Irresistível! Purê cremoso artesanal da casa, salsicha Sadia em rodelas, frango desfiado temperado, legítimo Catupiry® Original cremoso, muçarela derretida e batata palha crocante. Acompanha garfinho lacrado! (~190g).",
           preco: 12.90,
           destaque: false,
-          imagem: "assets/produtos/dog_cremoso.jpg",
+          imagem: "assets/produtos/kids_cremoso.jpg",
           isKids: true
         }
       ]

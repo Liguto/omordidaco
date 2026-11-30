@@ -258,7 +258,7 @@ async function sincronizarCardapioCompleto() {
       activity_price: 990,
       status: 1,
       is_sold_separately: true,
-      head_img: 'https://omordidaco.com.br/assets/produtos/dog_classico.jpg',
+      head_img: 'https://omordidaco.com.br/assets/produtos/kids_classico.jpg',
       short_desc: '👶 Perfeito para crianças ou petisco! Purê artesanal, salsicha Sadia em rodelinhas no molho caseiro, muçarela, milho e batata palha. Acompanha garfinho! (~180g).'
     },
     {
@@ -267,7 +267,7 @@ async function sincronizarCardapioCompleto() {
       price: 1290,
       status: 1,
       is_sold_separately: true,
-      head_img: 'https://omordidaco.com.br/assets/produtos/dog_bacon.jpg',
+      head_img: 'https://omordidaco.com.br/assets/produtos/kids_bacon.jpg',
       short_desc: '🥓 Entradinha confort food! Purê artesanal, salsicha em rodelas no molho, muçarela derretida, cubinhos de bacon crocante e batata palha. Acompanha garfinho! (~185g).'
     },
     {
@@ -276,7 +276,7 @@ async function sincronizarCardapioCompleto() {
       price: 1290,
       status: 1,
       is_sold_separately: true,
-      head_img: 'https://omordidaco.com.br/assets/produtos/dog_cremoso.jpg',
+      head_img: 'https://omordidaco.com.br/assets/produtos/kids_cremoso.jpg',
       short_desc: '🍗 Purê artesanal, salsicha em rodelas, frango desfiado temperado, legítimo Catupiry® Original cremoso, muçarela e batata palha. Acompanha garfinho! (~190g).'
     },
 
