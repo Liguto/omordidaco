@@ -1099,8 +1099,8 @@
           </div>
         </div>
 
-        <a href="https://wa.me/5519997881550?text=Ol%C3%A1!%20Quero%20entrar%20na%20Lista%20VIP%20de%20inaugura%C3%A7%C3%A3o%20do%20Mordida%C3%A7o%20e%20garantir%20meu%20benef%C3%ADcio!" target="_blank" class="sidebar-vip-btn">
-          <span>🎁</span> <span>Entrar na Lista VIP (Zap)</span>
+        <a href="https://wa.me/5519997881550?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20ou%20tirar%20d%C3%BAvidas!" target="_blank" class="sidebar-vip-btn" style="background: #25d366; color: #ffffff;">
+          <span>💬</span> <span>Fale Conosco no WhatsApp</span>
         </a>
 
         <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #64748b; padding: 0 4px;">
@@ -1134,11 +1134,6 @@
             </button>
           </div>
         </div>
-
-        <!-- FAIXA VIP NO MOBILE -->
-        <a href="https://wa.me/5519997881550?text=Ol%C3%A1!%20Quero%20entrar%20na%20Lista%20VIP%20de%20inaugura%C3%A7%C3%A3o%20do%20Mordida%C3%A7o%20e%20garantir%20meu%20benef%C3%ADcio!" target="_blank" style="text-decoration: none; display: block; background: #15803d; color: #fff; padding: 7px 16px; font-size: 12px; font-weight: 800; text-align: center;">
-          🎁 Entre na Lista VIP no WhatsApp e garanta cupons! ➔
-        </a>
 
         <!-- FAIXA DE VALE-REFEIÇÃO (VR/VA) NO MOBILE -->
         <div style="background: #ecfdf5; border-bottom: 1px solid #a7f3d0; padding: 6px 12px; font-size: 11.5px; font-weight: 800; color: #047857; text-align: center; display: flex; align-items: center; justify-content: center; gap: 5px;">
@@ -1365,31 +1360,11 @@
       <!-- ITENS DO CARRINHO -->
       <div id="carrinhoItensList" style="margin-bottom: 14px;"></div>
 
-      <!-- CUPOM DE DESCONTO -->
-      <div style="background: #ffffff; border: 1.5px dashed #cbd5e1; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <span style="font-size: 12.5px; font-weight: 850; color: #0f172a; display: flex; align-items: center; gap: 5px;">
-            <span>🎟️</span> <span>Possui um Cupom de Desconto?</span>
-          </span>
-        </div>
-        <div style="display: flex; gap: 6px;">
-          <input type="text" id="inputCupomDesconto" placeholder="Código do cupom" maxlength="20" onkeydown="if(event.key==='Enter'){event.preventDefault(); aplicarCupomDesconto();}" style="flex: 1; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--card-border); font-size: 13px; font-weight: 800; text-transform: uppercase;">
-          <button type="button" id="btnAplicarCupom" onclick="aplicarCupomDesconto()" style="background: #0f172a; color: #ffffff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 850; font-size: 12.5px; cursor: pointer; transition: all 0.2s;">
-            Aplicar
-          </button>
-        </div>
-        <div id="msgCupomDesconto" style="display: none; margin-top: 6px; font-size: 12px; font-weight: 800;"></div>
-      </div>
-
       <!-- TOTAIS -->
       <div style="background: #f8fafc; border: 1px solid var(--card-border); padding: 12px 14px; border-radius: 10px; margin-bottom: 16px;">
         <div style="display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; color: var(--text-muted);">
           <span>Subtotal:</span>
           <strong id="resumoSubtotal" style="color: var(--dark);">R$ 0,00</strong>
-        </div>
-        <div id="linhaDescontoCupom" style="display: none; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; color: #15803d; font-weight: 800;">
-          <span id="labelDescontoCupom">Desconto (Cupom 10%):</span>
-          <strong id="resumoDesconto">- R$ 0,00</strong>
         </div>
         <div style="display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; color: var(--text-muted);">
           <span>Taxa de Entrega:</span>
@@ -3198,77 +3173,21 @@
       }
     }
 
-    let cupomAplicado = null; // { codigo: 'INAUGURA10', percentual: 10 }
-
-    function aplicarCupomDesconto() {
-      const input = document.getElementById('inputCupomDesconto');
-      const msg = document.getElementById('msgCupomDesconto');
-      if (!input) return;
-      const codigo = input.value.trim().toUpperCase();
-
-      if (!codigo) {
-        cupomAplicado = null;
-        if (msg) {
-          msg.style.display = 'block';
-          msg.style.color = '#dc2626';
-          msg.innerText = '⚠️ Digite um código de cupom.';
-        }
-        recalcularTotaisCarrinho();
-        return;
-      }
-
-      // Cupons válidos de inauguração: 10% OFF
-      if (/^(INAUGURA10|MORDIDACO10|VIP10|PRIMEIRA10)$/i.test(codigo)) {
-        cupomAplicado = { codigo: codigo, percentual: 10 };
-        if (msg) {
-          msg.style.display = 'block';
-          msg.style.color = '#15803d';
-          msg.innerText = `✓ Cupom ${codigo} aplicado com sucesso! (10% de desconto)`;
-        }
-        if (typeof mostrarToast === 'function') {
-          mostrarToast(`🎉 Cupom ${codigo} aplicado: 10% de desconto!`);
-        }
-      } else {
-        cupomAplicado = null;
-        if (msg) {
-          msg.style.display = 'block';
-          msg.style.color = '#dc2626';
-          msg.innerText = '❌ Cupom inválido ou expirado.';
-        }
-      }
-      recalcularTotaisCarrinho();
-    }
-
     function recalcularTotaisCarrinho() {
       const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
       const subtotal = carrinho.reduce((acc, item) => acc + item.preco, 0);
       const taxa = (isModoEvento || isRetiradaBalcao) ? 0.00 : (cardapioGlobal ? cardapioGlobal.restaurante.taxaEntregaPadrao : 5.00);
-
-      let valorDesconto = 0;
-      const linhaDesc = document.getElementById('linhaDescontoCupom');
-      const resumoDesc = document.getElementById('resumoDesconto');
-      const labelDesc = document.getElementById('labelDescontoCupom');
-
-      if (cupomAplicado && cupomAplicado.percentual && subtotal > 0) {
-        valorDesconto = (subtotal * (cupomAplicado.percentual / 100));
-        if (linhaDesc) linhaDesc.style.display = 'flex';
-        if (resumoDesc) resumoDesc.innerText = '- R$ ' + valorDesconto.toFixed(2).replace('.', ',');
-        if (labelDesc) labelDesc.innerText = `Desconto (${cupomAplicado.codigo} - 10%):`;
-      } else {
-        if (linhaDesc) linhaDesc.style.display = 'none';
-      }
-
-      const total = Math.max(0, subtotal - valorDesconto + taxa);
+      const total = subtotal + taxa;
 
       const elSub = document.getElementById('resumoSubtotal');
       const elTax = document.getElementById('resumoTaxa');
       const elTot = document.getElementById('resumoTotal');
 
       if (elSub) elSub.innerText = 'R$ ' + subtotal.toFixed(2).replace('.', ',');
-      if (elTax) elTax.innerText = 'R$ ' + taxa.toFixed(2).replace('.', ',');
+      if (elTax) elTax.innerText = isRetiradaBalcao ? 'R$ 0,00 (Grátis)' : 'R$ ' + taxa.toFixed(2).replace('.', ',');
       if (elTot) elTot.innerText = 'R$ ' + total.toFixed(2).replace('.', ',');
 
-      return { subtotal, valorDesconto, taxa, total };
+      return { subtotal, valorDesconto: 0, taxa, total };
     }
 
     function abrirCarrinho() {
@@ -3795,8 +3714,6 @@
         itens: carrinho,
         pagamento: pagtoDetalhe,
         subtotal,
-        desconto: valorDesconto,
-        cupom: cupomAplicado ? cupomAplicado.codigo : null,
         taxaEntrega: taxa,
         total,
         acompanharWhatsapp: true
