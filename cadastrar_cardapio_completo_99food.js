@@ -193,7 +193,8 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_classico',
       item_name: 'Mordidaço Clássico',
-      price: 1690,
+      price: 1990,
+      activity_price: 1690,
       status: 1,
       is_sold_separately: true,
       short_desc: 'Pão macio Bambini (70g/18cm), 1 salsicha Sadia, purê artesanal, maionese Hellmann\'s, ketchup, mostarda, milho, ervilha, vinagrete e batata palha.',
@@ -202,7 +203,8 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_em_dobro',
       item_name: 'Mordidaço em Dobro',
-      price: 1990,
+      price: 2490,
+      activity_price: 1990,
       status: 1,
       is_sold_separately: true,
       short_desc: 'O campeão de vendas! Pão macio Bambini (70g/18cm), 2 salsichas Sadia, o verdadeiro dobro de muçarela derretida, purê artesanal, maionese Hellmann\'s, vinagrete, milho, ervilha e batata palha.',
@@ -279,6 +281,7 @@ async function sincronizarCardapioCompleto() {
       app_item_id: 'sobremesa_tortinha_limao',
       item_name: 'Tortinha de Limão no Pote (160ml)',
       price: 1490,
+      activity_price: 990,
       status: 1,
       is_sold_separately: true,
       short_desc: 'Farofa crocante de biscoito maisena e manteiga, creme aveludado de limão fresco e raspas de limão verde. Acompanha colherzinha lacrada! (~161g).'
