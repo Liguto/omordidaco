@@ -605,103 +605,6 @@ const CARDAPIO = {
   },
   categorias: [
     {
-      id: "combos",
-      nome: "⭐ Combos Campeões (Mais Pedidos)",
-      itens: [
-        {
-          id: "combo-solo-classico",
-          nome: "Mordidaço Solo Clássico",
-          descricao: "1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml geladinho + 2 Potes de Maionese Artesanal da Casa (30ml). Refeição individual perfeita!",
-          preco: 20.90,
-          adicionalPrato: 2.00,
-          permiteFormato: true,
-          destaque: false,
-          isLanche: true,
-          imagem: "assets/produtos/combo_solo_classico.jpg"
-        },
-        {
-          id: "combo-solo-campeao",
-          nome: "Mordidaço Solo Campeão",
-          descricao: "1 Mordidaço em Dobro (2 salsichas Sadia e dobro de muçarela) + 1 Refrigerante Lata 350ml + 2 Potes de Maionese Artesanal. O campeão de vendas na versão individual!",
-          preco: 24.90,
-          adicionalPrato: 2.00,
-          permiteFormato: true,
-          destaque: true,
-          isLanche: true,
-          imagem: "assets/produtos/combo_solo_campeao.jpg"
-        },
-        {
-          id: "combo-completo-sobremesa",
-          nome: "Mordidaço Completo c/ Sobremesa",
-          descricao: "1 Mordidaço em Dobro (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml + 1 Tortinha de Limão no Pote (160ml) + 2 Potes de Maionese da Casa (30ml). A janta completa com sobremesa!",
-          preco: 33.90,
-          adicionalPrato: 2.00,
-          permiteFormato: true,
-          destaque: true,
-          isLanche: true,
-          imagem: "assets/produtos/combo_completo_sobremesa.jpg"
-        },
-        {
-          id: "combo-solo-tudao",
-          nome: "Mordidaço Solo Tudão",
-          descricao: "1 Mordidaço Tudão (o gigante da casa!) + 1 Refrigerante Lata 350ml + 2 Potes de Maionese Artesanal (30ml). Fartura máxima para matar qualquer fome!",
-          preco: 37.90,
-          adicionalPrato: 2.00,
-          permiteFormato: true,
-          destaque: false,
-          isLanche: true,
-          imagem: "assets/produtos/combo_solo_tudao.jpg"
-        },
-        {
-          id: "combo-casal",
-          nome: "Combo Mordidaço Casal",
-          descricao: "2 Mordidaços em Dobro (escolha No Pão ou No Prato) + 2 Bebidas Geladas Lata/Água (escolha Coca-Cola, Del Valle ou Água) + 2 Potes de Molho da Casa (30ml). A janta perfeita para dois!",
-          preco: 49.90,
-          adicionalPrato: 2.00,
-          permiteFormato: true,
-          lanchesCombo: [
-            { label: "1º Mordidaço em Dobro" },
-            { label: "2º Mordidaço em Dobro" }
-          ],
-          destaque: true,
-          isLanche: true,
-          imagem: "assets/produtos/combo_casal.jpg"
-        },
-        {
-          id: "combo-familia-mordidaco",
-          nome: "Combo Família Mordidaço",
-          descricao: "2 Mordidaços em Dobro + 1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Refrigerante 1,5L (Guaraná Antarctica 1,5L incluso ou Upgrade Coca-Cola 2,5L) + 3 Potes de Molho da Casa (30ml). Fartura garantida para toda a família!",
-          preco: 64.90,
-          adicionalPrato: 2.00,
-          permiteFormato: true,
-          permiteUpgradeBebida: true,
-          lanchesCombo: [
-            { label: "1º Mordidaço em Dobro" },
-            { label: "2º Mordidaço em Dobro" },
-            { label: "3º Mordidaço Clássico" }
-          ],
-          destaque: false,
-          isLanche: true,
-          imagem: "assets/produtos/combo_familia.jpg"
-        },
-        {
-          id: "combo-casal-vip",
-          nome: "Mordidaço Casal VIP (com Sobremesas)",
-          descricao: "2 Mordidaços em Dobro (escolha No Pão ou No Prato) + 2 Refrigerantes Lata 350ml + 1 Tortinha de Limão (160ml) + 1 Escondidinho de Ninho com Nutella e Brownie (160ml) + 2 Potes de Maionese da Casa (30ml). A experiência completa a dois!",
-          preco: 69.90,
-          adicionalPrato: 2.00,
-          permiteFormato: true,
-          lanchesCombo: [
-            { label: "1º Mordidaço em Dobro" },
-            { label: "2º Mordidaço em Dobro" }
-          ],
-          destaque: true,
-          isLanche: true,
-          disponivel: false
-        }
-      ]
-    },
-    {
       id: "hotdogs",
       nome: "🌭 Hot Dogs Artesanais (No Pão ou No Prato)",
       itens: [
@@ -808,6 +711,103 @@ const CARDAPIO = {
       ]
     },
     {
+      id: "combos",
+      nome: "⭐ Combos Campeões (Mais Pedidos)",
+      itens: [
+        {
+          id: "combo-solo-classico",
+          nome: "Mordidaço Solo Clássico",
+          descricao: "1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml geladinho + 2 Potes de Maionese Artesanal da Casa (30ml). Refeição individual perfeita!",
+          preco: 20.90,
+          adicionalPrato: 2.00,
+          permiteFormato: true,
+          destaque: false,
+          isLanche: true,
+          imagem: "assets/produtos/combo_solo_classico.jpg"
+        },
+        {
+          id: "combo-solo-campeao",
+          nome: "Mordidaço Solo Campeão",
+          descricao: "1 Mordidaço em Dobro (2 salsichas Sadia e dobro de muçarela) + 1 Refrigerante Lata 350ml + 2 Potes de Maionese Artesanal. O campeão de vendas na versão individual!",
+          preco: 24.90,
+          adicionalPrato: 2.00,
+          permiteFormato: true,
+          destaque: true,
+          isLanche: true,
+          imagem: "assets/produtos/combo_solo_campeao.jpg"
+        },
+        {
+          id: "combo-completo-sobremesa",
+          nome: "Mordidaço Completo c/ Sobremesa",
+          descricao: "1 Mordidaço em Dobro (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml + 1 Tortinha de Limão no Pote (160ml) + 2 Potes de Maionese da Casa (30ml). A janta completa com sobremesa!",
+          preco: 33.90,
+          adicionalPrato: 2.00,
+          permiteFormato: true,
+          destaque: true,
+          isLanche: true,
+          imagem: "assets/produtos/combo_completo_sobremesa.jpg"
+        },
+        {
+          id: "combo-solo-tudao",
+          nome: "Mordidaço Solo Tudão",
+          descricao: "1 Mordidaço Tudão (o gigante da casa!) + 1 Refrigerante Lata 350ml + 2 Potes de Maionese Artesanal (30ml). Fartura máxima para matar qualquer fome!",
+          preco: 37.90,
+          adicionalPrato: 2.00,
+          permiteFormato: true,
+          destaque: false,
+          isLanche: true,
+          imagem: "assets/produtos/combo_solo_tudao.jpg"
+        },
+        {
+          id: "combo-casal",
+          nome: "Combo Mordidaço Casal",
+          descricao: "2 Mordidaços em Dobro (escolha No Pão ou No Prato) + 2 Bebidas Geladas Lata/Água (escolha Coca-Cola, Del Valle ou Água) + 2 Potes de Molho da Casa (30ml). A janta perfeita para dois!",
+          preco: 49.90,
+          adicionalPrato: 2.00,
+          permiteFormato: true,
+          lanchesCombo: [
+            { label: "1º Mordidaço em Dobro" },
+            { label: "2º Mordidaço em Dobro" }
+          ],
+          destaque: true,
+          isLanche: true,
+          imagem: "assets/produtos/combo_casal.jpg"
+        },
+        {
+          id: "combo-familia-mordidaco",
+          nome: "Combo Família Mordidaço",
+          descricao: "2 Mordidaços em Dobro + 1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Refrigerante 1,5L (Guaraná Antarctica 1,5L incluso ou Upgrade Coca-Cola 2,5L) + 3 Potes de Molho da Casa (30ml). Fartura garantida para toda a família!",
+          preco: 64.90,
+          adicionalPrato: 2.00,
+          permiteFormato: true,
+          permiteUpgradeBebida: true,
+          lanchesCombo: [
+            { label: "1º Mordidaço em Dobro" },
+            { label: "2º Mordidaço em Dobro" },
+            { label: "3º Mordidaço Clássico" }
+          ],
+          destaque: false,
+          isLanche: true,
+          imagem: "assets/produtos/combo_familia.jpg"
+        },
+        {
+          id: "combo-casal-vip",
+          nome: "Mordidaço Casal VIP (com Sobremesas)",
+          descricao: "2 Mordidaços em Dobro (escolha No Pão ou No Prato) + 2 Refrigerantes Lata 350ml + 1 Tortinha de Limão (160ml) + 1 Escondidinho de Ninho com Nutella e Brownie (160ml) + 2 Potes de Maionese da Casa (30ml). A experiência completa a dois!",
+          preco: 69.90,
+          adicionalPrato: 2.00,
+          permiteFormato: true,
+          lanchesCombo: [
+            { label: "1º Mordidaço em Dobro" },
+            { label: "2º Mordidaço em Dobro" }
+          ],
+          destaque: true,
+          isLanche: true,
+          disponivel: false
+        }
+      ]
+    },
+    {
       id: "sobremesas",
       nome: "🍰 Sobremesas no Pote (160ml)",
       itens: [
@@ -828,23 +828,6 @@ const CARDAPIO = {
           isSobremesa: true,
           disponivel: false
         }
-      ]
-    },
-    {
-      id: "adicionais",
-      nome: "➕ Adicionais Extras",
-      itens: [
-        { id: "add-milho", nome: "Milho Verde Extra", preco: 2.50, imagem: "assets/produtos/milho_extra.jpg" },
-        { id: "add-ervilha", nome: "Ervilha Extra", preco: 2.50, imagem: "assets/produtos/ervilha_extra.jpg" },
-        { id: "add-batata-palha", nome: "Batata Palha Crocante Extra", preco: 2.50, imagem: "assets/produtos/batata_palha-Extra.webp" },
-        { id: "add-salsicha", nome: "1 Salsicha Sadia Extra", preco: 3.50, imagem: "assets/produtos/salsicha_extra.jpg" },
-        { id: "add-parmesao", nome: "Parmesão Ralado Fresco (20g)", preco: 3.50, imagem: "assets/produtos/parmesao_extra.jpg" },
-        { id: "add-pure", nome: "Purê de Batata Artesanal Extra (80g)", preco: 3.50, imagem: "assets/produtos/pure_extra.png" },
-        { id: "add-molho-ervas", nome: "Pote de Maionese de Ervas Frescas (30ml)", preco: 3.50, imagem: "assets/produtos/maionese_verde_extra.webp" },
-        { id: "add-molho-azeitona", nome: "Pote de Maionese de Azeitonas Azapa (30ml)", preco: 3.50, imagem: "assets/produtos/maionese_azeitona_extra.webp" },
-        { id: "add-calabresa", nome: "Calabresa Ralada Douradinha (40g)", preco: 4.50, imagem: "assets/produtos/calabresa_ralada.jpg" },
-        { id: "add-catupiry", nome: "Catupiry Original Extra (40g)", preco: 5.00, imagem: "assets/produtos/catupiry_extra.jpg" },
-        { id: "add-bacon", nome: "Bacon Crocante Extra em Cubos (40g)", preco: 5.00, imagem: "assets/produtos/bacon_cubos.jpg" }
       ]
     },
     {
@@ -891,6 +874,23 @@ const CARDAPIO = {
             { id: "coca-25l-zero", nome: "⚫ Zero Açúcar", refriNome: "Coca-Cola 2,5 Litros (Zero Açúcar)" }
           ]
         }
+      ]
+    },
+    {
+      id: "adicionais",
+      nome: "➕ Adicionais Extras",
+      itens: [
+        { id: "add-milho", nome: "Milho Verde Extra", preco: 2.50, imagem: "assets/produtos/milho_extra.jpg" },
+        { id: "add-ervilha", nome: "Ervilha Extra", preco: 2.50, imagem: "assets/produtos/ervilha_extra.jpg" },
+        { id: "add-batata-palha", nome: "Batata Palha Crocante Extra", preco: 2.50, imagem: "assets/produtos/batata_palha-Extra.webp" },
+        { id: "add-salsicha", nome: "1 Salsicha Sadia Extra", preco: 3.50, imagem: "assets/produtos/salsicha_extra.jpg" },
+        { id: "add-parmesao", nome: "Parmesão Ralado Fresco (20g)", preco: 3.50, imagem: "assets/produtos/parmesao_extra.jpg" },
+        { id: "add-pure", nome: "Purê de Batata Artesanal Extra (80g)", preco: 3.50, imagem: "assets/produtos/pure_extra.png" },
+        { id: "add-molho-ervas", nome: "Pote de Maionese de Ervas Frescas (30ml)", preco: 3.50, imagem: "assets/produtos/maionese_verde_extra.webp" },
+        { id: "add-molho-azeitona", nome: "Pote de Maionese de Azeitonas Azapa (30ml)", preco: 3.50, imagem: "assets/produtos/maionese_azeitona_extra.webp" },
+        { id: "add-calabresa", nome: "Calabresa Ralada Douradinha (40g)", preco: 4.50, imagem: "assets/produtos/calabresa_ralada.jpg" },
+        { id: "add-catupiry", nome: "Catupiry Original Extra (40g)", preco: 5.00, imagem: "assets/produtos/catupiry_extra.jpg" },
+        { id: "add-bacon", nome: "Bacon Crocante Extra em Cubos (40g)", preco: 5.00, imagem: "assets/produtos/bacon_cubos.jpg" }
       ]
     }
   ]

@@ -26,14 +26,6 @@ async function sincronizarCardapioCompleto() {
 
   const categories = [
     {
-      app_category_id: 'cat_combos',
-      category_name: '⭐ Combos Campeões (Mais Pedidos)',
-      app_item_ids: [
-        'combo_solo_classico', 'combo_solo_campeao', 'combo_completo_sobremesa',
-        'combo_solo_tudao', 'combo_casal', 'combo_familia'
-      ]
-    },
-    {
       app_category_id: 'cat_hotdogs',
       category_name: '🌭 Hot Dogs Artesanais (No Pão ou No Prato)',
       app_item_ids: ['dog_classico', 'dog_em_dobro', 'dog_veg', 'dog_bacon', 'dog_cremoso', 'dog_tudao']
@@ -44,19 +36,17 @@ async function sincronizarCardapioCompleto() {
       app_item_ids: ['mordidinha_kids', 'mordidinha_bacon', 'mordidinha_cremoso']
     },
     {
+      app_category_id: 'cat_combos',
+      category_name: '⭐ Combos Campeões (Mais Pedidos)',
+      app_item_ids: [
+        'combo_solo_classico', 'combo_solo_campeao', 'combo_completo_sobremesa',
+        'combo_solo_tudao', 'combo_casal', 'combo_familia'
+      ]
+    },
+    {
       app_category_id: 'cat_sobremesas',
       category_name: '🍰 Sobremesas no Pote (160ml)',
       app_item_ids: ['sobremesa_tortinha_limao']
-    },
-    {
-      app_category_id: 'cat_adicionais',
-      category_name: '➕ Adicionais Extras',
-      app_item_ids: [
-        'add_milho', 'add_ervilha', 'add_batata_palha',
-        'add_parmesao', 'add_molho_ervas', 'add_molho_azeitona',
-        'add_salsicha', 'add_pure', 'add_calabresa',
-        'add_catupiry', 'add_bacon'
-      ]
     },
     {
       app_category_id: 'cat_bebidas',
@@ -67,6 +57,16 @@ async function sincronizarCardapioCompleto() {
         'suco_delvalle_goiaba', 'suco_delvalle_pessego', 'suco_delvalle_limon',
         'cerveja_original_lata', 'cerveja_heineken_ln',
         'refri_guarana_1500ml', 'refri_coca_2500ml'
+      ]
+    },
+    {
+      app_category_id: 'cat_adicionais',
+      category_name: '➕ Adicionais Extras',
+      app_item_ids: [
+        'add_milho', 'add_ervilha', 'add_batata_palha',
+        'add_parmesao', 'add_molho_ervas', 'add_molho_azeitona',
+        'add_salsicha', 'add_pure', 'add_calabresa',
+        'add_catupiry', 'add_bacon'
       ]
     }
   ];
