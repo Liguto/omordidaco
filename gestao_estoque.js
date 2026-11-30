@@ -276,6 +276,31 @@ function deduzirEstoquePorPedido(pedido) {
       return;
     }
 
+    // 1.5. ANÁLISE DE MINI DOGS NO POTE 250ML (LINHA KIDS & ENTRADAS)
+    if (nome.includes('mordidinha') || (nome.includes('kids') && nome.includes('pote'))) {
+      registrarBaixa('pote_cristal_170ml', 1 * qtdItem); // PF-642A Pote Pet Articulado 250ml
+      registrarBaixa('garfo_reforcado', 1 * qtdItem);
+      registrarBaixa('lacre_seguranca', 1 * qtdItem);
+      registrarBaixa('pure_batata', 0.060 * qtdItem); // 60g de purê morno
+      registrarBaixa('molho_tomate', 0.030 * qtdItem); // 30g de molho caseiro
+      registrarBaixa('batata_palha', 0.010 * qtdItem); // 10g batata palha
+      registrarBaixa('salsicha_sadia', 1 * qtdItem); // 1 salsicha Sadia em rodelas
+
+      if (nome.includes('bacon')) {
+        registrarBaixa('queijo_mussarela', 0.020 * qtdItem);
+        registrarBaixa('bacon_cubos', 0.020 * qtdItem);
+      } else if (nome.includes('cremoso') || nome.includes('frango') || nome.includes('catupiry')) {
+        registrarBaixa('queijo_mussarela', 0.020 * qtdItem);
+        registrarBaixa('peito_frango', 0.025 * qtdItem);
+        registrarBaixa('catupiry_original', 0.020 * qtdItem);
+      } else {
+        // Clássico / Kids
+        registrarBaixa('queijo_mussarela', 0.020 * qtdItem);
+        registrarBaixa('milho_conserva', 0.015 * qtdItem);
+      }
+      return;
+    }
+
     // 2. ANÁLISE DE DOGS INDIVIDUAIS
     const isDog = nome.includes('mordidaço') || nome.includes('mordidaco') || nome.includes('dog') || nome.includes('cachorro') || nome.includes('clássico') || nome.includes('duplo') || nome.includes('dobro') || nome.includes('cremoso') || nome.includes('tudão') || nome.includes('veg') || nome.includes('queijudo') || nome.includes('bacon');
     if (isDog) {

@@ -39,6 +39,11 @@ async function sincronizarCardapioCompleto() {
       app_item_ids: ['dog_classico', 'dog_em_dobro', 'dog_veg', 'dog_bacon', 'dog_cremoso', 'dog_tudao']
     },
     {
+      app_category_id: 'cat_kids',
+      category_name: '👶 Linha Kids & Entradas no Pote (250ml)',
+      app_item_ids: ['mordidinha_kids', 'mordidinha_bacon', 'mordidinha_cremoso']
+    },
+    {
       app_category_id: 'cat_sobremesas',
       category_name: '🍰 Sobremesas no Pote (160ml)',
       app_item_ids: ['sobremesa_tortinha_limao']
@@ -238,6 +243,35 @@ async function sincronizarCardapioCompleto() {
       is_sold_separately: true,
       short_desc: 'O gigante da casa! Pão macio Bambini (70g/18cm), 1 salsicha Sadia, frango desfiado, Catupiry® Original, bacon em dobro, calabresa, muçarela dobro, purê artesanal e batata palha.',
       app_modifier_group_ids: ['mg_formato', 'mg_molhos_solo', 'mg_retirar', 'mg_adicionais']
+    },
+
+    // 2.5. LINHA KIDS & ENTRADAS NO POTE (250ML)
+    {
+      app_item_id: 'mordidinha_kids',
+      item_name: 'Mordidinha Kids (Clássico no Pote 250ml)',
+      price: 1390,
+      status: 1,
+      is_sold_separately: true,
+      head_img: 'https://omordidaco.com.br/assets/produtos/dog_classico.jpg',
+      short_desc: '👶 Perfeito para crianças ou petisco! Purê artesanal, salsicha Sadia em rodelinhas no molho caseiro, muçarela, milho e batata palha. Acompanha garfinho! (~180g).'
+    },
+    {
+      app_item_id: 'mordidinha_bacon',
+      item_name: 'Mordidinha Bacon & Queijo (Pote 250ml)',
+      price: 1690,
+      status: 1,
+      is_sold_separately: true,
+      head_img: 'https://omordidaco.com.br/assets/produtos/dog_bacon.jpg',
+      short_desc: '🥓 Entradinha confort food! Purê artesanal, salsicha em rodelas no molho, muçarela derretida, cubinhos de bacon crocante e batata palha. Acompanha garfinho! (~185g).'
+    },
+    {
+      app_item_id: 'mordidinha_cremoso',
+      item_name: 'Mordidinha Cremoso - Frango c/ Catupiry (Pote 250ml)',
+      price: 1690,
+      status: 1,
+      is_sold_separately: true,
+      head_img: 'https://omordidaco.com.br/assets/produtos/dog_cremoso.jpg',
+      short_desc: '🍗 Purê artesanal, salsicha em rodelas, frango desfiado temperado, legítimo Catupiry® Original cremoso, muçarela e batata palha. Acompanha garfinho! (~190g).'
     },
 
     // 3. SOBREMESAS ARTESANAIS NO POTE (170ML)

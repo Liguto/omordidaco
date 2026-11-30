@@ -775,6 +775,39 @@ const CARDAPIO = {
       ]
     },
     {
+      id: "kids",
+      nome: "👶 Linha Kids & Entradas no Pote (250ml)",
+      itens: [
+        {
+          id: "mordidinha-kids",
+          nome: "Mordidinha Kids (Clássico no Pote 250ml)",
+          descricao: "👶 Perfeito para crianças ou como petisco! Base quentinha de purê de batata artesanal, 1 salsicha Sadia em rodelinhas no molho caseiro especial, queijo muçarela derretido, milho e chuva de batata palha crocante. Acompanha garfinho lacrado! (~180g).",
+          preco: 9.90,
+          destaque: true,
+          imagem: "assets/produtos/dog_classico.jpg",
+          isKids: true
+        },
+        {
+          id: "mordidinha-bacon",
+          nome: "Mordidinha Bacon & Queijo (Pote 250ml)",
+          descricao: "🥓 Deliciosa entradinha confort food! Base de purê de batata artesanal, salsicha Sadia em rodelas no molho especial, camada generosa de queijo muçarela derretido, bacon crocante em cubos e batata palha. Acompanha garfinho lacrado! (~185g).",
+          preco: 12.90,
+          destaque: false,
+          imagem: "assets/produtos/dog_bacon.jpg",
+          isKids: true
+        },
+        {
+          id: "mordidinha-cremoso",
+          nome: "Mordidinha Cremoso - Frango c/ Catupiry (Pote 250ml)",
+          descricao: "🍗 Irresistível! Purê cremoso artesanal da casa, salsicha Sadia em rodelas, frango desfiado temperado, legítimo Catupiry® Original cremoso, muçarela derretida e batata palha crocante. Acompanha garfinho lacrado! (~190g).",
+          preco: 12.90,
+          destaque: false,
+          imagem: "assets/produtos/dog_cremoso.jpg",
+          isKids: true
+        }
+      ]
+    },
+    {
       id: "sobremesas",
       nome: "🍰 Sobremesas no Pote (160ml)",
       itens: [
