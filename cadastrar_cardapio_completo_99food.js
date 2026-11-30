@@ -128,7 +128,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_solo_classico',
       item_name: 'Mordidaço Solo Clássico',
-      price: 2890,
+      price: 2490,
       status: 1,
       is_sold_separately: true,
       short_desc: '1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Bebida Gelada Lata/Água + 2 Potes de Maionese da Casa.',
@@ -137,7 +137,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_solo_campeao',
       item_name: 'Mordidaço Solo Campeão',
-      price: 3390,
+      price: 2990,
       status: 1,
       is_sold_separately: true,
       short_desc: '1 Mordidaço em Dobro (2 salsichas Sadia e dobro de muçarela) + 1 Bebida Gelada Lata/Água + 2 Potes de Maionese da Casa. O campeão de vendas individual!',
@@ -146,7 +146,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_completo_sobremesa',
       item_name: 'Mordidaço Completo c/ Sobremesa',
-      price: 4590,
+      price: 3990,
       status: 1,
       is_sold_separately: true,
       short_desc: '1 Mordidaço em Dobro (No Pão ou No Prato) + 1 Bebida Gelada Lata/Água + 1 Tortinha de Limão no Pote (160ml) + 2 Potes de Maionese da Casa (30ml). A janta completa com sobremesa!',
@@ -155,7 +155,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_solo_tudao',
       item_name: 'Mordidaço Solo Tudão',
-      price: 4890,
+      price: 4290,
       status: 1,
       is_sold_separately: true,
       short_desc: '1 Mordidaço Tudão (o gigante da casa!) + 1 Bebida Gelada Lata/Água + 2 Potes de Maionese da Casa (30ml). Fartura máxima!',
@@ -164,7 +164,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_casal',
       item_name: 'Combo Mordidaço Casal',
-      price: 6890,
+      price: 5990,
       status: 1,
       is_sold_separately: true,
       short_desc: '2 Mordidaços em Dobro (escolha no Pão ou no Prato para cada um) + 2 Bebidas Geladas Lata/Água (escolha Coca, Del Valle ou Água) + 2 Potes de Molho Especial da Casa (30ml). A pedida perfeita para duas pessoas!',
@@ -173,7 +173,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'combo_familia',
       item_name: 'Combo Família Mordidaço',
-      price: 8690,
+      price: 7490,
       status: 1,
       is_sold_separately: true,
       short_desc: '2 Mordidaços em Dobro + 1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Refrigerante 1,5L (Guaraná 1,5L incluso ou upgrade Coca 2,5L) + 3 Potes de Molho da Casa (30ml). Fartura garantida!',
@@ -193,7 +193,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_classico',
       item_name: 'Mordidaço Clássico',
-      price: 2290,
+      price: 1990,
       status: 1,
       is_sold_separately: true,
       short_desc: 'Pão macio Bambini (70g/18cm), 1 salsicha Sadia, purê artesanal, maionese Hellmann\'s, ketchup, mostarda, milho, ervilha, vinagrete e batata palha.',
@@ -202,7 +202,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_em_dobro',
       item_name: 'Mordidaço em Dobro',
-      price: 2890,
+      price: 2490,
       status: 1,
       is_sold_separately: true,
       short_desc: 'O campeão de vendas! Pão macio Bambini (70g/18cm), 2 salsichas Sadia, o verdadeiro dobro de muçarela derretida, purê artesanal, maionese Hellmann\'s, vinagrete, milho, ervilha e batata palha.',
@@ -220,7 +220,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_bacon',
       item_name: 'Mordidaço Bacon',
-      price: 3390,
+      price: 2890,
       status: 1,
       is_sold_separately: true,
       short_desc: 'Pão macio Bambini (70g/18cm), 2 salsichas Sadia, bacon crocante em cubos, muçarela derretida, purê artesanal, maionese Hellmann\'s, milho, ervilha e batata palha.',
@@ -229,7 +229,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_cremoso',
       item_name: 'Mordidaço Cremoso',
-      price: 3490,
+      price: 2990,
       status: 1,
       is_sold_separately: true,
       short_desc: 'Pão macio Bambini (70g/18cm), 1 salsicha Sadia, frango desfiado temperado, Catupiry® Original cremoso, purê artesanal, maionese Hellmann\'s, milho, vinagrete e batata palha.',
@@ -238,7 +238,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_item_id: 'dog_tudao',
       item_name: 'Mordidaço Tudão',
-      price: 4490,
+      price: 3890,
       status: 1,
       is_sold_separately: true,
       short_desc: 'O gigante da casa! Pão macio Bambini (70g/18cm), 1 salsicha Sadia, frango desfiado, Catupiry® Original, bacon em dobro, calabresa, muçarela dobro, purê artesanal e batata palha.',
