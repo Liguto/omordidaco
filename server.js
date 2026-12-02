@@ -599,7 +599,7 @@ const CARDAPIO = {
     sloganSecundario: "A mordida mais caprichada de Campinas !",
     endereco: "Jardim Tamoio, Campinas - SP",
     horarioFuncionamento: "Segunda a Segunda das 17h30 às 21h30",
-    tempoEntrega: "35 a 50 min",
+    tempoEntrega: "10 a 25 min",
     taxaEntregaPadrao: 5.00,
     whatsapp: "5519997881550"
   },
