@@ -1979,6 +1979,7 @@
         });
         atualizarBarraCarrinho();
         mostrarToast(`✓ ${item.nome} adicionado!`);
+        setTimeout(abrirCarrinho, 250);
         return;
       }
 
@@ -1998,6 +1999,7 @@
         });
         atualizarBarraCarrinho();
         mostrarToast(`✓ ${item.nome} adicionado!`);
+        setTimeout(abrirCarrinho, 250);
         return;
       }
 
@@ -2014,6 +2016,7 @@
         });
         atualizarBarraCarrinho();
         mostrarToast(`✓ ${item.nome} adicionada ao pedido!`);
+        setTimeout(abrirCarrinho, 250);
         return;
       }
 
@@ -2067,6 +2070,7 @@
       atualizarBarraCarrinho();
       fecharModal('bebidaVariacaoModal');
       mostrarToast(`✓ ${nomeFormatado} adicionado!`);
+      setTimeout(abrirCarrinho, 250);
     }
 
     let qtdMolhoExtraModal = 0;
@@ -2760,6 +2764,7 @@
         fecharModal('itemModal');
         atualizarBarraCarrinho();
         mostrarToast(`✓ ${itemSelecionadoTemp.nome} adicionado ao pedido!`);
+        setTimeout(abrirCarrinho, 250);
         return;
       }
 
@@ -2902,6 +2907,7 @@
       atualizarBarraCarrinho();
       mostrarToast(`✓ ${itemSelecionadoTemp.nome} adicionado!`);
       dispararPixel('AddToCart', { content_name: itemSelecionadoTemp.nome, value: Number(precoCalculado.toFixed(2)), currency: 'BRL' });
+      setTimeout(abrirCarrinho, 250);
     }
 
     function atualizarBarraCarrinho() {
