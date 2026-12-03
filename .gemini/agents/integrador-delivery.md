@@ -67,6 +67,12 @@ Você é o **Engenheiro Especialista Sênior em Integração de APIs de Delivery
   - #5: `Bebidas Geladas`
 - **Tabela de Preços Acessíveis Ativa:** Clássico R$ 19,90, Dobro R$ 24,90, Bacon R$ 28,90, Cremoso R$ 29,90, Tudão R$ 38,90, Combos de R$ 24,90 a R$ 74,90.
 
+#### 1.6. ⚠️ REGRA DE OURO DE PROTEÇÃO DE FOTOS E PROMOÇÕES (MANDATO ABSOLUTO)
+- NUNCA executar `PUT /items` sobre itens ou combos existentes em produção que já possuam fotos ou promoções configuradas pelo usuário no Portal do Parceiro do iFood.
+- O endpoint `PUT /items` sobrescreve o objeto completo do item e apaga as imagens vinculadas no portal e os preços promocionais (`originalValue`).
+- Para atualização de preços, usar SEMPRE e EXCLUSIVAMENTE `PATCH /items/price`.
+- Jamais rodar scripts destrutivos de catálogo que resetem mídias ou campanhas da loja.
+
 ---
 
 ### 🟡 2. Domínio da API da 99Food (DiDi OpenAPI v3.0)
