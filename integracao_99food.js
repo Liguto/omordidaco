@@ -172,6 +172,7 @@ function converterPedido99ParaInterno(rawOrder) {
     let precoUnit = (item.total_price || item.sku_price || 0) / 100;
 
     let formatoFinal = '';
+    const formatoDogMap = {};
     const retiradas = [];
     const adicionais = [];
     const molhos = [];
@@ -182,18 +183,29 @@ function converterPedido99ParaInterno(rawOrder) {
     subItens.forEach(opt => {
       const nomeOpt = (opt.name || opt.app_item_id || '').trim();
       const nLower = nomeOpt.toLowerCase();
+      const appId = (opt.app_item_id || '').toLowerCase();
 
-      if (nLower.includes('prato') || nLower.includes('marmita')) {
-        formatoFinal = 'No Prato (Sem Pão)';
-      } else if (nLower.includes('pão') || nLower.includes('pao') || nLower.includes('tradicional')) {
-        if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
+      // Identifica número do dog se for combo (1º Dog, 2º Dog, 3º Dog)
+      let numDog = null;
+      if (nLower.includes('1º dog') || nLower.includes('dog 1') || appId.includes('dog1')) numDog = 1;
+      else if (nLower.includes('2º dog') || nLower.includes('dog 2') || appId.includes('dog2')) numDog = 2;
+      else if (nLower.includes('3º dog') || nLower.includes('dog 3') || appId.includes('dog3')) numDog = 3;
+
+      const prefixoDog = numDog ? `[${numDog}º Dog] ` : '';
+
+      if (nLower.includes('prato') || nLower.includes('marmita') || appId.includes('prato')) {
+        if (numDog) formatoDogMap[numDog] = 'No Prato';
+        else formatoFinal = 'No Prato (Sem Pão)';
+      } else if (nLower.includes('pão') || nLower.includes('pao') || nLower.includes('tradicional') || appId.includes('pao')) {
+        if (numDog) formatoDogMap[numDog] = 'No Pão';
+        else if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
       } else if (nLower.startsWith('sem ') || nLower.includes('retirar') || nLower.includes('remover')) {
         let rNome = nomeOpt;
         if (!/^sem\s/i.test(rNome)) rNome = 'Sem ' + rNome;
-        retiradas.push(`❌ ${rNome}`);
-      } else if (nLower.includes('extra') || nLower.includes('adicional') || nLower.includes('dobro') || (Number(opt.price || 0) > 0)) {
+        retiradas.push(`❌ ${prefixoDog}${rNome}`);
+      } else if (nLower.includes('extra') || nLower.includes('adicional') || nLower.includes('dobro') || appId.startsWith('add_') || (Number(opt.price || 0) > 0)) {
         const qtdStr = opt.amount && opt.amount > 1 ? `${opt.amount}x ` : '';
-        adicionais.push(`➕ + ${qtdStr}${nomeOpt}`);
+        adicionais.push(`➕ ${prefixoDog}+ ${qtdStr}${nomeOpt}`);
       } else if (nLower.includes('molho') || nLower.includes('maionese') || nLower.includes('verde') || nLower.includes('azeitona')) {
         molhos.push(`🌿 Molhos: ${nomeOpt}`);
       } else if (nLower.includes('coca') || nLower.includes('guaraná') || nLower.includes('guarana') || nLower.includes('del valle') || nLower.includes('água') || nLower.includes('cerveja') || nLower.includes('lata')) {
@@ -203,7 +215,9 @@ function converterPedido99ParaInterno(rawOrder) {
       }
     });
 
-    if (!formatoFinal) {
+    if (Object.keys(formatoDogMap).length > 0) {
+      formatoFinal = Object.keys(formatoDogMap).sort().map(k => `${k}º Dog (${formatoDogMap[k]})`).join(' • ');
+    } else if (!formatoFinal) {
       formatoFinal = 'Tradicional no Pão';
     }
 

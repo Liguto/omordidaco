@@ -3220,8 +3220,8 @@
                 <span style="max-width: 68%; word-break: break-word;">• ${qtd}x ${nomeLimpo}</span>
                 <span style="white-space: nowrap;">R$ ${subtotalItem}</span>
               </div>
-              ${i.formato ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm;">${i.formato}</div>` : ''}
-              ${i.observacoes ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm; font-style: italic;">${i.observacoes}</div>` : ''}
+              ${i.formato ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm; font-weight: bold;">• ${i.formato.replace(/\s*•\s*/g, '<br>• ')}</div>` : ''}
+              ${i.observacoes ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm; font-style: italic;">${i.observacoes.replace(/\s*\|\s*/g, '<br>')}</div>` : ''}
             </div>
           `;
         });

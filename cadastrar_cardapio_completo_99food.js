@@ -170,7 +170,7 @@ async function sincronizarCardapioCompleto() {
       status: 1,
       is_sold_separately: true,
       short_desc: '2 Mordidaços em Dobro (escolha no Pão ou no Prato para cada um) + 2 Bebidas Geladas Lata/Água (escolha Coca, Del Valle ou Água) + 2 Potes de Molho Especial da Casa (30ml). A pedida perfeita para duas pessoas!',
-      app_modifier_group_ids: ['mg_formato_dog1', 'mg_formato_dog2', 'mg_refri_1', 'mg_refri_2', 'mg_molhos_casal', 'mg_adicionais']
+      app_modifier_group_ids: ['mg_formato_dog1', 'mg_adicionais_dog1', 'mg_formato_dog2', 'mg_adicionais_dog2', 'mg_refri_1', 'mg_refri_2', 'mg_molhos_casal']
     },
     {
       app_item_id: 'combo_familia',
@@ -179,7 +179,7 @@ async function sincronizarCardapioCompleto() {
       status: 1,
       is_sold_separately: true,
       short_desc: '2 Mordidaços em Dobro + 1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Refrigerante 1,5L (Guaraná 1,5L incluso ou upgrade Coca 2,5L) + 3 Potes de Molho da Casa (30ml). Fartura garantida!',
-      app_modifier_group_ids: ['mg_formato_dog1', 'mg_formato_dog2', 'mg_formato_dog3', 'mg_bebida_familia', 'mg_molhos_familia', 'mg_adicionais']
+      app_modifier_group_ids: ['mg_formato_dog1', 'mg_adicionais_dog1', 'mg_formato_dog2', 'mg_adicionais_dog2', 'mg_formato_dog3', 'mg_adicionais_dog3', 'mg_bebida_familia', 'mg_molhos_familia']
     },
     {
       app_item_id: 'combo_casal_vip',
@@ -439,6 +439,69 @@ async function sincronizarCardapioCompleto() {
     {
       app_modifier_group_id: 'mg_adicionais',
       modifier_group_name: '🥫 Turbinar com Adicionais Extras? (Opcional)',
+      is_required: 2,
+      quantity_min_permitted: 0,
+      quantity_max_permitted: 10,
+      buy_mode: 0,
+      app_mg_items: [
+        { app_item_id: 'add_salsicha', price: 490 },
+        { app_item_id: 'add_catupiry', price: 690 },
+        { app_item_id: 'add_bacon', price: 690 },
+        { app_item_id: 'add_calabresa', price: 590 },
+        { app_item_id: 'add_parmesao', price: 450 },
+        { app_item_id: 'add_pure', price: 490 },
+        { app_item_id: 'add_milho', price: 350 },
+        { app_item_id: 'add_ervilha', price: 350 },
+        { app_item_id: 'add_molho_ervas', price: 450 },
+        { app_item_id: 'add_molho_azeitona', price: 450 },
+        { app_item_id: 'add_batata_palha', price: 350 }
+      ]
+    },
+    {
+      app_modifier_group_id: 'mg_adicionais_dog1',
+      modifier_group_name: '🥫 1º Dog: Turbinar com Adicionais? (Opcional)',
+      is_required: 2,
+      quantity_min_permitted: 0,
+      quantity_max_permitted: 10,
+      buy_mode: 0,
+      app_mg_items: [
+        { app_item_id: 'add_salsicha', price: 490 },
+        { app_item_id: 'add_catupiry', price: 690 },
+        { app_item_id: 'add_bacon', price: 690 },
+        { app_item_id: 'add_calabresa', price: 590 },
+        { app_item_id: 'add_parmesao', price: 450 },
+        { app_item_id: 'add_pure', price: 490 },
+        { app_item_id: 'add_milho', price: 350 },
+        { app_item_id: 'add_ervilha', price: 350 },
+        { app_item_id: 'add_molho_ervas', price: 450 },
+        { app_item_id: 'add_molho_azeitona', price: 450 },
+        { app_item_id: 'add_batata_palha', price: 350 }
+      ]
+    },
+    {
+      app_modifier_group_id: 'mg_adicionais_dog2',
+      modifier_group_name: '🥫 2º Dog: Turbinar com Adicionais? (Opcional)',
+      is_required: 2,
+      quantity_min_permitted: 0,
+      quantity_max_permitted: 10,
+      buy_mode: 0,
+      app_mg_items: [
+        { app_item_id: 'add_salsicha', price: 490 },
+        { app_item_id: 'add_catupiry', price: 690 },
+        { app_item_id: 'add_bacon', price: 690 },
+        { app_item_id: 'add_calabresa', price: 590 },
+        { app_item_id: 'add_parmesao', price: 450 },
+        { app_item_id: 'add_pure', price: 490 },
+        { app_item_id: 'add_milho', price: 350 },
+        { app_item_id: 'add_ervilha', price: 350 },
+        { app_item_id: 'add_molho_ervas', price: 450 },
+        { app_item_id: 'add_molho_azeitona', price: 450 },
+        { app_item_id: 'add_batata_palha', price: 350 }
+      ]
+    },
+    {
+      app_modifier_group_id: 'mg_adicionais_dog3',
+      modifier_group_name: '🥫 3º Dog: Turbinar com Adicionais? (Opcional)',
       is_required: 2,
       quantity_min_permitted: 0,
       quantity_max_permitted: 10,

@@ -108,14 +108,26 @@ async function configurarComboFamilia() {
   const itemId = '356850e2-d87d-4261-bcdc-b5794469afdf';
   const productId = '11ec186b-dc70-4d86-9cbd-2b183ff9605e';
 
-  const ogFormatoId = genUuid();
+  const ogFormatoDog1Id = genUuid();
+  const ogAdicionaisDog1Id = genUuid();
+  const ogFormatoDog2Id = genUuid();
+  const ogAdicionaisDog2Id = genUuid();
+  const ogFormatoDog3Id = genUuid();
+  const ogAdicionaisDog3Id = genUuid();
   const ogBebida2LId = genUuid();
   const ogMolhosId = genUuid();
-  const ogAdicionaisId = genUuid();
 
-  const formatoOptions = [
-    { id: genUuid(), productId: PROD_PAO_ID, optionGroupId: ogFormatoId, status: 'AVAILABLE', index: 0, price: { value: 0 } },
-    { id: genUuid(), productId: PROD_PRATO_ID, optionGroupId: ogFormatoId, status: 'AVAILABLE', index: 1, price: { value: 2.00 } }
+  const formatoDog1Options = [
+    { id: genUuid(), productId: PROD_PAO_ID, optionGroupId: ogFormatoDog1Id, status: 'AVAILABLE', index: 0, price: { value: 0 } },
+    { id: genUuid(), productId: PROD_PRATO_ID, optionGroupId: ogFormatoDog1Id, status: 'AVAILABLE', index: 1, price: { value: 2.00 } }
+  ];
+  const formatoDog2Options = [
+    { id: genUuid(), productId: PROD_PAO_ID, optionGroupId: ogFormatoDog2Id, status: 'AVAILABLE', index: 0, price: { value: 0 } },
+    { id: genUuid(), productId: PROD_PRATO_ID, optionGroupId: ogFormatoDog2Id, status: 'AVAILABLE', index: 1, price: { value: 2.00 } }
+  ];
+  const formatoDog3Options = [
+    { id: genUuid(), productId: PROD_PAO_ID, optionGroupId: ogFormatoDog3Id, status: 'AVAILABLE', index: 0, price: { value: 0 } },
+    { id: genUuid(), productId: PROD_PRATO_ID, optionGroupId: ogFormatoDog3Id, status: 'AVAILABLE', index: 1, price: { value: 2.00 } }
   ];
 
   const bebida2LOptions = BEBIDAS_2L_DEFS.map((b, idx) => ({
@@ -136,10 +148,26 @@ async function configurarComboFamilia() {
     price: { value: 0 }
   }));
 
-  const adicionaisOptions = ADICIONAIS_DEFS.map((a, idx) => ({
+  const adicionaisDog1Options = ADICIONAIS_DEFS.map((a, idx) => ({
     id: genUuid(),
     productId: a.id,
-    optionGroupId: ogAdicionaisId,
+    optionGroupId: ogAdicionaisDog1Id,
+    status: 'AVAILABLE',
+    index: idx,
+    price: { value: a.preco }
+  }));
+  const adicionaisDog2Options = ADICIONAIS_DEFS.map((a, idx) => ({
+    id: genUuid(),
+    productId: a.id,
+    optionGroupId: ogAdicionaisDog2Id,
+    status: 'AVAILABLE',
+    index: idx,
+    price: { value: a.preco }
+  }));
+  const adicionaisDog3Options = ADICIONAIS_DEFS.map((a, idx) => ({
+    id: genUuid(),
+    productId: a.id,
+    optionGroupId: ogAdicionaisDog3Id,
     status: 'AVAILABLE',
     index: idx,
     price: { value: a.preco }
@@ -152,10 +180,14 @@ async function configurarComboFamilia() {
       description: '2 Mordidaços em Dobro + 1 Mordidaço Clássico + 1 Refri 2 Litros (Guaraná ou upgrade Coca 2L) + 3 Potes de Molho.',
       serving: 'SERVES_3',
       optionGroups: [
-        { id: ogFormatoId, min: 3, max: 3, index: 0 },
-        { id: ogBebida2LId, min: 1, max: 1, index: 1 },
-        { id: ogMolhosId, min: 1, max: 1, index: 2 },
-        { id: ogAdicionaisId, min: 0, max: 10, index: 3 }
+        { id: ogFormatoDog1Id, min: 1, max: 1, index: 0 },
+        { id: ogAdicionaisDog1Id, min: 0, max: 10, index: 1 },
+        { id: ogFormatoDog2Id, min: 1, max: 1, index: 2 },
+        { id: ogAdicionaisDog2Id, min: 0, max: 10, index: 3 },
+        { id: ogFormatoDog3Id, min: 1, max: 1, index: 4 },
+        { id: ogAdicionaisDog3Id, min: 0, max: 10, index: 5 },
+        { id: ogBebida2LId, min: 1, max: 1, index: 6 },
+        { id: ogMolhosId, min: 1, max: 1, index: 7 }
       ]
     },
     { id: PROD_PAO_ID, name: '🥖 Tradicional de Rua (No Pão Bambini 70g)', serving: 'NOT_APPLICABLE' },
@@ -168,13 +200,58 @@ async function configurarComboFamilia() {
 
   const optionGroups = [
     {
-      id: ogFormatoId,
-      name: 'Escolha o Formato dos 3 Dogs (Selecione 3)',
+      id: ogFormatoDog1Id,
+      name: '1º Dog (Dobro): Escolha o Formato',
       status: 'AVAILABLE',
-      min: 3,
-      max: 3,
+      min: 1,
+      max: 1,
       index: 0,
-      optionIds: formatoOptions.map(o => o.id)
+      optionIds: formatoDog1Options.map(o => o.id)
+    },
+    {
+      id: ogAdicionaisDog1Id,
+      name: '1º Dog (Dobro): Turbinar com Adicionais? (Opcional)',
+      status: 'AVAILABLE',
+      min: 0,
+      max: 10,
+      index: 1,
+      optionIds: adicionaisDog1Options.map(o => o.id)
+    },
+    {
+      id: ogFormatoDog2Id,
+      name: '2º Dog (Dobro): Escolha o Formato',
+      status: 'AVAILABLE',
+      min: 1,
+      max: 1,
+      index: 2,
+      optionIds: formatoDog2Options.map(o => o.id)
+    },
+    {
+      id: ogAdicionaisDog2Id,
+      name: '2º Dog (Dobro): Turbinar com Adicionais? (Opcional)',
+      status: 'AVAILABLE',
+      min: 0,
+      max: 10,
+      index: 3,
+      optionIds: adicionaisDog2Options.map(o => o.id)
+    },
+    {
+      id: ogFormatoDog3Id,
+      name: '3º Dog (Clássico): Escolha o Formato',
+      status: 'AVAILABLE',
+      min: 1,
+      max: 1,
+      index: 4,
+      optionIds: formatoDog3Options.map(o => o.id)
+    },
+    {
+      id: ogAdicionaisDog3Id,
+      name: '3º Dog (Clássico): Turbinar com Adicionais? (Opcional)',
+      status: 'AVAILABLE',
+      min: 0,
+      max: 10,
+      index: 5,
+      optionIds: adicionaisDog3Options.map(o => o.id)
     },
     {
       id: ogBebida2LId,
@@ -182,7 +259,7 @@ async function configurarComboFamilia() {
       status: 'AVAILABLE',
       min: 1,
       max: 1,
-      index: 1,
+      index: 6,
       optionIds: bebida2LOptions.map(o => o.id)
     },
     {
@@ -191,24 +268,19 @@ async function configurarComboFamilia() {
       status: 'AVAILABLE',
       min: 1,
       max: 1,
-      index: 2,
+      index: 7,
       optionIds: molhosOptions.map(o => o.id)
-    },
-    {
-      id: ogAdicionaisId,
-      name: 'Turbine seu Combo com Adicionais Extras? (Opcional)',
-      status: 'AVAILABLE',
-      min: 0,
-      max: 10,
-      index: 3,
-      optionIds: adicionaisOptions.map(o => o.id)
     }
   ];
 
-  const options = [...formatoOptions, ...bebida2LOptions, ...molhosOptions, ...adicionaisOptions];
+  const options = [
+    ...formatoDog1Options, ...formatoDog2Options, ...formatoDog3Options,
+    ...bebida2LOptions, ...molhosOptions,
+    ...adicionaisDog1Options, ...adicionaisDog2Options, ...adicionaisDog3Options
+  ];
 
   await request('/items', 'PUT', {
-    item: { id: itemId, productId, categoryId: CAT_COMBOS, status: 'AVAILABLE', price: { value: 86.90 } },
+    item: { id: itemId, productId, categoryId: CAT_COMBOS, status: 'AVAILABLE', price: { value: 74.90 } },
     products,
     optionGroups,
     options
@@ -218,15 +290,21 @@ async function configurarComboFamilia() {
 
 async function configurarComboDuplo(itemId, productId, nomeCombo, preco, serving) {
   console.log(`⭐ Configurando ${nomeCombo}...`);
-  const ogFormatoId = genUuid();
+  const ogFormatoDog1Id = genUuid();
+  const ogAdicionaisDog1Id = genUuid();
+  const ogFormatoDog2Id = genUuid();
+  const ogAdicionaisDog2Id = genUuid();
   const ogRefri1Id = genUuid();
   const ogRefri2Id = genUuid();
   const ogMolhosId = genUuid();
-  const ogAdicionaisId = genUuid();
 
-  const formatoOptions = [
-    { id: genUuid(), productId: PROD_PAO_ID, optionGroupId: ogFormatoId, status: 'AVAILABLE', index: 0, price: { value: 0 } },
-    { id: genUuid(), productId: PROD_PRATO_ID, optionGroupId: ogFormatoId, status: 'AVAILABLE', index: 1, price: { value: 2.00 } }
+  const formatoDog1Options = [
+    { id: genUuid(), productId: PROD_PAO_ID, optionGroupId: ogFormatoDog1Id, status: 'AVAILABLE', index: 0, price: { value: 0 } },
+    { id: genUuid(), productId: PROD_PRATO_ID, optionGroupId: ogFormatoDog1Id, status: 'AVAILABLE', index: 1, price: { value: 2.00 } }
+  ];
+  const formatoDog2Options = [
+    { id: genUuid(), productId: PROD_PAO_ID, optionGroupId: ogFormatoDog2Id, status: 'AVAILABLE', index: 0, price: { value: 0 } },
+    { id: genUuid(), productId: PROD_PRATO_ID, optionGroupId: ogFormatoDog2Id, status: 'AVAILABLE', index: 1, price: { value: 2.00 } }
   ];
 
   const refri1Options = REFRIS_DEFS.map((r, idx) => ({
@@ -256,10 +334,18 @@ async function configurarComboDuplo(itemId, productId, nomeCombo, preco, serving
     price: { value: 0 }
   }));
 
-  const adicionaisOptions = ADICIONAIS_DEFS.map((a, idx) => ({
+  const adicionaisDog1Options = ADICIONAIS_DEFS.map((a, idx) => ({
     id: genUuid(),
     productId: a.id,
-    optionGroupId: ogAdicionaisId,
+    optionGroupId: ogAdicionaisDog1Id,
+    status: 'AVAILABLE',
+    index: idx,
+    price: { value: a.preco }
+  }));
+  const adicionaisDog2Options = ADICIONAIS_DEFS.map((a, idx) => ({
+    id: genUuid(),
+    productId: a.id,
+    optionGroupId: ogAdicionaisDog2Id,
     status: 'AVAILABLE',
     index: idx,
     price: { value: a.preco }
@@ -272,11 +358,13 @@ async function configurarComboDuplo(itemId, productId, nomeCombo, preco, serving
       description: 'Combo para 2 pessoas.',
       serving,
       optionGroups: [
-        { id: ogFormatoId, min: 2, max: 2, index: 0 },
-        { id: ogRefri1Id, min: 1, max: 1, index: 1 },
-        { id: ogRefri2Id, min: 1, max: 1, index: 2 },
-        { id: ogMolhosId, min: 1, max: 1, index: 3 },
-        { id: ogAdicionaisId, min: 0, max: 10, index: 4 }
+        { id: ogFormatoDog1Id, min: 1, max: 1, index: 0 },
+        { id: ogAdicionaisDog1Id, min: 0, max: 10, index: 1 },
+        { id: ogFormatoDog2Id, min: 1, max: 1, index: 2 },
+        { id: ogAdicionaisDog2Id, min: 0, max: 10, index: 3 },
+        { id: ogRefri1Id, min: 1, max: 1, index: 4 },
+        { id: ogRefri2Id, min: 1, max: 1, index: 5 },
+        { id: ogMolhosId, min: 1, max: 1, index: 6 }
       ]
     },
     { id: PROD_PAO_ID, name: '🥖 Tradicional de Rua (No Pão Bambini 70g)', serving: 'NOT_APPLICABLE' },
@@ -289,13 +377,40 @@ async function configurarComboDuplo(itemId, productId, nomeCombo, preco, serving
 
   const optionGroups = [
     {
-      id: ogFormatoId,
-      name: 'Escolha o Formato dos 2 Dogs (Selecione 2)',
+      id: ogFormatoDog1Id,
+      name: '1º Dog (Dobro): Escolha o Formato',
       status: 'AVAILABLE',
-      min: 2,
-      max: 2,
+      min: 1,
+      max: 1,
       index: 0,
-      optionIds: formatoOptions.map(o => o.id)
+      optionIds: formatoDog1Options.map(o => o.id)
+    },
+    {
+      id: ogAdicionaisDog1Id,
+      name: '1º Dog (Dobro): Turbinar com Adicionais? (Opcional)',
+      status: 'AVAILABLE',
+      min: 0,
+      max: 10,
+      index: 1,
+      optionIds: adicionaisDog1Options.map(o => o.id)
+    },
+    {
+      id: ogFormatoDog2Id,
+      name: '2º Dog (Dobro): Escolha o Formato',
+      status: 'AVAILABLE',
+      min: 1,
+      max: 1,
+      index: 2,
+      optionIds: formatoDog2Options.map(o => o.id)
+    },
+    {
+      id: ogAdicionaisDog2Id,
+      name: '2º Dog (Dobro): Turbinar com Adicionais? (Opcional)',
+      status: 'AVAILABLE',
+      min: 0,
+      max: 10,
+      index: 3,
+      optionIds: adicionaisDog2Options.map(o => o.id)
     },
     {
       id: ogRefri1Id,
@@ -303,7 +418,7 @@ async function configurarComboDuplo(itemId, productId, nomeCombo, preco, serving
       status: 'AVAILABLE',
       min: 1,
       max: 1,
-      index: 1,
+      index: 4,
       optionIds: refri1Options.map(o => o.id)
     },
     {
@@ -312,7 +427,7 @@ async function configurarComboDuplo(itemId, productId, nomeCombo, preco, serving
       status: 'AVAILABLE',
       min: 1,
       max: 1,
-      index: 2,
+      index: 5,
       optionIds: refri2Options.map(o => o.id)
     },
     {
@@ -321,21 +436,16 @@ async function configurarComboDuplo(itemId, productId, nomeCombo, preco, serving
       status: 'AVAILABLE',
       min: 1,
       max: 1,
-      index: 3,
+      index: 6,
       optionIds: molhosOptions.map(o => o.id)
-    },
-    {
-      id: ogAdicionaisId,
-      name: 'Turbine seu Combo com Adicionais Extras? (Opcional)',
-      status: 'AVAILABLE',
-      min: 0,
-      max: 10,
-      index: 4,
-      optionIds: adicionaisOptions.map(o => o.id)
     }
   ];
 
-  const options = [...formatoOptions, ...refri1Options, ...refri2Options, ...molhosOptions, ...adicionaisOptions];
+  const options = [
+    ...formatoDog1Options, ...formatoDog2Options,
+    ...refri1Options, ...refri2Options, ...molhosOptions,
+    ...adicionaisDog1Options, ...adicionaisDog2Options
+  ];
 
   await request('/items', 'PUT', {
     item: { id: itemId, productId, categoryId: CAT_COMBOS, status: 'AVAILABLE', price: { value: preco } },
@@ -479,15 +589,15 @@ async function configurarComboSolo(itemId, productId, nomeCombo, preco) {
 
 async function main() {
   await configurarComboFamilia();
-  await configurarComboDuplo('3ecab1bc-295b-4ce1-8235-a898c6a68b45', '671428a3-b3f7-4ead-b0cf-0582cf658b0a', 'Combo Mordidaço Casal', 68.90, 'SERVES_2');
-  await configurarComboDuplo('0b5af259-0008-4e40-ae6d-33051ffdf840', '38bb329d-dd14-49f9-8725-bf6b86b75750', 'Mordidaço Casal VIP (com Sobremesas)', 96.90, 'SERVES_2');
+  await configurarComboDuplo('3ecab1bc-295b-4ce1-8235-a898c6a68b45', '671428a3-b3f7-4ead-b0cf-0582cf658b0a', 'Combo Mordidaço Casal', 59.90, 'SERVES_2');
+  // await configurarComboDuplo('0b5af259-0008-4e40-ae6d-33051ffdf840', '38bb329d-dd14-49f9-8725-bf6b86b75750', 'Mordidaço Casal VIP (com Sobremesas)', 96.90, 'SERVES_2');
 
-  await configurarComboSolo('293ad361-17c6-4b81-bc5f-9d577a055cae', '805e7ba9-fd8f-4559-8cf9-d3a78a2bae84', 'Mordidaço Solo Clássico', 28.90);
-  await configurarComboSolo('f42ec129-f2c5-407a-bf43-0f547ceb7bc4', '48fbfde1-0dac-4752-aff8-a5328bd8b8a2', 'Mordidaço Solo Campeão', 33.90);
-  await configurarComboSolo('173d3fd1-68fe-4e9d-adb4-ee397c6e5b7d', 'c03da3b6-b1d2-4585-976d-3fedd13fd6bf', 'Mordidaço Completo c/ Sobremesa', 45.90);
-  await configurarComboSolo('f6db864c-05e5-451d-97fd-ab360fe3ddee', '6c30a66a-2dd9-4728-844c-51596ae361ca', 'Mordidaço Solo Tudão', 48.90);
+  await configurarComboSolo('293ad361-17c6-4b81-bc5f-9d577a055cae', '805e7ba9-fd8f-4559-8cf9-d3a78a2bae84', 'Mordidaço Solo Clássico', 24.90);
+  await configurarComboSolo('f42ec129-f2c5-407a-bf43-0f547ceb7bc4', '48fbfde1-0dac-4752-aff8-a5328bd8b8a2', 'Mordidaço Solo Campeão', 29.90);
+  await configurarComboSolo('173d3fd1-68fe-4e9d-adb4-ee397c6e5b7d', 'c03da3b6-b1d2-4585-976d-3fedd13fd6bf', 'Mordidaço Completo c/ Sobremesa', 39.90);
+  await configurarComboSolo('f6db864c-05e5-451d-97fd-ab360fe3ddee', '6c30a66a-2dd9-4728-844c-51596ae361ca', 'Mordidaço Solo Tudão', 42.90);
 
-  console.log('\n🎉 SUCESSO TOTAL! Todos os 7 Combos Oficiais do iFood configurados no Formato 2!');
+  console.log('\n🎉 SUCESSO TOTAL! Todos os Combos Ativos do iFood configurados com Adicionais por Dog!');
 }
 
 main().catch(err => console.error('Erro:', err));

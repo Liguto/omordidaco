@@ -335,6 +335,7 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
   // Itens do pedido
   const itensFormatados = (ifoodOrder.items || []).map(item => {
     let formatoFinal = '';
+    const formatoDogMap = {};
     const retiradas = [];
     const adicionais = [];
     const molhos = [];
@@ -347,17 +348,27 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
       const groupOpt = (opt.groupName || opt.category || '').toLowerCase();
       const nLower = nomeOpt.toLowerCase();
 
+      // Identifica número do dog se for combo (1º Dog, 2º Dog, 3º Dog)
+      let numDog = null;
+      if (groupOpt.includes('1º dog') || groupOpt.includes('dog 1') || groupOpt.includes('primeiro dog')) numDog = 1;
+      else if (groupOpt.includes('2º dog') || groupOpt.includes('dog 2') || groupOpt.includes('segundo dog')) numDog = 2;
+      else if (groupOpt.includes('3º dog') || groupOpt.includes('dog 3') || groupOpt.includes('terceiro dog')) numDog = 3;
+
+      const prefixoDog = numDog ? `[${numDog}º Dog] ` : '';
+
       // 1. Formato (No Pão vs No Prato)
       if (nLower.includes('prato') || nLower.includes('marmita') || (groupOpt.includes('formato') && nLower.includes('prato'))) {
-        formatoFinal = 'No Prato (Sem Pão)';
+        if (numDog) formatoDogMap[numDog] = 'No Prato';
+        else formatoFinal = 'No Prato (Sem Pão)';
       } else if (nLower.includes('pão') || nLower.includes('pao') || nLower.includes('tradicional') || (groupOpt.includes('formato') && (nLower.includes('pão') || nLower.includes('pao')))) {
-        if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
+        if (numDog) formatoDogMap[numDog] = 'No Pão';
+        else if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
       }
       // 2. Retiradas (Sem ...)
       else if (nLower.startsWith('sem ') || nLower.includes('retirar') || nLower.includes('remover') || groupOpt.includes('retirar') || groupOpt.includes('remover')) {
         let rNome = nomeOpt;
         if (!/^sem\s/i.test(rNome)) rNome = 'Sem ' + rNome;
-        retiradas.push(`❌ ${rNome}`);
+        retiradas.push(`❌ ${prefixoDog}${rNome}`);
       }
       // 3. Adicionais extras
       else if (
@@ -366,7 +377,7 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
         (Number(opt.unitPrice || opt.price || 0) > 0)
       ) {
         const qtdStr = opt.quantity && opt.quantity > 1 ? `${opt.quantity}x ` : '';
-        adicionais.push(`➕ + ${qtdStr}${nomeOpt}`);
+        adicionais.push(`➕ ${prefixoDog}+ ${qtdStr}${nomeOpt}`);
       }
       // 4. Molhos cortesia / especiais
       else if (nLower.includes('molho') || nLower.includes('maionese') || nLower.includes('ervas') || nLower.includes('azeitona') || groupOpt.includes('molho')) {
@@ -380,7 +391,9 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
       }
     });
 
-    if (!formatoFinal) {
+    if (Object.keys(formatoDogMap).length > 0) {
+      formatoFinal = Object.keys(formatoDogMap).sort().map(k => `${k}º Dog (${formatoDogMap[k]})`).join(' • ');
+    } else if (!formatoFinal) {
       formatoFinal = 'Tradicional no Pão';
     }
 
