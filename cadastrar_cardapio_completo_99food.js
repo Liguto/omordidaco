@@ -124,6 +124,43 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'mod_coca_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Original', price: 300, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_coca_zero_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Zero', price: 300, status: 1, is_sold_separately: false },
 
+    // Adicionais Prefixados por Dog (Para Combos)
+    { app_item_id: 'add_salsicha_dog1', item_name: '👉 1º Dog: + 1 Salsicha Sadia Extra', price: 490, activity_price: 290, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_catupiry_dog1', item_name: '👉 1º Dog: + Catupiry Original Extra (40g)', price: 690, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_bacon_dog1', item_name: '👉 1º Dog: + Bacon Crocante Extra em Cubos (40g)', price: 690, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_calabresa_dog1', item_name: '👉 1º Dog: + Calabresa Ralada Douradinha (40g)', price: 590, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_parmesao_dog1', item_name: '👉 1º Dog: + Parmesão Ralado Fresco (20g)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_pure_dog1', item_name: '👉 1º Dog: + Purê de Batata Artesanal Extra (80g)', price: 490, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_milho_dog1', item_name: '👉 1º Dog: + Milho Verde Extra', price: 350, activity_price: 200, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_ervilha_dog1', item_name: '👉 1º Dog: + Ervilha Extra', price: 350, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_molho_ervas_dog1', item_name: '👉 1º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_molho_azeitona_dog1', item_name: '👉 1º Dog: + Pote de Maionese de Azeitonas Azapa (30ml)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_batata_palha_dog1', item_name: '👉 1º Dog: + Batata Palha Crocante Extra', price: 350, status: 1, is_sold_separately: false },
+
+    { app_item_id: 'add_salsicha_dog2', item_name: '👉 2º Dog: + 1 Salsicha Sadia Extra', price: 490, activity_price: 290, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_catupiry_dog2', item_name: '👉 2º Dog: + Catupiry Original Extra (40g)', price: 690, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_bacon_dog2', item_name: '👉 2º Dog: + Bacon Crocante Extra em Cubos (40g)', price: 690, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_calabresa_dog2', item_name: '👉 2º Dog: + Calabresa Ralada Douradinha (40g)', price: 590, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_parmesao_dog2', item_name: '👉 2º Dog: + Parmesão Ralado Fresco (20g)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_pure_dog2', item_name: '👉 2º Dog: + Purê de Batata Artesanal Extra (80g)', price: 490, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_milho_dog2', item_name: '👉 2º Dog: + Milho Verde Extra', price: 350, activity_price: 200, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_ervilha_dog2', item_name: '👉 2º Dog: + Ervilha Extra', price: 350, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_molho_ervas_dog2', item_name: '👉 2º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_molho_azeitona_dog2', item_name: '👉 2º Dog: + Pote de Maionese de Azeitonas Azapa (30ml)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_batata_palha_dog2', item_name: '👉 2º Dog: + Batata Palha Crocante Extra', price: 350, status: 1, is_sold_separately: false },
+
+    { app_item_id: 'add_salsicha_dog3', item_name: '👉 3º Dog: + 1 Salsicha Sadia Extra', price: 490, activity_price: 290, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_catupiry_dog3', item_name: '👉 3º Dog: + Catupiry Original Extra (40g)', price: 690, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_bacon_dog3', item_name: '👉 3º Dog: + Bacon Crocante Extra em Cubos (40g)', price: 690, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_calabresa_dog3', item_name: '👉 3º Dog: + Calabresa Ralada Douradinha (40g)', price: 590, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_parmesao_dog3', item_name: '👉 3º Dog: + Parmesão Ralado Fresco (20g)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_pure_dog3', item_name: '👉 3º Dog: + Purê de Batata Artesanal Extra (80g)', price: 490, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_milho_dog3', item_name: '👉 3º Dog: + Milho Verde Extra', price: 350, activity_price: 200, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_ervilha_dog3', item_name: '👉 3º Dog: + Ervilha Extra', price: 350, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_molho_ervas_dog3', item_name: '👉 3º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_molho_azeitona_dog3', item_name: '👉 3º Dog: + Pote de Maionese de Azeitonas Azapa (30ml)', price: 450, status: 1, is_sold_separately: false },
+    { app_item_id: 'add_batata_palha_dog3', item_name: '👉 3º Dog: + Batata Palha Crocante Extra', price: 350, status: 1, is_sold_separately: false },
+
     // 1. COMBOS OFICIAIS
     {
       app_item_id: 'combo_solo_classico',
@@ -473,17 +510,17 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 10,
       buy_mode: 0,
       app_mg_items: [
-        { app_item_id: 'add_salsicha', price: 490 },
-        { app_item_id: 'add_catupiry', price: 690 },
-        { app_item_id: 'add_bacon', price: 690 },
-        { app_item_id: 'add_calabresa', price: 590 },
-        { app_item_id: 'add_parmesao', price: 450 },
-        { app_item_id: 'add_pure', price: 490 },
-        { app_item_id: 'add_milho', price: 350 },
-        { app_item_id: 'add_ervilha', price: 350 },
-        { app_item_id: 'add_molho_ervas', price: 450 },
-        { app_item_id: 'add_molho_azeitona', price: 450 },
-        { app_item_id: 'add_batata_palha', price: 350 }
+        { app_item_id: 'add_salsicha_dog1', price: 490 },
+        { app_item_id: 'add_catupiry_dog1', price: 690 },
+        { app_item_id: 'add_bacon_dog1', price: 690 },
+        { app_item_id: 'add_calabresa_dog1', price: 590 },
+        { app_item_id: 'add_parmesao_dog1', price: 450 },
+        { app_item_id: 'add_pure_dog1', price: 490 },
+        { app_item_id: 'add_milho_dog1', price: 350 },
+        { app_item_id: 'add_ervilha_dog1', price: 350 },
+        { app_item_id: 'add_molho_ervas_dog1', price: 450 },
+        { app_item_id: 'add_molho_azeitona_dog1', price: 450 },
+        { app_item_id: 'add_batata_palha_dog1', price: 350 }
       ]
     },
     {
@@ -494,17 +531,17 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 10,
       buy_mode: 0,
       app_mg_items: [
-        { app_item_id: 'add_salsicha', price: 490 },
-        { app_item_id: 'add_catupiry', price: 690 },
-        { app_item_id: 'add_bacon', price: 690 },
-        { app_item_id: 'add_calabresa', price: 590 },
-        { app_item_id: 'add_parmesao', price: 450 },
-        { app_item_id: 'add_pure', price: 490 },
-        { app_item_id: 'add_milho', price: 350 },
-        { app_item_id: 'add_ervilha', price: 350 },
-        { app_item_id: 'add_molho_ervas', price: 450 },
-        { app_item_id: 'add_molho_azeitona', price: 450 },
-        { app_item_id: 'add_batata_palha', price: 350 }
+        { app_item_id: 'add_salsicha_dog2', price: 490 },
+        { app_item_id: 'add_catupiry_dog2', price: 690 },
+        { app_item_id: 'add_bacon_dog2', price: 690 },
+        { app_item_id: 'add_calabresa_dog2', price: 590 },
+        { app_item_id: 'add_parmesao_dog2', price: 450 },
+        { app_item_id: 'add_pure_dog2', price: 490 },
+        { app_item_id: 'add_milho_dog2', price: 350 },
+        { app_item_id: 'add_ervilha_dog2', price: 350 },
+        { app_item_id: 'add_molho_ervas_dog2', price: 450 },
+        { app_item_id: 'add_molho_azeitona_dog2', price: 450 },
+        { app_item_id: 'add_batata_palha_dog2', price: 350 }
       ]
     },
     {
@@ -515,17 +552,17 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 10,
       buy_mode: 0,
       app_mg_items: [
-        { app_item_id: 'add_salsicha', price: 490 },
-        { app_item_id: 'add_catupiry', price: 690 },
-        { app_item_id: 'add_bacon', price: 690 },
-        { app_item_id: 'add_calabresa', price: 590 },
-        { app_item_id: 'add_parmesao', price: 450 },
-        { app_item_id: 'add_pure', price: 490 },
-        { app_item_id: 'add_milho', price: 350 },
-        { app_item_id: 'add_ervilha', price: 350 },
-        { app_item_id: 'add_molho_ervas', price: 450 },
-        { app_item_id: 'add_molho_azeitona', price: 450 },
-        { app_item_id: 'add_batata_palha', price: 350 }
+        { app_item_id: 'add_salsicha_dog3', price: 490 },
+        { app_item_id: 'add_catupiry_dog3', price: 690 },
+        { app_item_id: 'add_bacon_dog3', price: 690 },
+        { app_item_id: 'add_calabresa_dog3', price: 590 },
+        { app_item_id: 'add_parmesao_dog3', price: 450 },
+        { app_item_id: 'add_pure_dog3', price: 490 },
+        { app_item_id: 'add_milho_dog3', price: 350 },
+        { app_item_id: 'add_ervilha_dog3', price: 350 },
+        { app_item_id: 'add_molho_ervas_dog3', price: 450 },
+        { app_item_id: 'add_molho_azeitona_dog3', price: 450 },
+        { app_item_id: 'add_batata_palha_dog3', price: 350 }
       ]
     },
     {
