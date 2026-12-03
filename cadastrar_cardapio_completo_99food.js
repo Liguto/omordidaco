@@ -164,7 +164,7 @@ async function sincronizarCardapioCompleto() {
     // 1. COMBOS OFICIAIS
     {
       app_item_id: 'combo_solo_classico',
-      item_name: 'Mordidaço Solo Clássico',
+      item_name: 'Combo Solo Clássico',
       price: 2490,
       activity_price: 2190,
       status: 1,
@@ -174,7 +174,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_item_id: 'combo_solo_campeao',
-      item_name: 'Mordidaço Solo Campeão',
+      item_name: 'Combo Solo Campeão',
       price: 2990,
       activity_price: 2590,
       status: 1,
@@ -184,7 +184,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_item_id: 'combo_completo_sobremesa',
-      item_name: 'Mordidaço Completo c/ Sobremesa',
+      item_name: 'Combo Completo c/ Sobremesa',
       price: 3990,
       activity_price: 3799,
       status: 1,
@@ -194,7 +194,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_item_id: 'combo_solo_tudao',
-      item_name: 'Mordidaço Solo Tudão',
+      item_name: 'Combo Solo Tudão',
       price: 4290,
       activity_price: 3999,
       status: 1,
@@ -224,7 +224,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_item_id: 'combo_casal_vip',
-      item_name: 'Mordidaço Casal VIP (com Sobremesas)',
+      item_name: 'Combo Casal VIP (com Sobremesas)',
       price: 9690,
       status: 2,
       is_sold_separately: true,

@@ -716,7 +716,7 @@ const CARDAPIO = {
       itens: [
         {
           id: "combo-solo-classico",
-          nome: "Mordidaço Solo Clássico",
+          nome: "Combo Solo Clássico",
           descricao: "1 Mordidaço Clássico (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml geladinho + 2 Potes de Maionese Artesanal da Casa (30ml). Refeição individual perfeita!",
           preco: 18.90,
           adicionalPrato: 2.00,
@@ -727,7 +727,7 @@ const CARDAPIO = {
         },
         {
           id: "combo-solo-campeao",
-          nome: "Mordidaço Solo Campeão",
+          nome: "Combo Solo Campeão",
           descricao: "1 Mordidaço em Dobro (2 salsichas Sadia e dobro de muçarela) + 1 Refrigerante Lata 350ml + 2 Potes de Maionese Artesanal. O campeão de vendas na versão individual!",
           preco: 22.90,
           adicionalPrato: 2.00,
@@ -738,7 +738,7 @@ const CARDAPIO = {
         },
         {
           id: "combo-completo-sobremesa",
-          nome: "Mordidaço Completo c/ Sobremesa",
+          nome: "Combo Completo c/ Sobremesa",
           descricao: "1 Mordidaço em Dobro (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml + 1 Tortinha de Limão no Pote (160ml) + 2 Potes de Maionese da Casa (30ml). A janta completa com sobremesa!",
           preco: 29.90,
           adicionalPrato: 2.00,
@@ -749,7 +749,7 @@ const CARDAPIO = {
         },
         {
           id: "combo-solo-tudao",
-          nome: "Mordidaço Solo Tudão",
+          nome: "Combo Solo Tudão",
           descricao: "1 Mordidaço Tudão (o gigante da casa!) + 1 Refrigerante Lata 350ml + 2 Potes de Maionese Artesanal (30ml). Fartura máxima para matar qualquer fome!",
           preco: 33.90,
           adicionalPrato: 2.00,
@@ -792,7 +792,7 @@ const CARDAPIO = {
         },
         {
           id: "combo-casal-vip",
-          nome: "Mordidaço Casal VIP (com Sobremesas)",
+          nome: "Combo Casal VIP (com Sobremesas)",
           descricao: "2 Mordidaços em Dobro (escolha No Pão ou No Prato) + 2 Refrigerantes Lata 350ml + 1 Tortinha de Limão (160ml) + 1 Escondidinho de Ninho com Nutella e Brownie (160ml) + 2 Potes de Maionese da Casa (30ml). A experiência completa a dois!",
           preco: 69.90,
           adicionalPrato: 2.00,
