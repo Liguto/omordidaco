@@ -46,7 +46,7 @@ async function sincronizarCardapioCompleto() {
     {
       app_category_id: 'cat_sobremesas',
       category_name: '🍰 Sobremesas no Pote (160ml)',
-      app_item_ids: ['sobremesa_tortinha_limao']
+      app_item_ids: ['sobremesa_tortinha_limao', 'sobremesa_escondidinho_nutella']
     },
     {
       app_category_id: 'cat_bebidas',
@@ -294,8 +294,9 @@ async function sincronizarCardapioCompleto() {
       app_item_id: 'sobremesa_escondidinho_nutella',
       item_name: 'Escondidinho de Ninho com Nutella e Brownie (160ml)',
       price: 2190,
-      status: 2,
+      status: 1,
       is_sold_separately: true,
+      head_img: 'https://omordidaco.com.br/assets/produtos/escondidinho_nutella.jpg',
       short_desc: 'Brigadeiro cremoso de Leite Ninho® (leite condensado, creme de leite e manteiga), brownie artesanal nobre e Nutella® Ferrero pura. Acompanha colherzinha lacrada! (~155g).'
     },
 
