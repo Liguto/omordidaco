@@ -121,7 +121,7 @@ async function sincronizarCardapioCompleto() {
 
     // Bebidas Garrafa do Combo Família
     { app_item_id: 'mod_guarana_1500ml', item_name: '🟢 1x Guaraná Antarctica 1,5L (Normal ou Diet)', price: 0, status: 1, is_sold_separately: false },
-    { app_item_id: 'mod_coca_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Original', price: 300, status: 1, is_sold_separately: false },
+    { app_item_id: 'mod_coca_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Original', price: 300, status: 2, is_sold_separately: false },
     { app_item_id: 'mod_coca_zero_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Zero', price: 300, status: 1, is_sold_separately: false },
 
     // Adicionais Prefixados por Dog (Para Combos)
@@ -404,7 +404,6 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 1,
       buy_mode: 0,
       app_mg_items: [
-        { app_item_id: 'mod_versao_coca_normal', price: 0 },
         { app_item_id: 'mod_versao_coca_zero', price: 0 }
       ]
     },
@@ -642,7 +641,6 @@ async function sincronizarCardapioCompleto() {
       buy_mode: 0,
       app_mg_items: [
         { app_item_id: 'mod_guarana_1500ml', price: 0 },
-        { app_item_id: 'mod_coca_2500ml', price: 300 },
         { app_item_id: 'mod_coca_zero_2500ml', price: 300 }
       ]
     }
