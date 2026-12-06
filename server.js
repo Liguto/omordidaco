@@ -1262,26 +1262,9 @@ app.patch(['/api/pedidos/:id/status', '/pedidos/:id/status'], async (req, res) =
     await salvarPedidosNuvem();
   }
 
-  // Notifica o iFood quando o status avançar na cozinha
-  if (pedido.ifoodOrderId) {
-    if (status === 'Em Preparo') {
-      integracaoIFood.iniciarPreparoNoIFood(pedido.ifoodOrderId).catch(() => {});
-    } else if (status === 'Saiu p/ Entrega') {
-      integracaoIFood.despacharPedidoNoIFood(pedido.ifoodOrderId).catch(() => {});
-    }
-  }
-
-  // Notifica a 99Food quando o status avançar na cozinha
-  if (pedido.origem === '99Food' || String(id).startsWith('99_')) {
-    const raw99Id = String(id).replace('99_', '');
-    if (status === 'Em Preparo') {
-      integracao99Food.confirmarPedido99(raw99Id).catch(() => {});
-    } else if (status === 'Saiu p/ Entrega') {
-      integracao99Food.marcarPedidoPronto99(raw99Id).catch(() => {});
-    } else if (status === 'Entregue' && pedido.deliveryType === 2) {
-      integracao99Food.marcarPedidoEntregue99(raw99Id).catch(() => {});
-    }
-  }
+  // FLUXO PASSIVO / UNILATERAL PARA IFOOD E 99FOOD:
+  // Mudanças manuais na tela da cozinha (KDS) são 100% LOCAIS e NÃO disparam chamadas para iFood nem 99Food.
+  // A gestão oficial do ciclo de vida dos apps é feita diretamente nos portais e tablets oficiais da 99Food e do iFood.
 
   // Notifica painel da cozinha com versão temporal
   notificarCozinha({
@@ -1669,6 +1652,67 @@ app.post(['/api/99food/webhook', '/99food/webhook'], (req, res) => {
           pedido: novoPedido
         });
         integracao99Food.registrarLog99('SUCESSO', `Novo pedido 99Food #${novoPedido.numero} adicionado ao KDS!`);
+      }
+    } else if (eventType === 'orderConfirm' || payload.order_status === 20 || (payload.data && payload.data.order_status === 20)) {
+      const matchId = req.rawBody ? req.rawBody.match(/"order_id"\s*:\s*([0-9]{15,22})/) : null;
+      const orderId = matchId ? matchId[1] : (payload.order_id || (payload.order && payload.order.order_id));
+      if (orderId) {
+        recarregarPedidosDoDisco();
+        const p = pedidos.find(item => item.id === `99_${orderId}` || item.id === String(orderId));
+        if (p) {
+          p.status = 'Em Preparo';
+          p.statusAtualizadoEm = Date.now();
+          salvarPedidos();
+          salvarPedidosNuvem();
+          notificarCozinha({ tipo: 'status_atualizado', id: p.id, status: 'Em Preparo', numero: p.numero });
+          integracao99Food.registrarLog99('SUCESSO', `Pedido 99Food #${orderId} confirmado / em preparo via webhook.`);
+        }
+      }
+    } else if (eventType === 'orderReady' || payload.order_status === 30 || (payload.data && payload.data.order_status === 30)) {
+      const matchId = req.rawBody ? req.rawBody.match(/"order_id"\s*:\s*([0-9]{15,22})/) : null;
+      const orderId = matchId ? matchId[1] : (payload.order_id || (payload.order && payload.order.order_id));
+      if (orderId) {
+        recarregarPedidosDoDisco();
+        const p = pedidos.find(item => item.id === `99_${orderId}` || item.id === String(orderId));
+        if (p) {
+          p.status = 'Pronto';
+          p.statusAtualizadoEm = Date.now();
+          salvarPedidos();
+          salvarPedidosNuvem();
+          notificarCozinha({ tipo: 'status_atualizado', id: p.id, status: 'Pronto', numero: p.numero });
+          integracao99Food.registrarLog99('SUCESSO', `Pedido 99Food #${orderId} marcado como Pronto no KDS.`);
+        }
+      }
+    } else if (eventType === 'deliveryStatus' || payload.delivery_status !== undefined) {
+      const matchId = req.rawBody ? req.rawBody.match(/"order_id"\s*:\s*([0-9]{15,22})/) : null;
+      const orderId = matchId ? matchId[1] : (payload.order_id || (payload.order && payload.order.order_id));
+      const delivStatus = Number(payload.delivery_status || (payload.data && payload.data.delivery_status));
+      if (orderId) {
+        recarregarPedidosDoDisco();
+        const p = pedidos.find(item => item.id === `99_${orderId}` || item.id === String(orderId));
+        if (p) {
+          if (delivStatus === 30) {
+            p.status = 'Saiu p/ Entrega';
+            p.statusAtualizadoEm = Date.now();
+            salvarPedidos();
+            salvarPedidosNuvem();
+            notificarCozinha({ tipo: 'status_atualizado', id: p.id, status: 'Saiu p/ Entrega', numero: p.numero });
+            integracao99Food.registrarLog99('SUCESSO', `Pedido 99Food #${orderId} retirado pelo motoboy (Saiu para entrega).`);
+          } else if (delivStatus === 40) {
+            p.status = 'Entregue';
+            p.statusAtualizadoEm = Date.now();
+            salvarPedidos();
+            salvarPedidosNuvem();
+            recarregarHistoricoDoDisco();
+            const jaTem = historicoPedidos.some(h => h.id === p.id);
+            if (!jaTem) {
+              historicoPedidos.unshift({ ...p, status: 'Entregue' });
+              salvarHistorico();
+            }
+            notificarCozinha({ tipo: 'status_atualizado', id: p.id, status: 'Entregue', numero: p.numero });
+            integracao99Food.registrarLog99('SUCESSO', `Pedido 99Food #${orderId} entregue ao cliente via webhook!`);
+          }
+        }
       }
     } else if (eventType === 'orderCancel') {
       const matchCancelId = req.rawBody ? req.rawBody.match(/"order_id"\s*:\s*([0-9]{15,22})/) : null;

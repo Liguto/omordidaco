@@ -512,7 +512,7 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
     taxaEntrega,
     total,
     pagamento: pagamentoStr,
-    status: 'Pendente',
+    status: 'Em Preparo',
     dataHora: new Date(ifoodOrder.createdAt || Date.now()).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
     statusAtualizadoEm: Date.now()
   };

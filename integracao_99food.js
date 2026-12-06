@@ -246,11 +246,30 @@ function converterPedido99ParaInterno(rawOrder) {
   const enderecoFormatado = end.poi_address ? `${end.poi_address}, nº ${end.house_number || 'S/N'}` : (end.name ? `Cliente: ${end.name}` : 'Entrega parceira 99Food');
   const bairroFormatado = end.poi_display_name || end.district || 'Campinas - SP';
 
-  // Valores financeiros (convertidos de centavos)
+  // Valores financeiros (convertidos de centavos para reais)
   const priceObj = order99.price || rawOrder.price || {};
-  const subtotal = (priceObj.order_price || 0) / 100;
-  const taxaEntrega = (priceObj.delivery_price || 0) / 100;
-  const total = (priceObj.real_price || priceObj.real_pay_price || (subtotal + taxaEntrega)) / 100;
+  let subtotal = 0;
+  if (priceObj.order_price && priceObj.order_price > 0) {
+    subtotal = priceObj.order_price / 100;
+  } else {
+    subtotal = itensFormatados.reduce((sum, it) => sum + (it.preco * it.quantidade), 0);
+  }
+
+  let taxaEntrega = 0;
+  if (priceObj.delivery_price && priceObj.delivery_price > 0) {
+    taxaEntrega = priceObj.delivery_price / 100;
+  }
+
+  let total = 0;
+  if (priceObj.real_price && priceObj.real_price > 0) {
+    total = priceObj.real_price / 100;
+  } else if (priceObj.real_pay_price && priceObj.real_pay_price > 0) {
+    total = priceObj.real_pay_price / 100;
+  } else if (order99.total_price && order99.total_price > 0) {
+    total = order99.total_price / 100;
+  } else {
+    total = subtotal + taxaEntrega;
+  }
 
   // Pagamento: se entrega pela 99, a loja sempre recebe digitalmente online
   const isEntrega99 = order99.delivery_type === 1;
@@ -263,7 +282,7 @@ function converterPedido99ParaInterno(rawOrder) {
     timestamp: Date.now(),
     origem: '99Food',
     deliveryType: order99.delivery_type || 1,
-    status: 'Pendente',
+    status: 'Em Preparo',
     cliente: {
       nome: end.receiver_name || `Cliente 99Food (#${orderIndex})`,
       telefone: order99.virtual_phone_number || '(19) 99788-1550'

@@ -1667,7 +1667,7 @@
             let pedidoParaImprimir = null;
 
             listaServidor.forEach(pNovo => {
-              if (pNovo && pNovo.status === 'Pendente') {
+              if (pNovo && (pNovo.status === 'Pendente' || pNovo.status === 'Em Preparo')) {
                 const jaTinha = pedidosLocais.some(pVelho => pVelho.id === pNovo.id);
                 if (!jaTinha) {
                   houveNovo = true;
