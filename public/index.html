@@ -1149,6 +1149,12 @@
       <!-- BANNER DINÂMICO DE STATUS OPERACIONAL DA LOJA (ABERTA / PAUSADA / FECHADA) -->
       <div id="bannerStatusLoja" style="display: none; margin: 14px 16px 0 16px; padding: 13px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.06); transition: all 0.3s ease;"></div>
 
+      <!-- BANNER EXCLUSIVO: PROMOÇÃO DE ENTREGA GRÁTIS ATÉ 2.5KM -->
+      <div id="bannerFreteGratisLocal" style="margin: 14px 16px 0 16px; padding: 11px 18px; border-radius: 12px; background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); color: #ffffff; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.22); text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 850; letter-spacing: -0.2px;">
+        <span style="font-size: 18px;">🛵</span>
+        <span><strong>PROMOÇÃO VIZINHANÇA:</strong> Entrega <strong>GRÁTIS</strong> no Jardim Tamoio, Jardim Carlos Lourenço e Jardim Itatiaia a partir de R$ 30,00!</span>
+      </div>
+
       <!-- BANNER EXCLUSIVO: NOITE DE DEGUSTAÇÃO DA FAMÍLIA -->
       <div id="bannerEventoDegustacao" style="display: none; margin: 14px 16px 0 16px; padding: 18px 22px; border-radius: 14px; background: linear-gradient(135deg, #7c2d12 0%, #ea1d2c 100%); color: #ffffff; box-shadow: 0 4px 16px rgba(234, 29, 44, 0.28); text-align: center;">
         <div style="font-size: 17px; font-weight: 950; letter-spacing: -0.3px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -1360,6 +1366,9 @@
       <!-- ITENS DO CARRINHO -->
       <div id="carrinhoItensList" style="margin-bottom: 14px;"></div>
 
+      <!-- AVISO DE FRETE GRÁTIS DINÂMICO NO CARRINHO -->
+      <div id="avisoFreteCarrinho" style="border: 1.5px solid #86efac; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px; line-height: 1.35; text-align: center; display: none;"></div>
+
       <!-- TOTAIS -->
       <div style="background: #f8fafc; border: 1px solid var(--card-border); padding: 12px 14px; border-radius: 10px; margin-bottom: 16px;">
         <div style="display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; color: var(--text-muted);">
@@ -1481,7 +1490,7 @@
 
         <div class="form-group">
           <label class="form-label">Bairro (Campinas):*</label>
-          <input type="text" class="form-control" id="clienteBairro" placeholder="Preenchido pelo CEP (Ex: Jardim Tamoio, Swift...)" required>
+          <input type="text" class="form-control" id="clienteBairro" placeholder="Preenchido pelo CEP (Ex: Jardim Tamoio, Swift...)" oninput="recalcularTotaisCarrinho()" required>
         </div>
 
         <div class="form-group">
@@ -3015,6 +3024,8 @@
     // LISTA DE BAIRROS ATENDIDOS NO RAIO DE 2.5KM DO JARDIM TAMOIO (CAMPINAS)
     const BAIRROS_PERMITIDOS_RAIO_2KM = [
       'tamoio', 'jardim tamoio', 'jd tamoio', 'jd. tamoio',
+      'carlos lourenco', 'carlos lourenço', 'jardim carlos lourenco', 'jardim carlos lourenço', 'jd carlos lourenco', 'jd carlos lourenço', 'jd. carlos lourenco', 'jd. carlos lourenço',
+      'itatiaia', 'jardim itatiaia', 'jd itatiaia', 'jd. itatiaia',
       'cura d\'ars', 'cura dars', 'vila cura d\'ars', 'vila cura dars', 'cura d ars',
       'santa eudoxia', 'jardim santa eudoxia', 'jd santa eudoxia', 'jd. santa eudoxia',
       'sao gabriel', 'jardim sao gabriel', 'jd sao gabriel', 'jd. sao gabriel',
@@ -3025,6 +3036,13 @@
       'nova europa', 'jardim nova europa', 'jd nova europa', 'jd. nova europa',
       'parque prado', 'pq prado', 'pq. prado', 'prado',
       'balcao', 'retirada'
+    ];
+
+    // BAIRROS DA PROMOÇÃO DE ENTREGA GRÁTIS ATÉ 2.5KM (A PARTIR DE R$ 30,00)
+    const BAIRROS_PROMOCAO_FRETE_GRATIS = [
+      'tamoio', 'jardim tamoio', 'jd tamoio', 'jd. tamoio',
+      'carlos lourenco', 'carlos lourenço', 'jardim carlos lourenco', 'jardim carlos lourenço', 'jd carlos lourenco', 'jd carlos lourenço', 'jd. carlos lourenco', 'jd. carlos lourenço',
+      'itatiaia', 'jardim itatiaia', 'jd itatiaia', 'jd. itatiaia'
     ];
 
     function normalizarTexto(txt) {
@@ -3040,6 +3058,15 @@
       const norm = normalizarTexto(bairroNome);
       if (norm.includes('balcao') || norm.includes('retirada')) return true;
       return BAIRROS_PERMITIDOS_RAIO_2KM.some(b => {
+        const bNorm = normalizarTexto(b);
+        return norm.includes(bNorm) || bNorm.includes(norm);
+      });
+    }
+
+    function ehBairroPromocaoFreteGratis(bairroNome) {
+      if (!bairroNome) return false;
+      const norm = normalizarTexto(bairroNome);
+      return BAIRROS_PROMOCAO_FRETE_GRATIS.some(b => {
         const bNorm = normalizarTexto(b);
         return norm.includes(bNorm) || bNorm.includes(norm);
       });
@@ -3178,7 +3205,21 @@
     function recalcularTotaisCarrinho() {
       const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
       const subtotal = carrinho.reduce((acc, item) => acc + item.preco, 0);
-      const taxa = (isModoEvento || isRetiradaBalcao) ? 0.00 : (cardapioGlobal ? cardapioGlobal.restaurante.taxaEntregaPadrao : 5.00);
+
+      const inputBairro = document.getElementById('clienteBairro');
+      const nomeBairro = inputBairro ? inputBairro.value.trim() : '';
+      const isBairroPromo = ehBairroPromocaoFreteGratis(nomeBairro);
+      const atingeMinimoFreteGratis = subtotal >= 30.00;
+
+      let taxa = 5.00;
+      if (isModoEvento || isRetiradaBalcao) {
+        taxa = 0.00;
+      } else if (isBairroPromo && atingeMinimoFreteGratis) {
+        taxa = 0.00;
+      } else if (cardapioGlobal && cardapioGlobal.restaurante && cardapioGlobal.restaurante.taxaEntregaPadrao !== undefined) {
+        taxa = cardapioGlobal.restaurante.taxaEntregaPadrao;
+      }
+
       const total = subtotal + taxa;
 
       const elSub = document.getElementById('resumoSubtotal');
@@ -3186,8 +3227,54 @@
       const elTot = document.getElementById('resumoTotal');
 
       if (elSub) elSub.innerText = 'R$ ' + subtotal.toFixed(2).replace('.', ',');
-      if (elTax) elTax.innerText = isRetiradaBalcao ? 'R$ 0,00 (Grátis)' : 'R$ ' + taxa.toFixed(2).replace('.', ',');
+      if (elTax) {
+        if (isRetiradaBalcao) {
+          elTax.innerHTML = '<span style="color:#15803d; font-weight:800;">R$ 0,00 (Retirada)</span>';
+        } else if (isBairroPromo && atingeMinimoFreteGratis) {
+          elTax.innerHTML = '<span style="color:#15803d; font-weight:900;">🎉 R$ 0,00 (FRETE GRÁTIS!)</span>';
+        } else {
+          elTax.innerText = 'R$ ' + taxa.toFixed(2).replace('.', ',');
+        }
+      }
       if (elTot) elTot.innerText = 'R$ ' + total.toFixed(2).replace('.', ',');
+
+      // Badge de incentivo de frete grátis dentro do carrinho
+      const avisoFreteEl = document.getElementById('avisoFreteCarrinho');
+      if (avisoFreteEl) {
+        if (isRetiradaBalcao || isModoEvento || carrinho.length === 0) {
+          avisoFreteEl.style.display = 'none';
+        } else if (isBairroPromo) {
+          if (atingeMinimoFreteGratis) {
+            avisoFreteEl.style.display = 'block';
+            avisoFreteEl.style.background = '#dcfce7';
+            avisoFreteEl.style.borderColor = '#86efac';
+            avisoFreteEl.style.color = '#15803d';
+            avisoFreteEl.innerHTML = '🎉 <strong>FRETE GRÁTIS ATIVADO!</strong> Seu pedido atingiu R$ 30,00 para entrega no Jardim Tamoio / Carlos Lourenço / Itatiaia!';
+          } else {
+            const falta = (30.00 - subtotal).toFixed(2).replace('.', ',');
+            avisoFreteEl.style.display = 'block';
+            avisoFreteEl.style.background = '#fffbeb';
+            avisoFreteEl.style.borderColor = '#fde68a';
+            avisoFreteEl.style.color = '#b45309';
+            avisoFreteEl.innerHTML = `🛵 <strong>QUER FRETE GRÁTIS?</strong> Adicione mais <strong>R$ ${falta}</strong> para entrega grátis no Tamoio, Carlos Lourenço e Itatiaia!`;
+          }
+        } else {
+          if (atingeMinimoFreteGratis) {
+            avisoFreteEl.style.display = 'block';
+            avisoFreteEl.style.background = '#f0fdf4';
+            avisoFreteEl.style.borderColor = '#bbf7d0';
+            avisoFreteEl.style.color = '#166534';
+            avisoFreteEl.innerHTML = '🛵 <strong>Dica de Frete Grátis:</strong> Se seu endereço for no Jardim Tamoio, Carlos Lourenço ou Itatiaia, preencha seu bairro para entrega <strong>GRÁTIS</strong>!';
+          } else {
+            const falta = (30.00 - subtotal).toFixed(2).replace('.', ',');
+            avisoFreteEl.style.display = 'block';
+            avisoFreteEl.style.background = '#f8fafc';
+            avisoFreteEl.style.borderColor = '#e2e8f0';
+            avisoFreteEl.style.color = '#475569';
+            avisoFreteEl.innerHTML = `🛵 <strong>Entrega Grátis até 2.5km:</strong> Falta R$ ${falta} para pedidos a partir de R$ 30 no Tamoio, Carlos Lourenço e Itatiaia.`;
+          }
+        }
+      }
 
       return { subtotal, valorDesconto: 0, taxa, total };
     }
@@ -3696,6 +3783,11 @@
         : (isRetiradaBalcao ? 'Retirada no Balcão (Jardim Tamoio)' : `${rua}, nº ${numero}`);
       
       const { subtotal, valorDesconto, taxa, total } = recalcularTotaisCarrinho();
+
+      if (subtotal < 15.00) {
+        alert('⚠️ O valor mínimo para pedidos no site é de R$ 15,00. Adicione mais um item ao seu carrinho para continuar!');
+        return;
+      }
 
       let pagtoDetalhe = formaPagtoSelecionada;
       if (formaPagtoSelecionada.includes('Dinheiro')) {
