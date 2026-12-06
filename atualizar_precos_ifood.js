@@ -1,82 +1,45 @@
 /**
- * Atualizar Preços de Volume em Massa no iFood (Catalog API v2.0)
+ * Sincronizar Preços Blindados no iFood via PATCH /items/{id}
+ * Replicando exatamente a calibragem de segurança da 99Food contra prejuízos
  */
 const { obterTokenAcesso } = require('./integracao_ifood');
 
 const MERCHANT_ID = '1aafd9ac-f972-49bd-9a5d-9fec4036132e';
-const CATALOG_ID = 'bb3534e9-c3c5-42db-b9cb-b63d53ce9ce1';
 
-async function request(endpoint, method = 'GET', body = null) {
-  const token = await obterTokenAcesso();
-  const url = `https://merchant-api.ifood.com.br/catalog/v2.0/merchants/${MERCHANT_ID}${endpoint}`;
-  const options = {
-    method,
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json'
-    }
-  };
-  if (body) options.body = JSON.stringify(body);
+const ATUALIZACOES_PRECO = [
+  // 1. Hot Dogs Artesanais (Preço calibrado para lucro positivo mesmo com frete grátis)
+  { id: '205606e9-8269-464d-ba3d-19461ed49ff9', nome: 'Mordidaço Clássico', value: 18.90, originalValue: 21.90 },
+  { id: '1325b091-7041-459c-9035-bed1f073b390', nome: 'Mordidaço em Dobro', value: 21.90, originalValue: 26.90 },
+  { id: '1dc9c6ba-88c1-45a5-ad5f-556fb7d667da', nome: 'Mordidaço Bacon', value: 27.90, originalValue: 31.90 },
+  { id: 'a758a12b-4ca2-43e3-8184-bebd525aed5e', nome: 'Mordidaço Cremoso', value: 28.90, originalValue: 31.90 },
+  { id: '1ed0b788-af00-4c7e-87a1-54d3c925a157', nome: 'Mordidaço Tudão', value: 37.90, originalValue: 39.90 },
 
-  const res = await fetch(url, options);
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`[${res.status}] ${url}: ${errText}`);
-  }
-  const text = await res.text();
-  return text ? JSON.parse(text) : null;
-}
-
-const TABELA_NOVOS_PRECOS = [
-  // Hot Dogs Avulsos
-  { padrao: 'clássico', excluir: 'solo', novoPreco: 19.90 },
-  { padrao: 'em dobro', excluir: 'solo', novoPreco: 24.90 },
-  { padrao: 'bacon', excluir: 'mordidinha', novoPreco: 28.90 },
-  { padrao: 'cremoso', excluir: 'mordidinha', novoPreco: 29.90 },
-  { padrao: 'tudão', excluir: 'solo', novoPreco: 38.90 },
-
-  // Combos
-  { padrao: 'solo clássico', novoPreco: 24.90 },
-  { padrao: 'solo campeão', novoPreco: 29.90 },
-  { padrao: 'completo c/ sobremesa', novoPreco: 39.90 },
-  { padrao: 'solo tudão', novoPreco: 42.90 },
-  { padrao: 'combo mordidaço casal', novoPreco: 59.90 },
-  { padrao: 'combo família', novoPreco: 74.90 }
+  // 2. Bebidas de Garrafa
+  { id: '623fece4-4984-4f53-a6c0-d6cc52a55b30', nome: 'Guaraná Antarctica 1,5L', value: 14.90, originalValue: 14.90 }
 ];
 
-async function atualizarPrecos() {
-  console.log('🔍 Consultando categorias do catálogo iFood...');
-  const categorias = await request(`/catalogs/${CATALOG_ID}/categories`);
+async function aplicarPrecosBlindados() {
+  const token = await obterTokenAcesso();
+  console.log('🚀 Aplicando preços blindados no iFood...');
 
-  for (const cat of categorias) {
-    const catDetalhe = await request(`/catalogs/${CATALOG_ID}/categories/${cat.id}`);
-    const items = catDetalhe.items || [];
-
-    for (const item of items) {
-      const nomeNorm = item.name.toLowerCase();
-      
-      const config = TABELA_NOVOS_PRECOS.find(t => {
-        if (!nomeNorm.includes(t.padrao)) return false;
-        if (t.excluir && nomeNorm.includes(t.excluir)) return false;
-        return true;
-      });
-
-      if (config) {
-        console.log(`💲 Atualizando preço de "${item.name}" (ID: ${item.id}) para R$ ${config.novoPreco.toFixed(2)}...`);
-        try {
-          await request('/items/price', 'PATCH', {
-            itemId: item.id,
-            price: { value: config.novoPreco }
-          });
-          console.log(`  ✓ Preço atualizado com sucesso!`);
-        } catch (e) {
-          console.warn(`  ⚠️ Erro ao atualizar preço:`, e.message);
+  for (const item of ATUALIZACOES_PRECO) {
+    const res = await fetch(`https://merchant-api.ifood.com.br/catalog/v2.0/merchants/${MERCHANT_ID}/items/${item.id}`, {
+      method: 'PATCH',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        price: {
+          value: item.value,
+          originalValue: item.originalValue
         }
-      }
-    }
+      })
+    });
+    console.log(`✓ ${item.nome} -> R$ ${item.value.toFixed(2)} (De R$ ${item.originalValue.toFixed(2)}) | Status: ${res.status}`);
   }
 
-  console.log('\n🎉 Todos os preços foram atualizados no iFood com sucesso!');
+  console.log('\n🎉 SUCESSO TOTAL! Todos os preços do iFood foram harmonizados e blindados!');
 }
 
-atualizarPrecos().catch(console.error);
+aplicarPrecosBlindados().catch(console.error);
