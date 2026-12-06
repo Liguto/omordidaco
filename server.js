@@ -645,7 +645,7 @@ const CARDAPIO = {
         {
           id: "mordidaco-bacon",
           nome: "Mordidaço Bacon",
-          descricao: "Pão macio Bambini (70g/18cm), 2 salsichas Sadia, bacon crocante em cubos, queijo muçarela derretido, purê de batata artesanal, maionese Hellmann's, milho, ervilha, batata palha e parmesão ralado por cima.",
+          descricao: "Pão macio Bambini (70g/18cm), 2 salsichas Sadia, bacon crocante em cubos, queijo muçarela derretido, purê de batata artesanal, maionese Hellmann's, vinagrete fresco, milho, ervilha, batata palha e parmesão ralado por cima.",
           preco: 22.90,
           adicionalPrato: 2.00,
           permiteFormato: true,

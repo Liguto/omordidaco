@@ -269,7 +269,7 @@ async function sincronizarCardapioCompleto() {
       activity_price: 2699,
       status: 1,
       is_sold_separately: true,
-      short_desc: 'Pão macio Bambini (70g/18cm), 2 salsichas Sadia, bacon crocante em cubos, muçarela derretida, purê artesanal, maionese Hellmann\'s, milho, ervilha e batata palha.',
+      short_desc: 'Pão macio Bambini (70g/18cm), 2 salsichas Sadia, bacon crocante em cubos, muçarela derretida, purê artesanal, maionese Hellmann\'s, vinagrete, milho, ervilha e batata palha.',
       app_modifier_group_ids: ['mg_formato', 'mg_molhos_solo', 'mg_retirar', 'mg_adicionais']
     },
     {
