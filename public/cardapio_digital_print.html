@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio Digital Oficial - O Mordidaço Dogs Campinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Cabinet+Grotesk:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      background: #0f172a;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      padding: 20px 10px;
+    }
+
+    /* Container do Flyer / Menu Card em Alta Resolução */
+    .menu-card {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      border: 4px solid #f59e0b;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #7c2d12 0%, #ea1d2c 50%, #b91c1c 100%);
+      color: #ffffff;
+      padding: 24px 20px 20px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .logo-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid #fbbf24;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .brand-text h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fde68a;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .slogan {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fef08a;
+      margin-top: 6px;
+    }
+
+    /* Banner Frete Grátis */
+    .promo-banner {
+      background: #15803d;
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 2px solid #86efac;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    /* Seções */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-top: 18px;
+      margin-bottom: 12px;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Grid de Itens */
+    .items-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-card.destaque {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-nome {
+      font-size: 14.5px;
+      font-weight: 850;
+      color: #0f172a;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-tag {
+      font-size: 9.5px;
+      font-weight: 850;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      background: #ea1d2c;
+      color: #ffffff;
+    }
+
+    .badge-tag.combos {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .item-desc {
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    .item-preco {
+      font-size: 15.5px;
+      font-weight: 950;
+      color: #15803d;
+      white-space: nowrap;
+      background: #ffffff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    /* Caixas de Diferenciais */
+    .diferenciais-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 20px;
+    }
+
+    .diferenciais-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #166534;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .diferenciais-list {
+      list-style: none;
+      font-size: 11.5px;
+      color: #15803d;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* Footer de Pedido */
+    .footer-order {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25d366;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+      margin-bottom: 8px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .footer-info {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .footer-info strong {
+      color: #fde68a;
+    }
+
+    /* Instrução de captura */
+    .capture-bar {
+      background: #3b82f6;
+      color: #ffffff;
+      text-align: center;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-card" id="cardapioCard">
+
+    <div class="capture-bar">
+      📸 Dica: Tire print desta tela ou salve a imagem para enviar aos seus clientes no WhatsApp!
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <div class="brand-wrap">
+        <img src="assets/logo.png" alt="O Mordidaço" class="logo-img">
+        <div class="brand-text">
+          <h1>O MORDIDAÇO</h1>
+          <span>Hot-Dogueria Artesanal • Jardim Tamoio</span>
+        </div>
+      </div>
+      <p class="slogan">🌭 "Uma mordida e você entende!" 🌭</p>
+    </header>
+
+    <!-- BANNER DE FRETE GRÁTIS LOCAL -->
+    <div class="promo-banner">
+      <span>🛵</span>
+      <span><strong>ENTREGA GRÁTIS:</strong> Jd. Tamoio, Jd. Carlos Lourenço e Jd. Itatiaia a partir de R$ 30,00!</span>
+    </div>
+
+    <div class="content">
+
+      <!-- 1. COMBOS CAMPEÕES -->
+      <div class="section-title">
+        <span>⭐</span> <span>Combos Oficiais (Com Bebida Inclusa)</span>
+      </div>
+      <div class="items-grid">
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Combo Solo Clássico</div>
+            <div class="item-desc">1 Dog Clássico + 1 Refri Lata 350ml geladinho + 2 Maioneses da Casa + Paçoquinha surpresa.</div>
+          </div>
+          <div class="item-preco">R$ 20,90</div>
+        </div>
+
+        <div class="item-card destaque">
+          <div class="item-info">
+            <div class="item-nome">
+              Combo Solo Campeão
+              <span class="badge-tag combos">MAIS PEDIDO</span>
+            </div>
+            <div class="item-desc">1 Dog em Dobro (2 salsichas Sadia e dobro de muçarela) + 1 Refri Lata 350ml + 2 Maioneses da Casa.</div>
+          </div>
+          <div class="item-preco">R$ 24,90</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Combo Completo c/ Sobremesa</div>
+            <div class="item-desc">1 Dog em Dobro + 1 Refri Lata + 1 Tortinha de Limão no Pote (160ml) + 2 Maioneses da Casa. Janta completa!</div>
+          </div>
+          <div class="item-preco">R$ 32,90</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Combo Solo Tudão</div>
+            <div class="item-desc">1 Dog Tudão (O gigante da casa!) + 1 Refri Lata 350ml + 2 Maioneses da Casa + Paçoquinha de mimo.</div>
+          </div>
+          <div class="item-preco">R$ 36,90</div>
+        </div>
+
+        <div class="item-card destaque">
+          <div class="item-info">
+            <div class="item-nome">
+              Combo Mordidaço Casal
+              <span class="badge-tag">O FAVORITO DE DOIS</span>
+            </div>
+            <div class="item-desc">2 Dogs em Dobro + 2 Bebidas Lata geladas + 2 Maioneses da Casa + 2 Paçoquinhas de mimo. Fartura perfeita!</div>
+          </div>
+          <div class="item-preco">R$ 48,90</div>
+        </div>
+
+        <div class="item-card destaque">
+          <div class="item-info">
+            <div class="item-nome">
+              Combo Família Mordidaço
+              <span class="badge-tag combos">SUPER FARTURA</span>
+            </div>
+            <div class="item-desc">2 Dogs em Dobro + 1 Dog Clássico + 1 Refri 1,5L gelado + 3 Maioneses da Casa. Fartura para todos!</div>
+          </div>
+          <div class="item-preco">R$ 64,90</div>
+        </div>
+      </div>
+
+      <!-- 2. HOT DOGS ARTESANAIS -->
+      <div class="section-title">
+        <span>🌭</span> <span>Hot Dogs Artesanais (Pão Bambini 18cm ou No Prato)</span>
+      </div>
+      <div class="items-grid">
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Mordidaço Clássico</div>
+            <div class="item-desc">Pão 18cm, 1 salsicha Sadia, purê artesanal, maionese Hellmann's, vinagrete, milho, ervilha e batata palha.</div>
+          </div>
+          <div class="item-preco">R$ 15,90</div>
+        </div>
+
+        <div class="item-card destaque">
+          <div class="item-info">
+            <div class="item-nome">
+              Mordidaço em Dobro
+              <span class="badge-tag">CAMPEÃO</span>
+            </div>
+            <div class="item-desc">2 salsichas Sadia, o verdadeiro dobro de queijo muçarela derretido, purê de ouro, vinagrete e parmesão ralado na hora.</div>
+          </div>
+          <div class="item-preco">R$ 20,90</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Mordidaço Bacon</div>
+            <div class="item-desc">2 salsichas Sadia, bacon crocante em cubos, muçarela derretida, purê artesanal, vinagrete fresco e parmesão ralado.</div>
+          </div>
+          <div class="item-preco">R$ 24,90</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Mordidaço Cremoso</div>
+            <div class="item-desc">1 salsicha Sadia, frango desfiado temperado, Catupiry® Original legítimo, purê artesanal, vinagrete e batata palha.</div>
+          </div>
+          <div class="item-preco">R$ 25,90</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Mordidaço Tudão (O Gigante)</div>
+            <div class="item-desc">1 salsicha Sadia, frango, Catupiry®, bacon em dobro, calabresa ralada, dobro de muçarela, purê e parmesão fresco.</div>
+          </div>
+          <div class="item-preco">R$ 32,90</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Mordidaço Queijudo (VEG)</div>
+            <div class="item-desc">🌱 Opção Vegetariana! 2 palitos de queijo empanados crocantes puxa-puxa (Air Fryer), purê, vinagrete e batata palha.</div>
+          </div>
+          <div class="item-preco">R$ 24,90</div>
+        </div>
+      </div>
+
+      <!-- 3. SOBREMESAS ARTESANAIS -->
+      <div class="section-title">
+        <span>🍰</span> <span>Sobremesas Artesanais no Pote (160ml)</span>
+      </div>
+      <div class="items-grid">
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">🍋 Tortinha de Limão no Pote</div>
+            <div class="item-desc">Farofinha amanteigada de biscoito maisena, creme aveludado de limão fresco e raspas verdes. Colherzinha inclusa!</div>
+          </div>
+          <div class="item-preco">R$ 10,90</div>
+        </div>
+
+        <div class="item-card destaque">
+          <div class="item-info">
+            <div class="item-nome">
+              🍫 Escondidinho Ninho c/ Nutella & Brownie
+              <span class="badge-tag">PURA NUTELLA</span>
+            </div>
+            <div class="item-desc">Brigadeiro cremoso de Leite Ninho®, pedaços de brownie nobre artesanal e Nutella® Ferrero pura. Uma explosão!</div>
+          </div>
+          <div class="item-preco">R$ 15,90</div>
+        </div>
+      </div>
+
+      <!-- 4. LINHA KIDS & BEBIDAS -->
+      <div class="section-title">
+        <span>🥤</span> <span>Bebidas Geladas & Linha Kids</span>
+      </div>
+      <div class="items-grid">
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">👶 Mordidinha Kids (Pote 250ml)</div>
+            <div class="item-desc">Purê quentinho, salsicha Sadia em rodelas no molho, muçarela, milho e batata palha com garfinho.</div>
+          </div>
+          <div class="item-preco">R$ 9,90</div>
+        </div>
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Coca-Cola 350ml Lata (Normal ou Zero) / Sucos Del Valle</div>
+            <div class="item-desc">Lata gelada (Coca-Cola, Coca Zero, Del Valle Pêssego, Goiaba ou Limonada).</div>
+          </div>
+          <div class="item-preco">R$ 6,00 - R$ 6,50</div>
+        </div>
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Guaraná Antarctica 1,5L / Coca-Cola 2,5L Família</div>
+            <div class="item-desc">Garrafas grandes geladas para a família toda.</div>
+          </div>
+          <div class="item-preco">R$ 11,00 - R$ 15,00</div>
+        </div>
+      </div>
+
+      <!-- DIFERENCIAIS DA CASA -->
+      <div class="diferenciais-box">
+        <div class="diferenciais-title">
+          <span>🎁</span> <span>Mimos & Padrão Ouro de O Mordidaço:</span>
+        </div>
+        <ul class="diferenciais-list">
+          <li>• <strong>1 Paçoquinha de cortesia surpresa</strong> enviada em cada lanche do seu pedido!</li>
+          <li>• <strong>Potinhos de Maionese Artesanal</strong> (Verde de Ervas e Azeitonas Azapa) enviados de cortesia!</li>
+          <li>• <strong>Kit de Sachês Heinz</strong> (Ketchup, Mostarda, Maionese) + Guardanapo e colherzinha inclusos!</li>
+          <li>• <strong>Dogueira térmica BH-05 lacrada:</strong> seu hot dog chega pelando de quente e com queijo derretido.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- RODAPÉ DE PEDIDO WHATSAPP -->
+    <footer class="footer-order">
+      <a href="https://wa.me/5519997881550?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20pelo%20card%C3%A1pio%20digital!" class="whatsapp-btn" target="_blank">
+        <span>💬</span> <span>Fazer Pedido no WhatsApp: (19) 99788-1550</span>
+      </a>
+      <p class="footer-info">
+        📍 <strong>Jardim Tamoio - Campinas/SP</strong> • Entregas rápidas de até 25 minutos!<br>
+        💳 Pagamento na entrega: <strong>Pix na Maquininha, Cartões e Vale-Refeição (VR/VA Pluxee, Alelo, Ticket, VR)</strong><br>
+        🌐 Peça também pelo site oficial: <strong>omordidaco.com.br</strong>
+      </p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
