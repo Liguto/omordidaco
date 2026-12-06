@@ -865,11 +865,12 @@ const CARDAPIO = {
         },
         {
           id: "refri-coca-2500ml",
-          nome: "Coca-Cola 2,5 Litros (Apenas Zero Açúcar)",
-          descricao: "Garrafa gigante de 2,5 Litros gelada. (Versão Original Temporariamente Esgotada).",
+          nome: "Coca-Cola 2,5 Litros (Normal ou Zero)",
+          descricao: "Garrafa gigante de 2,5 Litros gelada. Escolha Normal (Original) ou Zero Açúcar.",
           preco: 15.00,
           imagem: "assets/produtos/coca_cola_2_5_litros.webp",
           variacoes: [
+            { id: "coca-25l-normal", nome: "🔴 Original (Normal)", refriNome: "Coca-Cola 2,5 Litros (Original)" },
             { id: "coca-25l-zero", nome: "⚫ Zero Açúcar", refriNome: "Coca-Cola 2,5 Litros (Zero Açúcar)" }
           ]
         }

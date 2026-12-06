@@ -121,7 +121,7 @@ async function sincronizarCardapioCompleto() {
 
     // Bebidas Garrafa do Combo Família
     { app_item_id: 'mod_guarana_1500ml', item_name: '🟢 1x Guaraná Antarctica 1,5L (Normal ou Diet)', price: 0, status: 1, is_sold_separately: false },
-    { app_item_id: 'mod_coca_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Original', price: 300, status: 2, is_sold_separately: false },
+    { app_item_id: 'mod_coca_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Original', price: 300, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_coca_zero_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Zero', price: 300, status: 1, is_sold_separately: false },
 
     // Adicionais Prefixados por Dog (Para Combos)
@@ -365,7 +365,7 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'cerveja_original_lata', item_name: 'Cerveja Original 350ml (Lata)', price: 990, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/original_lata.webp', short_desc: 'Lata 350ml trincando de gelada' },
     { app_item_id: 'cerveja_heineken_ln', item_name: 'Cerveja Heineken 330ml (Long Neck)', price: 1290, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/heineken_longneck.jpg', short_desc: 'Long Neck 330ml gelada' },
     { app_item_id: 'refri_guarana_1500ml', item_name: 'Guaraná Antarctica 1,5 Litros (Normal ou Zero)', price: 1490, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/guarana_15_litros.jpg', short_desc: 'Garrafa 1,5 Litros gelada. Escolha Tradicional ou Zero Açúcar/Diet.', app_modifier_group_ids: ['mg_versao_guarana_15'] },
-    { app_item_id: 'refri_coca_2500ml', item_name: 'Coca-Cola 2,5 Litros (Apenas Zero Açúcar)', price: 2190, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/coca_cola_2_5_litros.webp', short_desc: 'Garrafa 2,5 Litros tamanho família gelada. Apenas versão Zero Açúcar disponível hoje.', app_modifier_group_ids: ['mg_versao_coca_25'] }
+    { app_item_id: 'refri_coca_2500ml', item_name: 'Coca-Cola 2,5 Litros (Normal ou Zero)', price: 2190, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/coca_cola_2_5_litros.webp', short_desc: 'Garrafa 2,5 Litros tamanho família gelada. Escolha Normal (Original) ou Zero Açúcar.', app_modifier_group_ids: ['mg_versao_coca_25'] }
   ];
 
   // Grupos de Modificadores (Formatos, Molhos Cortesia, Retiradas e Adicionais)
@@ -402,6 +402,7 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 1,
       buy_mode: 0,
       app_mg_items: [
+        { app_item_id: 'mod_versao_coca_normal', price: 0 },
         { app_item_id: 'mod_versao_coca_zero', price: 0 }
       ]
     },
@@ -639,6 +640,7 @@ async function sincronizarCardapioCompleto() {
       buy_mode: 0,
       app_mg_items: [
         { app_item_id: 'mod_guarana_1500ml', price: 0 },
+        { app_item_id: 'mod_coca_2500ml', price: 300 },
         { app_item_id: 'mod_coca_zero_2500ml', price: 300 }
       ]
     }
