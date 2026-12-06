@@ -1329,9 +1329,17 @@
         <input type="text" class="form-control" id="itemObs" placeholder="Ex: Caprichar no purê, maionese verde à parte...">
       </div>
 
-      <button class="btn-add" style="width: 100%; justify-content: center; padding: 13px; font-size: 15px;" onclick="confirmarAdicaoItem()">
-        Adicionar ao Pedido • <span id="modalItemPrice">R$ 0,00</span>
-      </button>
+      <!-- SELETOR DE QUANTIDADE E BOTÃO DE ADICIONAR -->
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px;">
+        <div style="display: inline-flex; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #ffffff; padding: 2px;">
+          <button type="button" onclick="alterarQtdModal(-1)" style="width: 38px; height: 38px; border: none; background: #f8fafc; border-radius: 8px; font-size: 18px; font-weight: 900; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center;">−</button>
+          <span id="modalQtdNumero" style="min-width: 34px; text-align: center; font-size: 16px; font-weight: 900; color: #0f172a;">1</span>
+          <button type="button" onclick="alterarQtdModal(1)" style="width: 38px; height: 38px; border: none; background: #f8fafc; border-radius: 8px; font-size: 18px; font-weight: 900; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center;">+</button>
+        </div>
+        <button class="btn-add" id="btnConfirmarAdicaoModal" style="flex: 1; justify-content: center; padding: 13px 10px; font-size: 14.5px;" onclick="confirmarAdicaoItem()">
+          <span id="btnModalAddTexto">Adicionar à Sacola</span> • <span id="modalItemPrice">R$ 0,00</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2079,7 +2087,15 @@
       atualizarBarraCarrinho();
       fecharModal('bebidaVariacaoModal');
       mostrarToast(`✓ ${nomeFormatado} adicionado!`);
-      setTimeout(abrirCarrinho, 250);
+    }
+
+    let qtdItemModal = 1;
+
+    function alterarQtdModal(delta) {
+      qtdItemModal = Math.max(1, Math.min(20, qtdItemModal + delta));
+      const elNum = document.getElementById('modalQtdNumero');
+      if (elNum) elNum.innerText = qtdItemModal;
+      recalcularPrecoModal();
     }
 
     let qtdMolhoExtraModal = 0;
@@ -2100,7 +2116,8 @@
         document.querySelectorAll('.check-upsell:checked').forEach(chk => {
           totalEvento += Number(chk.dataset.preco) || 0;
         });
-        document.getElementById('modalItemPrice').innerText = 'R$ ' + totalEvento.toFixed(2).replace('.', ',');
+        const precoEventoFinal = totalEvento * qtdItemModal;
+        document.getElementById('modalItemPrice').innerText = 'R$ ' + precoEventoFinal.toFixed(2).replace('.', ',');
         return;
       }
 
@@ -2148,7 +2165,14 @@
         total += (qtdMolhoExtraModal * 3.50);
       }
 
-      document.getElementById('modalItemPrice').innerText = 'R$ ' + total.toFixed(2).replace('.', ',');
+      const precoTotal = total * qtdItemModal;
+      const elPreco = document.getElementById('modalItemPrice');
+      if (elPreco) elPreco.innerText = 'R$ ' + precoTotal.toFixed(2).replace('.', ',');
+
+      const elBtnTxt = document.getElementById('btnModalAddTexto');
+      if (elBtnTxt) {
+        elBtnTxt.innerText = qtdItemModal > 1 ? `Adicionar ${qtdItemModal} à Sacola` : 'Adicionar à Sacola';
+      }
     }
 
     // INGREDIENTES ESPECÍFICOS DE CADA HOT DOG (PARA PERMITIR RETIRADA EXATA)
@@ -2228,6 +2252,10 @@
 
     function abrirModalPersonalizacao(item, catId = 'hotdogs') {
       itemSelecionadoTemp = { ...item, catId };
+      qtdItemModal = 1;
+      const elNum = document.getElementById('modalQtdNumero');
+      if (elNum) elNum.innerText = '1';
+
       document.getElementById('modalItemTitle').innerText = item.nome;
       document.getElementById('modalItemDesc').innerText = item.descricao || '';
       document.getElementById('itemObs').value = '';
@@ -2898,21 +2926,22 @@
         observacoes.push(`+ ${qtdMolhoExtraModal}x Pote Extra de Molho (+R$ ${valExtra.toFixed(2).replace('.', ',')})`);
       }
 
-      carrinho.push({
-        id: itemSelecionadoTemp.id,
-        nome: itemSelecionadoTemp.nome,
-        formato: formato,
-        preco: Number(precoCalculado.toFixed(2)),
-        observacoes: observacoes.join(' | '),
-        isLanche: true,
-        catId: itemSelecionadoTemp.catId || 'hotdogs'
-      });
+      for (let k = 0; k < qtdItemModal; k++) {
+        carrinho.push({
+          id: itemSelecionadoTemp.id,
+          nome: itemSelecionadoTemp.nome,
+          formato: formato,
+          preco: Number(precoCalculado.toFixed(2)),
+          observacoes: observacoes.join(' | '),
+          isLanche: true,
+          catId: itemSelecionadoTemp.catId || 'hotdogs'
+        });
+      }
 
       fecharModal('itemModal');
       atualizarBarraCarrinho();
-      mostrarToast(`✓ ${itemSelecionadoTemp.nome} adicionado!`);
-      dispararPixel('AddToCart', { content_name: itemSelecionadoTemp.nome, value: Number(precoCalculado.toFixed(2)), currency: 'BRL' });
-      setTimeout(abrirCarrinho, 250);
+      mostrarToast(`✓ ${qtdItemModal > 1 ? qtdItemModal + 'x ' : ''}${itemSelecionadoTemp.nome} adicionado à sacola!`);
+      dispararPixel('AddToCart', { content_name: itemSelecionadoTemp.nome, value: Number((precoCalculado * qtdItemModal).toFixed(2)), currency: 'BRL' });
     }
 
     function atualizarBarraCarrinho() {
@@ -3279,6 +3308,14 @@
       return { subtotal, valorDesconto: 0, taxa, total };
     }
 
+    function duplicarItemCarrinho(index) {
+      if (!carrinho[index]) return;
+      carrinho.splice(index + 1, 0, { ...carrinho[index] });
+      abrirCarrinho();
+      atualizarBarraCarrinho();
+      mostrarToast(`✓ +1x ${carrinho[index].nome} adicionado!`);
+    }
+
     function abrirCarrinho() {
       const container = document.getElementById('carrinhoItensList');
       container.innerHTML = '';
@@ -3287,18 +3324,28 @@
         const row = document.createElement('div');
         row.className = 'cart-row';
         row.innerHTML = `
-          <div>
+          <div style="flex: 1; padding-right: 8px;">
             <div class="cart-row-title">${item.nome}</div>
             ${item.formato ? `<div class="cart-row-sub">Formato: ${item.formato}</div>` : ''}
             ${item.observacoes ? `<div class="cart-row-sub">Obs: ${item.observacoes}</div>` : ''}
           </div>
-          <div class="cart-row-actions">
-            <strong style="color: var(--primary-dark); font-size: 15px;">R$ ${item.preco.toFixed(2).replace('.', ',')}</strong>
-            <button class="btn-qty" onclick="removerItemCarrinho(${index})">✕</button>
+          <div class="cart-row-actions" style="display: flex; align-items: center; gap: 6px;">
+            <strong style="color: var(--primary-dark); font-size: 14.5px; white-space: nowrap;">R$ ${item.preco.toFixed(2).replace('.', ',')}</strong>
+            <button type="button" class="btn-qty" onclick="duplicarItemCarrinho(${index})" title="Pedir mais 1 igual" style="background: #f1f5f9; color: #15803d; font-weight: 900; border: 1.5px solid #cbd5e1; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;">+</button>
+            <button type="button" class="btn-qty" onclick="removerItemCarrinho(${index})" title="Remover item" style="background: #fef2f2; color: #dc2626; font-weight: 900; border: 1.5px solid #fecaca; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center;">✕</button>
           </div>
         `;
         container.appendChild(row);
       });
+
+      if (carrinho.length > 0) {
+        const btnMais = document.createElement('button');
+        btnMais.type = 'button';
+        btnMais.style.cssText = 'width: 100%; margin-top: 6px; margin-bottom: 12px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 800; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;';
+        btnMais.innerHTML = '<span>➕</span> <span>Adicionar Mais Itens ao Pedido</span>';
+        btnMais.onclick = () => fecharModal('checkoutModal');
+        container.appendChild(btnMais);
+      }
 
       const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
       const blocoEvento = document.getElementById('blocoEventoPresencial');
