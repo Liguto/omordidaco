@@ -348,20 +348,30 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
       const groupOpt = (opt.groupName || opt.category || '').toLowerCase();
       const nLower = nomeOpt.toLowerCase();
 
-      // Identifica número do dog se for combo (1º Dog, 2º Dog, 3º Dog)
+      // Identifica número e tipo do dog se for combo (1º Dog, 2º Dog, 3º Dog)
       let numDog = null;
-      if (groupOpt.includes('1º dog') || groupOpt.includes('dog 1') || groupOpt.includes('primeiro dog')) numDog = 1;
-      else if (groupOpt.includes('2º dog') || groupOpt.includes('dog 2') || groupOpt.includes('segundo dog')) numDog = 2;
-      else if (groupOpt.includes('3º dog') || groupOpt.includes('dog 3') || groupOpt.includes('terceiro dog')) numDog = 3;
+      let tipoDogNome = '';
+      const isComboFamilia = (item.name || '').toLowerCase().includes('família') || (item.name || '').toLowerCase().includes('familia');
 
-      const prefixoDog = numDog ? `[${numDog}º Dog] ` : '';
+      if (groupOpt.includes('1º dog') || groupOpt.includes('dog 1') || groupOpt.includes('primeiro dog')) {
+        numDog = 1;
+        tipoDogNome = 'Mordidaço em Dobro';
+      } else if (groupOpt.includes('2º dog') || groupOpt.includes('dog 2') || groupOpt.includes('segundo dog')) {
+        numDog = 2;
+        tipoDogNome = 'Mordidaço em Dobro';
+      } else if (groupOpt.includes('3º dog') || groupOpt.includes('dog 3') || groupOpt.includes('terceiro dog')) {
+        numDog = 3;
+        tipoDogNome = isComboFamilia ? 'Mordidaço Clássico' : 'Hot Dog';
+      }
+
+      const prefixoDog = numDog ? `[${numDog}º Dog (${tipoDogNome})] ` : '';
 
       // 1. Formato (No Pão vs No Prato)
       if (nLower.includes('prato') || nLower.includes('marmita') || (groupOpt.includes('formato') && nLower.includes('prato'))) {
-        if (numDog) formatoDogMap[numDog] = 'No Prato';
+        if (numDog) formatoDogMap[numDog] = { formato: 'No Prato', tipo: tipoDogNome };
         else formatoFinal = 'No Prato (Sem Pão)';
       } else if (nLower.includes('pão') || nLower.includes('pao') || nLower.includes('tradicional') || (groupOpt.includes('formato') && (nLower.includes('pão') || nLower.includes('pao')))) {
-        if (numDog) formatoDogMap[numDog] = 'No Pão';
+        if (numDog) formatoDogMap[numDog] = { formato: 'No Pão', tipo: tipoDogNome };
         else if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
       }
       // 2. Retiradas (Sem ...)
@@ -392,7 +402,10 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
     });
 
     if (Object.keys(formatoDogMap).length > 0) {
-      formatoFinal = Object.keys(formatoDogMap).sort().map(k => `${k}º Dog (${formatoDogMap[k]})`).join(' • ');
+      formatoFinal = Object.keys(formatoDogMap).sort().map(k => {
+        const d = formatoDogMap[k];
+        return `${k}º Dog (${d.tipo}) (${d.formato})`;
+      }).join(' • ');
     } else if (!formatoFinal) {
       formatoFinal = 'Tradicional no Pão';
     }

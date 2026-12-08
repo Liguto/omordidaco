@@ -766,8 +766,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           lanchesCombo: [
-            { label: "1º Mordidaço em Dobro" },
-            { label: "2º Mordidaço em Dobro" }
+            { label: "1º Dog (Mordidaço em Dobro)" },
+            { label: "2º Dog (Mordidaço em Dobro)" }
           ],
           destaque: true,
           isLanche: true,
@@ -782,9 +782,9 @@ const CARDAPIO = {
           permiteFormato: true,
           permiteUpgradeBebida: true,
           lanchesCombo: [
-            { label: "1º Mordidaço em Dobro" },
-            { label: "2º Mordidaço em Dobro" },
-            { label: "3º Mordidaço Clássico" }
+            { label: "1º Dog (Mordidaço em Dobro)" },
+            { label: "2º Dog (Mordidaço em Dobro)" },
+            { label: "3º Dog (Mordidaço Clássico)" }
           ],
           destaque: false,
           isLanche: true,
@@ -798,8 +798,8 @@ const CARDAPIO = {
           adicionalPrato: 2.00,
           permiteFormato: true,
           lanchesCombo: [
-            { label: "1º Mordidaço em Dobro" },
-            { label: "2º Mordidaço em Dobro" }
+            { label: "1º Dog (Mordidaço em Dobro)" },
+            { label: "2º Dog (Mordidaço em Dobro)" }
           ],
           destaque: true,
           isLanche: true,

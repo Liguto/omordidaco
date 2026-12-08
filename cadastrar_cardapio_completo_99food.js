@@ -502,7 +502,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_modifier_group_id: 'mg_adicionais_dog1',
-      modifier_group_name: '🥫 1º Dog: Turbinar com Adicionais? (Opcional)',
+      modifier_group_name: '🥫 1º Dog (Mordidaço em Dobro): Turbinar c/ Adicionais? (Opcional)',
       is_required: 2,
       quantity_min_permitted: 0,
       quantity_max_permitted: 10,
@@ -523,7 +523,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_modifier_group_id: 'mg_adicionais_dog2',
-      modifier_group_name: '🥫 2º Dog: Turbinar com Adicionais? (Opcional)',
+      modifier_group_name: '🥫 2º Dog (Mordidaço em Dobro): Turbinar c/ Adicionais? (Opcional)',
       is_required: 2,
       quantity_min_permitted: 0,
       quantity_max_permitted: 10,
@@ -544,7 +544,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_modifier_group_id: 'mg_adicionais_dog3',
-      modifier_group_name: '🥫 3º Dog: Turbinar com Adicionais? (Opcional)',
+      modifier_group_name: '🥫 3º Dog (Mordidaço Clássico): Turbinar c/ Adicionais? (Opcional)',
       is_required: 2,
       quantity_min_permitted: 0,
       quantity_max_permitted: 10,
@@ -565,7 +565,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_modifier_group_id: 'mg_formato_dog1',
-      modifier_group_name: '1º Dog: Escolha o Formato',
+      modifier_group_name: '1º Dog (Mordidaço em Dobro): Escolha o Formato',
       is_required: 1,
       quantity_min_permitted: 1,
       quantity_max_permitted: 1,
@@ -577,7 +577,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_modifier_group_id: 'mg_formato_dog2',
-      modifier_group_name: '2º Dog: Escolha o Formato',
+      modifier_group_name: '2º Dog (Mordidaço em Dobro): Escolha o Formato',
       is_required: 1,
       quantity_min_permitted: 1,
       quantity_max_permitted: 1,
@@ -589,7 +589,7 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_modifier_group_id: 'mg_formato_dog3',
-      modifier_group_name: '3º Dog: Escolha o Formato',
+      modifier_group_name: '3º Dog (Mordidaço Clássico): Escolha o Formato',
       is_required: 1,
       quantity_min_permitted: 1,
       quantity_max_permitted: 1,

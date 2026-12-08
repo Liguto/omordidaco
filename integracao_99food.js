@@ -185,19 +185,29 @@ function converterPedido99ParaInterno(rawOrder) {
       const nLower = nomeOpt.toLowerCase();
       const appId = (opt.app_item_id || '').toLowerCase();
 
-      // Identifica número do dog se for combo (1º Dog, 2º Dog, 3º Dog)
+      // Identifica número e tipo do dog se for combo (1º Dog, 2º Dog, 3º Dog)
       let numDog = null;
-      if (nLower.includes('1º dog') || nLower.includes('dog 1') || appId.includes('dog1')) numDog = 1;
-      else if (nLower.includes('2º dog') || nLower.includes('dog 2') || appId.includes('dog2')) numDog = 2;
-      else if (nLower.includes('3º dog') || nLower.includes('dog 3') || appId.includes('dog3')) numDog = 3;
+      let tipoDogNome = '';
+      const isComboFamilia = (item.name || '').toLowerCase().includes('família') || (item.name || '').toLowerCase().includes('familia');
 
-      const prefixoDog = numDog ? `[${numDog}º Dog] ` : '';
+      if (nLower.includes('1º dog') || nLower.includes('dog 1') || appId.includes('dog1')) {
+        numDog = 1;
+        tipoDogNome = 'Mordidaço em Dobro';
+      } else if (nLower.includes('2º dog') || nLower.includes('dog 2') || appId.includes('dog2')) {
+        numDog = 2;
+        tipoDogNome = 'Mordidaço em Dobro';
+      } else if (nLower.includes('3º dog') || nLower.includes('dog 3') || appId.includes('dog3')) {
+        numDog = 3;
+        tipoDogNome = isComboFamilia ? 'Mordidaço Clássico' : 'Hot Dog';
+      }
+
+      const prefixoDog = numDog ? `[${numDog}º Dog (${tipoDogNome})] ` : '';
 
       if (nLower.includes('prato') || nLower.includes('marmita') || appId.includes('prato')) {
-        if (numDog) formatoDogMap[numDog] = 'No Prato';
+        if (numDog) formatoDogMap[numDog] = { formato: 'No Prato', tipo: tipoDogNome };
         else formatoFinal = 'No Prato (Sem Pão)';
       } else if (nLower.includes('pão') || nLower.includes('pao') || nLower.includes('tradicional') || appId.includes('pao')) {
-        if (numDog) formatoDogMap[numDog] = 'No Pão';
+        if (numDog) formatoDogMap[numDog] = { formato: 'No Pão', tipo: tipoDogNome };
         else if (!formatoFinal) formatoFinal = 'Tradicional no Pão';
       } else if (nLower.startsWith('sem ') || nLower.includes('retirar') || nLower.includes('remover')) {
         let rNome = nomeOpt;
@@ -216,7 +226,10 @@ function converterPedido99ParaInterno(rawOrder) {
     });
 
     if (Object.keys(formatoDogMap).length > 0) {
-      formatoFinal = Object.keys(formatoDogMap).sort().map(k => `${k}º Dog (${formatoDogMap[k]})`).join(' • ');
+      formatoFinal = Object.keys(formatoDogMap).sort().map(k => {
+        const d = formatoDogMap[k];
+        return `${k}º Dog (${d.tipo}) (${d.formato})`;
+      }).join(' • ');
     } else if (!formatoFinal) {
       formatoFinal = 'Tradicional no Pão';
     }

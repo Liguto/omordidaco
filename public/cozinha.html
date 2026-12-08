@@ -1874,7 +1874,7 @@
     }
 
     // Decomposição inteligente dos dogs de combo e itens individuais
-    function decomporFormatoItem(formatoStr) {
+    function decomporFormatoItem(formatoStr, nomeCombo = '') {
       if (!formatoStr || typeof formatoStr !== 'string') return [];
       const raw = formatoStr.trim();
       if (!raw) return [];
@@ -1906,6 +1906,15 @@
 
         if (!nomeDog) nomeDog = `${idx + 1}º Dog`;
 
+        // Se o nome for genérico "1º Dog", enriquece automaticamente com o tipo exato do lanche
+        const nDogClean = nomeDog.replace(/^👉\s*/, '').trim();
+        const cLower = (nomeCombo || '').toLowerCase();
+        if (cLower.includes('família') || cLower.includes('familia') || cLower.includes('casal')) {
+          if (/^1º\s*dog$/i.test(nDogClean)) nomeDog = '1º Dog (Mordidaço em Dobro)';
+          else if (/^2º\s*dog$/i.test(nDogClean)) nomeDog = '2º Dog (Mordidaço em Dobro)';
+          else if (/^3º\s*dog$/i.test(nDogClean)) nomeDog = '3º Dog (Mordidaço Clássico)';
+        }
+
         const retiradas = [];
         const adicionais = [];
         const outros = [];
@@ -1934,12 +1943,12 @@
     }
 
     // Formatação visual dedicada para a tela do KDS (Quebra de linha por Dog)
-    function formatarFormatoItemHtml(formatoStr) {
+    function formatarFormatoItemHtml(formatoStr, nomeItem = '') {
       if (!formatoStr || typeof formatoStr !== 'string') return '';
       const formato = formatoStr.trim();
       if (!formato) return '';
 
-      const dogs = decomporFormatoItem(formato);
+      const dogs = decomporFormatoItem(formato, nomeItem);
       const isMultiplosDogs = dogs.length > 1 || (dogs.length === 1 && /1º|2º|3º|^\d+º/i.test(dogs[0].nomeDog));
 
       if (isMultiplosDogs) {
@@ -2155,7 +2164,7 @@
                 🌭 LANCHE: ${lancheComboIncluso}
               </div>
             ` : ''}
-            ${i.formato ? formatarFormatoItemHtml(i.formato) : ''}
+            ${i.formato ? formatarFormatoItemHtml(i.formato, nomeLimpo) : ''}
             ${i.observacoes ? formatarObservacoesHtml(i.observacoes) : ''}
           </li>
         `;
@@ -3023,7 +3032,7 @@
           }
 
           let formatoTicketHtml = '';
-          const dogs = decomporFormatoItem(i.formato);
+          const dogs = decomporFormatoItem(i.formato, nomeLimpo);
           const isMultiplosDogs = dogs.length > 1 || (dogs.length === 1 && /1º|2º|3º|^\d+º/i.test(dogs[0].nomeDog));
 
           let retiradasObs = [];
