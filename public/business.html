@@ -838,27 +838,38 @@
       </div>
     </section>
 
-    <!-- NAVEGAÇÃO DE ABAS DO BUSINESS -->
-    <div class="business-tabs">
-      <button class="tab-item-btn active" onclick="trocarAbaBusiness('estoque')">
-        <span>📦</span> <span>Estoque Inteligente</span>
+    <!-- SELETOR DE MÓDULO PRINCIPAL DO PORTAL BUSINESS -->
+    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+      <button class="section-nav-btn active" id="btnModuloOperacao" onclick="alternarModuloPrincipal('operacao')" style="background: #0f172a; color: #ffffff; border: 2px solid #0f172a; padding: 11px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);">
+        <span>📦</span> <span>Estoque & Operação Físicos</span>
       </button>
-      <button class="tab-item-btn" onclick="trocarAbaBusiness('listaCompras')">
-        <span>🛒</span> <span>Lista de Compras (CEASA & TENDA)</span>
-      </button>
-      <button class="tab-item-btn" onclick="trocarAbaBusiness('clientes')">
-        <span>👥</span> <span>Lista VIP & CRM (<span id="tabClientesCount">0</span>)</span>
-      </button>
-      <button class="tab-item-btn" onclick="trocarAbaBusiness('canais')">
-        <span>📊</span> <span>Canais & DRE Simulado</span>
-      </button>
-      <button class="tab-item-btn" onclick="trocarAbaBusiness('movimentacoes')">
-        <span>📋</span> <span>Baixas Recentes</span>
-      </button>
-      <button class="tab-item-btn" onclick="trocarAbaBusiness('relatorio99')">
-        <span>🟡</span> <span>Raio-X 99Food (Últimos 7 Dias)</span>
+
+      <button class="section-nav-btn" id="btnModulo99Food" onclick="alternarModuloPrincipal('99food')" style="background: #ffffff; color: #b45309; border: 2px solid #f59e0b; padding: 11px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2); transition: all 0.2s;">
+        <span>🟡</span> <span>Raio-X Financeiro 99Food (Últimos 7 Dias)</span>
+        <span style="background: #16a34a; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 900;">NOVO</span>
       </button>
     </div>
+
+    <!-- CONTAINER DO MÓDULO OPERACIONAL (ESTOQUE, COMPRAS, CLIENTES, CANAIS) -->
+    <div id="containerModuloOperacional">
+      <!-- NAVEGAÇÃO DE ABAS DO BUSINESS -->
+      <div class="business-tabs">
+        <button class="tab-item-btn active" onclick="trocarAbaBusiness('estoque')">
+          <span>📦</span> <span>Estoque Inteligente</span>
+        </button>
+        <button class="tab-item-btn" onclick="trocarAbaBusiness('listaCompras')">
+          <span>🛒</span> <span>Lista de Compras (CEASA & TENDA)</span>
+        </button>
+        <button class="tab-item-btn" onclick="trocarAbaBusiness('clientes')">
+          <span>👥</span> <span>Lista VIP & CRM (<span id="tabClientesCount">0</span>)</span>
+        </button>
+        <button class="tab-item-btn" onclick="trocarAbaBusiness('canais')">
+          <span>📊</span> <span>Canais & DRE Simulado</span>
+        </button>
+        <button class="tab-item-btn" onclick="trocarAbaBusiness('movimentacoes')">
+          <span>📋</span> <span>Baixas Recentes</span>
+        </button>
+      </div>
 
     <!-- VIEW 1: ESTOQUE INTELIGENTE -->
     <div id="viewEstoque">
@@ -1149,23 +1160,46 @@
       </div>
     </div>
 
-    <!-- VIEW 6: RAIO-X 99FOOD (ÚLTIMOS 7 DIAS) -->
-    <div id="viewRelatorio99" style="display: none;">
+    </div> <!-- /containerModuloOperacional -->
+
+    <!-- SEÇÃO DEDICADA: RAIO-X & AUDITORIA 99FOOD (ÚLTIMOS 7 DIAS) -->
+    <div id="secaoDedicada99Food" style="display: none;">
       
-      <!-- HERO BANNER: DIAGNÓSTICO DE BLINDAGEM DE PREJUÍZO -->
-      <div style="background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%); border: 2px solid #10b981; border-radius: 16px; padding: 20px; color: #ffffff; margin-bottom: 24px; box-shadow: 0 10px 25px rgba(6, 78, 59, 0.25);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
-          <span style="font-size: 32px;">🛡️</span>
+      <!-- CARD DE PREVISÃO DE REPASSE BANCÁRIO (NUBANK PJ) -->
+      <div style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); border: 2px solid #6366f1; border-radius: 16px; padding: 18px 20px; color: #ffffff; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; box-shadow: 0 8px 20px rgba(49, 46, 129, 0.25);">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="background: #ffffff; border-radius: 12px; padding: 10px; font-size: 28px; line-height: 1;">🏦</div>
           <div>
-            <h2 style="font-size: 20px; font-weight: 900; letter-spacing: -0.3px; margin: 0; color: #fef08a;">
+            <span style="font-size: 11px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.5px;">PREVISÃO DE REPASSE BANCÁRIO (99FOOD)</span>
+            <div style="font-size: 21px; font-weight: 950; color: #fde047; margin: 2px 0;">
+              Previsão de Crédito na Conta: Quarta-feira, 09/12/2026
+            </div>
+            <span style="font-size: 12px; color: #e0e7ff;">
+              Conta Destino: <strong>Nubank PJ (Banco 260)</strong> • Fechamento do Ciclo: Domingo, 06/12 às 23h59
+            </span>
+          </div>
+        </div>
+        <div style="text-align: right; background: rgba(0,0,0,0.25); padding: 10px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);">
+          <span style="font-size: 11px; color: #a5b4fc; font-weight: 800; text-transform: uppercase;">VALOR LÍQUIDO A RECEBER</span>
+          <div style="font-size: 26px; font-weight: 950; color: #4ade80;">R$ 526,97</div>
+          <span style="font-size: 11px; color: #fef08a; font-weight: 800;">🟡 Ciclo Semanal em Liquidação</span>
+        </div>
+      </div>
+
+      <!-- HERO BANNER: DIAGNÓSTICO DE BLINDAGEM DE PREJUÍZO -->
+      <div style="background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%); border: 2px solid #10b981; border-radius: 16px; padding: 18px 20px; color: #ffffff; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(6, 78, 59, 0.25);">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+          <span style="font-size: 28px;">🛡️</span>
+          <div>
+            <h2 style="font-size: 19px; font-weight: 900; letter-spacing: -0.3px; margin: 0; color: #fef08a;">
               DIAGNÓSTICO FINANCEIRO: ZERO PREJUÍZO! MARGEM BLINDADA COM SUCESSO!
             </h2>
-            <span style="font-size: 13px; font-weight: 700; color: #a7f3d0;">
+            <span style="font-size: 12.5px; font-weight: 700; color: #a7f3d0;">
               Auditoria Real dos Relatórios Oficiais da 99Food • Período: 01/12/2026 a 07/12/2026 (7 Dias)
             </span>
           </div>
         </div>
-        <p style="font-size: 13.5px; color: #ecfdf5; line-height: 1.55; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 12px 14px; border-radius: 10px; border-left: 4px solid #fef08a;">
+        <p style="font-size: 13px; color: #ecfdf5; line-height: 1.5; margin-top: 8px; background: rgba(0,0,0,0.2); padding: 10px 14px; border-radius: 10px; border-left: 4px solid #fef08a;">
           <strong>Resposta Executiva:</strong> A precificação com mark-up divisor e o teto de cupom que desenhamos <strong>funcionaram com 100% de perfeição!</strong> Nos 21 pedidos concluídos na 99Food, a loja obteve <strong>R$ 1.033,00 de faturamento bruto</strong> e reteve <strong>R$ 526,97 líquidos no bolso</strong> (51,0% do faturamento repassado direto para o Nubank PJ). Descontando o custo dos insumos (CMV estimado de R$ 184,80), a família alcançou um <strong>Lucro Líquido Real de R$ 342,17 (33,1% de margem pura)</strong> — o suficiente para quitar <strong>mais de duas parcelas e meia inteiras</strong> do empréstimo de R$ 140/mês em apenas 7 dias!
         </p>
       </div>
@@ -1191,7 +1225,7 @@
       </div>
 
       <!-- GRID DE CARDS DE KPIS (8 MÉTRICAS PRINCIPAIS) -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">📦 TOTAL DE PEDIDOS</span>
           <div style="font-size: 28px; font-weight: 900; color: #0f172a; margin: 4px 0;" id="kpi99Pedidos">21</div>
@@ -1242,16 +1276,16 @@
       </div>
 
       <!-- AUDITORIA DEDICADA: TAXAS DE ENTREGA GRÁTIS & SUBSÍDIOS DA 99FOOD -->
-      <div style="background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 18px 20px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+      <div style="background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 16px 18px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 22px;">🛵</span>
             <div>
-              <h3 style="font-size: 15.5px; font-weight: 900; color: #1e3a8a; margin: 0;">
+              <h3 style="font-size: 15px; font-weight: 900; color: #1e3a8a; margin: 0;">
                 Auditoria de Frete & Entrega Grátis da 99Food (Últimos 7 Dias)
               </h3>
-              <span style="font-size: 12px; color: #475569;">
-                Detalhamento exato de quem pagou os motoboys e o saldo líquido de bônus recebido.
+              <span style="font-size: 11.5px; color: #475569;">
+                Detalhamento de quem pagou os motoboys e o saldo de bônus recebido.
               </span>
             </div>
           </div>
@@ -1260,144 +1294,169 @@
           </span>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px;">
-            <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">Custo Total de Frete (Motoboys)</span>
-            <div style="font-size: 20px; font-weight: 900; color: #0f172a; margin-top: 2px;">R$ 152,50</div>
-            <span style="font-size: 11px; color: #64748b;">Média: R$ 7,26 por corrida</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 8px;">
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px;">
+            <span style="font-size: 10.5px; font-weight: 800; color: #64748b; text-transform: uppercase;">Custo Total Frete (Motoboys)</span>
+            <div style="font-size: 19px; font-weight: 900; color: #0f172a; margin-top: 2px;">R$ 152,50</div>
+            <span style="font-size: 10.5px; color: #64748b;">Média: R$ 7,26 / corrida</span>
           </div>
 
-          <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px;">
-            <span style="font-size: 11px; font-weight: 800; color: #991b1b; text-transform: uppercase;">Coparticipação Paga pela Loja</span>
-            <div style="font-size: 20px; font-weight: 900; color: #dc2626; margin-top: 2px;">R$ 123,40</div>
-            <span style="font-size: 11px; color: #991b1b;">R$ 4,00 a R$ 9,90 por pedido</span>
+          <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 10px;">
+            <span style="font-size: 10.5px; font-weight: 800; color: #991b1b; text-transform: uppercase;">Coparticipação da Loja</span>
+            <div style="font-size: 19px; font-weight: 900; color: #dc2626; margin-top: 2px;">R$ 123,40</div>
+            <span style="font-size: 10.5px; color: #991b1b;">R$ 4,00 a R$ 9,90 / ped</span>
           </div>
 
-          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px;">
-            <span style="font-size: 11px; font-weight: 800; color: #1e40af; text-transform: uppercase;">Frete Pago Direto pela 99Food</span>
-            <div style="font-size: 20px; font-weight: 900; color: #2563eb; margin-top: 2px;">R$ 29,10</div>
-            <span style="font-size: 11px; color: #1e40af;">Subsídio de logística da 99</span>
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px;">
+            <span style="font-size: 10.5px; font-weight: 800; color: #1e40af; text-transform: uppercase;">Frete Pago pela 99Food</span>
+            <div style="font-size: 19px; font-weight: 900; color: #2563eb; margin-top: 2px;">R$ 29,10</div>
+            <span style="font-size: 10.5px; color: #1e40af;">Subsídio de frete da 99</span>
           </div>
 
-          <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 12px;">
-            <span style="font-size: 11px; font-weight: 900; color: #166534; text-transform: uppercase;">Bônus e Subsídios da 99Food</span>
-            <div style="font-size: 20px; font-weight: 950; color: #15803d; margin-top: 2px;">R$ 203,49</div>
-            <span style="font-size: 11px; color: #166534; font-weight: 800;">Cobriu 100% do frete + R$ 80,09!</span>
-          </div>
-        </div>
-
-        <div style="margin-top: 12px; font-size: 12px; color: #1e3a8a; line-height: 1.5; background: #f0f9ff; padding: 10px 12px; border-radius: 8px; border-left: 3px solid #0284c7;">
-          💡 <strong>Análise Estratégica:</strong> A campanha de Entrega Grátis funcionou com perfeição porque a 99Food devolveu <strong>R$ 203,49 em subsídios</strong> para a loja, gerando um <strong>saldo líquido positivo de + R$ 80,09</strong> em cima do que a loja gastou de frete (R$ 123,40). Porém, atente-se: em pedidos pequenos de R$ 24,90, a dedução de R$ 4,00 de frete espreme a margem do lanche unitário para R$ 3,52 de lucro. O ideal é manter o frete grátis condicionado a pedidos acima de R$ 35,00 no portal da 99!
-        </div>
-      </div>
-
-      <!-- PAINEL DE GRÁFICOS (2 COLUNAS) -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; margin-bottom: 24px;">
-        <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-          <h3 style="font-size: 15px; font-weight: 900; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-            <span>📈</span> <span>Evolução Diária: Faturamento Bruto vs Repasse Líquido</span>
-          </h3>
-          <div style="height: 240px; position: relative;">
-            <canvas id="chart99Evolucao"></canvas>
+          <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 10px;">
+            <span style="font-size: 10.5px; font-weight: 900; color: #166534; text-transform: uppercase;">Bônus e Subsídios da 99</span>
+            <div style="font-size: 19px; font-weight: 950; color: #15803d; margin-top: 2px;">R$ 203,49</div>
+            <span style="font-size: 10.5px; color: #166534; font-weight: 800;">Cobriu 100% + R$ 80,09!</span>
           </div>
         </div>
 
-        <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-          <h3 style="font-size: 15px; font-weight: 900; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-            <span>🍕</span> <span>Divisão da Receita na 99Food (Onde ficou o dinheiro?)</span>
-          </h3>
-          <div style="height: 240px; position: relative;">
-            <canvas id="chart99Pizza"></canvas>
-          </div>
+        <div style="margin-top: 10px; font-size: 11.5px; color: #1e3a8a; line-height: 1.45; background: #f0f9ff; padding: 8px 12px; border-radius: 8px; border-left: 3px solid #0284c7;">
+          💡 <strong>Análise Estratégica:</strong> A campanha de Entrega Grátis trouxe tração máxima e a 99 devolveu R$ 203,49 em subsídios (saldo positivo de +R$ 80,09 sobre os R$ 123,40 gastos). Para blindar os lanches pequenos de R$ 24,90, recomendamos colocar no portal da 99 o frete grátis apenas para pedidos acima de R$ 35,00!
         </div>
       </div>
 
-      <!-- GRÁFICO 3: RANKING DE ITENS MAIS VENDIDOS NA 99FOOD -->
-      <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 24px;">
-        <h3 style="font-size: 15px; font-weight: 900; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-          <span>🌭</span> <span>Ranking de Produtos Mais Vendidos na 99Food (Volume de Unidades)</span>
-        </h3>
-        <div style="height: 220px; position: relative;">
-          <canvas id="chart99Itens"></canvas>
-        </div>
+      <!-- SUB-ABAS DA SEÇÃO 99FOOD (SEM SCROLL HORIZONTAL) -->
+      <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; flex-wrap: wrap;">
+        <button class="subtab-99-btn active" id="btnSubtab99Graficos" onclick="trocarSubAba99('graficos')" style="background: #0284c7; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+          <span>📊</span> <span>Indicadores & Gráficos</span>
+        </button>
+        <button class="subtab-99-btn" id="btnSubtab99Dia" onclick="trocarSubAba99('dia')" style="background: #f1f5f9; color: #475569; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+          <span>🗓️</span> <span>Fechamento Dia a Dia (7 Noites)</span>
+        </button>
+        <button class="subtab-99-btn" id="btnSubtab99Pedidos" onclick="trocarSubAba99('pedidos')" style="background: #f1f5f9; color: #475569; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+          <span>📋</span> <span>Pedidos Auditados (R$ Líquido Real)</span>
+        </button>
       </div>
 
-      <!-- TABELA 1: FECHAMENTO DIA A DIA CONSOLIDADO -->
-      <div class="data-table-card" style="margin-bottom: 24px;">
-        <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <div>
-            <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
-              🗓️ Fechamento Financeiro Dia a Dia (Evolução das 7 Noites)
+      <!-- SUB-VIEW 1: GRÁFICOS E RANKING ESTRITO DE LANCHES -->
+      <div id="subView99Graficos">
+        <!-- PAINEL DE GRÁFICOS (2 COLUNAS) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 20px;">
+          <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <h3 style="font-size: 14.5px; font-weight: 900; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>📈</span> <span>Evolução Diária: Faturamento Bruto vs Repasse Líquido</span>
             </h3>
-            <span style="font-size: 12px; color: #64748b;">
-              Resumo diário com receita bruta, taxas retidas, repasse em conta e Lucro Líquido Real.
+            <div style="height: 240px; position: relative;">
+              <canvas id="chart99Evolucao"></canvas>
+            </div>
+          </div>
+
+          <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <h3 style="font-size: 14.5px; font-weight: 900; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>🍕</span> <span>Divisão da Receita na 99Food (Onde ficou o dinheiro?)</span>
+            </h3>
+            <div style="height: 240px; position: relative;">
+              <canvas id="chart99Pizza"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO 3: RANKING ESTRITO DE LANCHES E COMBOS -->
+        <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+            <h3 style="font-size: 15px; font-weight: 900; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 8px;">
+              <span>🌭</span> <span>Volume de Lanches e Combos Vendidos na 99Food</span>
+            </h3>
+            <span style="background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 900;">
+              🔥 Total: 34 Hot Dogs Montados na Semana!
             </span>
           </div>
-          <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;">
-            📈 Média de R$ 48,88 de Lucro / Noite
-          </span>
+          <div style="height: 230px; position: relative;">
+            <canvas id="chart99Itens"></canvas>
+          </div>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Data (Dia da Semana)</th>
-              <th style="text-align: center;">Pedidos</th>
-              <th style="text-align: right;">Vendas Brutas</th>
-              <th style="text-align: right;">Descontos Loja</th>
-              <th style="text-align: right;">Comissão 99</th>
-              <th style="text-align: right;">Taxas Pagto</th>
-              <th style="text-align: right;">Repasse Nubank PJ</th>
-              <th style="text-align: right;">CMV Insumos</th>
-              <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
-              <th style="text-align: center;">Margem %</th>
-            </tr>
-          </thead>
-          <tbody id="tabela99DiasBody">
-            <tr><td colspan="10" style="text-align:center; padding: 20px;">Carregando resumo diário...</td></tr>
-          </tbody>
-        </table>
       </div>
 
-      <!-- TABELA 2: AUDITORIA PEDIDO A PEDIDO COM VALORES LÍQUIDOS REAIS -->
-      <div class="data-table-card" style="margin-bottom: 24px;">
-        <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <div>
-            <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
-              📋 Auditoria Pedido a Pedido (Valores Líquidos Reais)
-            </h3>
-            <span style="font-size: 12px; color: #64748b;" id="tabelaPedidosSubtitulo">
-              Exibindo todos os 21 pedidos concluídos com valor líquido real no bolso em reais (R$).
+      <!-- SUB-VIEW 2: FECHAMENTO DIA A DIA -->
+      <div id="subView99Dia" style="display: none;">
+        <div class="data-table-card" style="margin-bottom: 20px; overflow-x: auto;">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
+                🗓️ Fechamento Financeiro Dia a Dia (Evolução das 7 Noites)
+              </h3>
+              <span style="font-size: 12px; color: #64748b;">
+                Resumo diário com receita bruta, taxas retidas, repasse em conta e Lucro Líquido Real.
+              </span>
+            </div>
+            <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;">
+              📈 Média de R$ 48,88 de Lucro / Noite
             </span>
           </div>
-          <span style="background: #f0fdf4; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;" id="tabelaPedidosBadge">
-            ✅ 21 de 21 Pedidos Lucrativos
-          </span>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data (Dia da Semana)</th>
+                <th style="text-align: center;">Pedidos</th>
+                <th style="text-align: right;">Vendas Brutas</th>
+                <th style="text-align: right;">Descontos Loja</th>
+                <th style="text-align: right;">Comissão 99</th>
+                <th style="text-align: right;">Taxas Pagto</th>
+                <th style="text-align: right;">Repasse Nubank PJ</th>
+                <th style="text-align: right;">CMV Insumos</th>
+                <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
+                <th style="text-align: center;">Margem %</th>
+              </tr>
+            </thead>
+            <tbody id="tabela99DiasBody">
+              <tr><td colspan="10" style="text-align:center; padding: 20px;">Carregando resumo diário...</td></tr>
+            </tbody>
+          </table>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Data</th>
-              <th>ID do Pedido (99Food)</th>
-              <th style="text-align: right;">Preço Bruto</th>
-              <th style="text-align: right;">Desconto Loja</th>
-              <th style="text-align: right;">Frete Grátis Loja</th>
-              <th style="text-align: right;">Comissão 99</th>
-              <th style="text-align: right;">Taxa Gateway</th>
-              <th style="text-align: right;">Repasse Nubank</th>
-              <th style="text-align: right;">CMV Insumos</th>
-              <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
-              <th style="text-align: center;">Margem %</th>
-            </tr>
-          </thead>
-          <tbody id="tabela99PedidosBody">
-            <tr><td colspan="11" style="text-align:center; padding: 20px;">Carregando pedidos da 99Food...</td></tr>
-          </tbody>
-        </table>
+      </div>
+
+      <!-- SUB-VIEW 3: PEDIDOS AUDITADOS -->
+      <div id="subView99Pedidos" style="display: none;">
+        <div class="data-table-card" style="margin-bottom: 20px; overflow-x: auto;">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
+                📋 Auditoria Pedido a Pedido (Valores Líquidos Reais)
+              </h3>
+              <span style="font-size: 12px; color: #64748b;" id="tabelaPedidosSubtitulo">
+                Exibindo todos os 21 pedidos concluídos com valor líquido real no bolso em reais (R$).
+              </span>
+            </div>
+            <span style="background: #f0fdf4; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;" id="tabelaPedidosBadge">
+              ✅ 21 de 21 Pedidos Lucrativos
+            </span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>ID do Pedido (99Food)</th>
+                <th style="text-align: right;">Preço Bruto</th>
+                <th style="text-align: right;">Desconto Loja</th>
+                <th style="text-align: right;">Frete Grátis Loja</th>
+                <th style="text-align: right;">Comissão 99</th>
+                <th style="text-align: right;">Taxa Gateway</th>
+                <th style="text-align: right;">Repasse Nubank</th>
+                <th style="text-align: right;">CMV Insumos</th>
+                <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
+                <th style="text-align: center;">Margem %</th>
+              </tr>
+            </thead>
+            <tbody id="tabela99PedidosBody">
+              <tr><td colspan="11" style="text-align:center; padding: 20px;">Carregando pedidos da 99Food...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- INSIGHTS DE GROWTH E RECOMENDAÇÕES PRÁTICAS -->
-      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-        <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-top: 10px;">
+        <h3 style="font-size: 15.5px; font-weight: 900; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
           <span>💡</span> <span>Recomendações Estratégicas de Growth para O Mordidaço</span>
         </h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
@@ -1408,9 +1467,9 @@
             </p>
           </div>
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px;">
-            <div style="font-weight: 900; font-size: 13.5px; color: #0f172a; margin-bottom: 4px;">2. Aproveitar os Cupons Co-financiados</div>
+            <div style="font-weight: 900; font-size: 13.5px; color: #0f172a; margin-bottom: 4px;">2. Frete Grátis com Valor Mínimo (R$ 35)</div>
             <p style="font-size: 12px; color: #475569; line-height: 1.45; margin: 0;">
-              A 99Food colocou R$ 203,49 de subsídio do próprio bolso na loja de vocês. O algoritmo da 99 ama lojas que participam dessas campanhas porque a plataforma impulsiona o alcance gratuito.
+              A 99Food injetou R$ 203,49 em subsídios, cobrindo o frete da loja com + R$ 80 de sobra. Para blindar os lanches individuais de R$ 24,90, configure o frete grátis apenas acima de R$ 35.
             </p>
           </div>
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px;">
@@ -1761,6 +1820,66 @@
       });
     }
 
+    function alternarModuloPrincipal(modulo) {
+      const btnOp = document.getElementById('btnModuloOperacao');
+      const btn99 = document.getElementById('btnModulo99Food');
+      const containerOp = document.getElementById('containerModuloOperacional');
+      const secao99 = document.getElementById('secaoDedicada99Food');
+
+      if (modulo === '99food') {
+        if (btnOp) {
+          btnOp.style.background = '#ffffff';
+          btnOp.style.color = '#0f172a';
+          btnOp.style.borderColor = '#cbd5e1';
+          btnOp.style.boxShadow = 'none';
+        }
+        if (btn99) {
+          btn99.style.background = '#0f172a';
+          btn99.style.color = '#ffffff';
+          btn99.style.borderColor = '#0f172a';
+          btn99.style.boxShadow = '0 4px 14px rgba(15, 23, 42, 0.25)';
+        }
+        if (containerOp) containerOp.style.display = 'none';
+        if (secao99) secao99.style.display = 'block';
+        carregarERenderizarRelatorio99();
+      } else {
+        if (btnOp) {
+          btnOp.style.background = '#0f172a';
+          btnOp.style.color = '#ffffff';
+          btnOp.style.borderColor = '#0f172a';
+          btnOp.style.boxShadow = '0 4px 12px rgba(15, 23, 42, 0.2)';
+        }
+        if (btn99) {
+          btn99.style.background = '#ffffff';
+          btn99.style.color = '#b45309';
+          btn99.style.borderColor = '#f59e0b';
+          btn99.style.boxShadow = '0 4px 14px rgba(245, 158, 11, 0.2)';
+        }
+        if (containerOp) containerOp.style.display = 'block';
+        if (secao99) secao99.style.display = 'none';
+      }
+    }
+
+    function trocarSubAba99(subaba) {
+      document.querySelectorAll('.subtab-99-btn').forEach(b => {
+        b.style.background = '#f1f5f9';
+        b.style.color = '#475569';
+      });
+
+      const btnAtivo = document.getElementById('btnSubtab99' + subaba.charAt(0).toUpperCase() + subaba.slice(1));
+      if (btnAtivo) {
+        btnAtivo.style.background = '#0284c7';
+        btnAtivo.style.color = '#ffffff';
+      }
+
+      const viewGraficos = document.getElementById('subView99Graficos');
+      if (viewGraficos) viewGraficos.style.display = subaba === 'graficos' ? 'block' : 'none';
+      const viewDia = document.getElementById('subView99Dia');
+      if (viewDia) viewDia.style.display = subaba === 'dia' ? 'block' : 'none';
+      const viewPedidos = document.getElementById('subView99Pedidos');
+      if (viewPedidos) viewPedidos.style.display = subaba === 'pedidos' ? 'block' : 'none';
+    }
+
     function trocarAbaBusiness(aba) {
       document.querySelectorAll('.business-tabs button').forEach(b => b.classList.remove('active'));
       event.currentTarget.classList.add('active');
@@ -1771,14 +1890,9 @@
       document.getElementById('viewClientes').style.display = aba === 'clientes' ? 'block' : 'none';
       document.getElementById('viewCanais').style.display = aba === 'canais' ? 'block' : 'none';
       document.getElementById('viewMovimentacoes').style.display = aba === 'movimentacoes' ? 'block' : 'none';
-      const view99 = document.getElementById('viewRelatorio99');
-      if (view99) view99.style.display = aba === 'relatorio99' ? 'block' : 'none';
 
       if (aba === 'listaCompras') {
         renderizarListaCompras();
-      }
-      if (aba === 'relatorio99') {
-        carregarERenderizarRelatorio99();
       }
     }
 
@@ -1801,7 +1915,7 @@
 
       if (!dados99Cache) return;
 
-      const { totais, dias, pedidos, itens } = dados99Cache;
+      const { totais, dias, pedidos, lanches } = dados99Cache;
 
       // Reseta filtro
       const selectDia = document.getElementById('filtroDia99');
@@ -1914,18 +2028,18 @@
           });
         }
 
-        // Gráfico 3: Ranking de Itens
+        // Gráfico 3: Ranking Estrito de Lanches e Combos
         const ctxItens = document.getElementById('chart99Itens');
         if (ctxItens && typeof Chart !== 'undefined') {
           if (chartItensInst) chartItensInst.destroy();
-          const topItens = itens.slice(0, 8);
+          const topLanches = (lanches || []).slice(0, 8);
           chartItensInst = new Chart(ctxItens, {
             type: 'bar',
             data: {
-              labels: topItens.map(it => it.nome.replace(/\s*\([^)]*\)/g, '').trim()),
+              labels: topLanches.map(l => l.nome),
               datasets: [{
-                label: 'Unidades Vendidas',
-                data: topItens.map(it => it.qtd),
+                label: 'Lanches / Combos Vendidos',
+                data: topLanches.map(l => l.qtd),
                 backgroundColor: '#d97706',
                 borderRadius: 6
               }]

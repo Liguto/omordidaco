@@ -685,5 +685,63 @@
     "lucroLiquido": 342.07,
     "margemLiquida": 33.1,
     "coberturaEmprestimo": 244.3
+  },
+  "lanches": [
+    {
+      "nome": "Mordidaço Clássico",
+      "qtd": 8,
+      "receita": 178.1,
+      "tipo": "Hot Dog Individual"
+    },
+    {
+      "nome": "Mordidaço em Dobro",
+      "qtd": 7,
+      "receita": 180.3,
+      "tipo": "Hot Dog Individual"
+    },
+    {
+      "nome": "Mordidaço Bacon",
+      "qtd": 5,
+      "receita": 158.3,
+      "tipo": "Hot Dog Individual"
+    },
+    {
+      "nome": "Combo Família Mordidaço",
+      "qtd": 3,
+      "receita": 247.4,
+      "tipo": "Combo (3 Dogs + Refri 1.5L)"
+    },
+    {
+      "nome": "Combo Mordidaço Casal",
+      "qtd": 1,
+      "receita": 82.7,
+      "tipo": "Combo (2 Dogs + 2 Latas)"
+    },
+    {
+      "nome": "Combo Solo Tudão",
+      "qtd": 1,
+      "receita": 44.9,
+      "tipo": "Combo (1 Tudão + Lata)"
+    },
+    {
+      "nome": "Mordidaço Completo c/ Sobremesa",
+      "qtd": 1,
+      "receita": 39.9,
+      "tipo": "Combo (1 Dog + Lata + Torta)"
+    },
+    {
+      "nome": "Mordidaço Cremoso",
+      "qtd": 1,
+      "receita": 29.9,
+      "tipo": "Hot Dog Individual"
+    }
+  ],
+  "previsaoRepasse": {
+    "valor": 526.97,
+    "dataFechamento": "06/12/2026 (Domingo às 23h59)",
+    "dataPagamento": "09/12/2026 (Quarta-feira)",
+    "prazoRegra": "Quarta-feira subsequente (D+3 úteis do ciclo semanal)",
+    "banco": "Nubank PJ (Banco 260)",
+    "status": "Em processamento bancário pela 99Food"
   }
 }
