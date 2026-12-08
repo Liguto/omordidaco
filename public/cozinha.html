@@ -3439,11 +3439,15 @@
           <div class="ticket-bold" style="font-size: 10.5pt; margin-top: 1px;">${p.pagamento}</div>
 
           <div class="ticket-divider"></div>
-          <div class="ticket-center" style="font-size: 8.5pt; line-height: 1.4; margin-top: 4px;">
-            ⭐ <strong>Avalie nosso capricho no Google:</strong><br>
-            <span style="font-size: 8pt; font-weight: bold;">g.page/r/CYlsHKSBQvTzEBI/review</span><br>
-            Peça no WhatsApp: <strong>(19) 99788-1550</strong> • <strong>omordidaco.com.br</strong><br>
-            <em>Feito com amor de nossa família para a sua! ❤️</em>
+          <div class="ticket-center" style="border: 2px dashed #000; padding: 5px 4px; margin: 4px 0; font-size: 9.5pt; line-height: 1.35;">
+            ⭐⭐⭐⭐⭐<br>
+            <strong style="font-size: 10pt;">GOSTOU DA SUA MORDIDA?</strong><br>
+            Avalie nosso capricho com <strong>5 Estrelas ${(p.origem && p.origem.toLowerCase().includes('99')) ? 'na 99Food' : (p.origem && p.origem.toLowerCase().includes('ifood')) ? 'no iFood' : 'no aplicativo'}</strong>!<br>
+            <span style="font-size: 8pt; font-style: italic;">Sua nota 5 estrelas ajuda muito nossa família! ❤️</span>
+          </div>
+          <div class="ticket-center" style="font-size: 8.5pt; margin-top: 3px; line-height: 1.35;">
+            WhatsApp: <strong>(19) 99788-1550</strong> • <strong>omordidaco.com.br</strong><br>
+            Instagram: <strong>@omordidaco.dogs</strong>
           </div>
           <div style="height: 5mm;"></div>
         `;
