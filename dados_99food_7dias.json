@@ -1,0 +1,489 @@
+{
+  "dias": [
+    {
+      "data": "2026-12-01",
+      "pedidos": 1,
+      "bruto": 28.9,
+      "repasse": 9.38,
+      "marketing": 4.0,
+      "comissao": 2.22,
+      "taxa": 0.8,
+      "recompensas": 6.0
+    },
+    {
+      "data": "2026-12-02",
+      "pedidos": 2,
+      "bruto": 64.8,
+      "repasse": 32.04,
+      "marketing": 5.0,
+      "comissao": 5.34,
+      "taxa": 1.92,
+      "recompensas": 10.99
+    },
+    {
+      "data": "2026-12-03",
+      "pedidos": 3,
+      "bruto": 194.3,
+      "repasse": 98.36,
+      "marketing": 24.0,
+      "comissao": 15.18,
+      "taxa": 5.46,
+      "recompensas": 26.19
+    },
+    {
+      "data": "2026-12-04",
+      "pedidos": 3,
+      "bruto": 149.3,
+      "repasse": 71.93,
+      "marketing": 20.91,
+      "comissao": 11.44,
+      "taxa": 4.12,
+      "recompensas": 19.08
+    },
+    {
+      "data": "2026-12-05",
+      "pedidos": 6,
+      "bruto": 284.0,
+      "repasse": 152.56,
+      "marketing": 27.55,
+      "comissao": 22.86,
+      "taxa": 8.23,
+      "recompensas": 58.16
+    },
+    {
+      "data": "2026-12-06",
+      "pedidos": 6,
+      "bruto": 311.7,
+      "repasse": 162.7,
+      "marketing": 37.91,
+      "comissao": 24.4,
+      "taxa": 8.79,
+      "recompensas": 83.07
+    },
+    {
+      "data": "2026-12-07",
+      "pedidos": 0,
+      "bruto": 0.0,
+      "repasse": 0.0,
+      "marketing": 0.0,
+      "comissao": 0.0,
+      "taxa": 0.0,
+      "recompensas": 0.0
+    }
+  ],
+  "pedidos": [
+    {
+      "data": "06/12/2026",
+      "data_ordem": "20261206",
+      "id": "5764706742676029806",
+      "bruto": 28.9,
+      "repasse": 14.21,
+      "marketing": 5.91,
+      "comissao": 2.41,
+      "taxa": 0.87,
+      "margem": 49.2
+    },
+    {
+      "data": "06/12/2026",
+      "data_ordem": "20261206",
+      "id": "5764706628351887444",
+      "bruto": 97.6,
+      "repasse": 61.48,
+      "marketing": 14.9,
+      "comissao": 8.25,
+      "taxa": 2.97,
+      "margem": 63.0
+    },
+    {
+      "data": "06/12/2026",
+      "data_ordem": "20261206",
+      "id": "5764706617048238129",
+      "bruto": 48.8,
+      "repasse": 23.72,
+      "marketing": 15.0,
+      "comissao": 3.37,
+      "taxa": 1.21,
+      "margem": 48.6
+    },
+    {
+      "data": "06/12/2026",
+      "data_ordem": "20261206",
+      "id": "5764706472873233925",
+      "bruto": 26.9,
+      "repasse": 9.74,
+      "marketing": 9.0,
+      "comissao": 1.95,
+      "taxa": 0.71,
+      "margem": 36.2
+    },
+    {
+      "data": "06/12/2026",
+      "data_ordem": "20261206",
+      "id": "5764706328236854657",
+      "bruto": 65.7,
+      "repasse": 32.83,
+      "marketing": 17.0,
+      "comissao": 5.05,
+      "taxa": 1.82,
+      "margem": 50.0
+    },
+    {
+      "data": "06/12/2026",
+      "data_ordem": "20261206",
+      "id": "5764706265230019722",
+      "bruto": 43.8,
+      "repasse": 20.72,
+      "marketing": 10.0,
+      "comissao": 3.37,
+      "taxa": 1.21,
+      "margem": 47.3
+    },
+    {
+      "data": "05/12/2026",
+      "data_ordem": "20261205",
+      "id": "5764706100297401195",
+      "bruto": 44.9,
+      "repasse": 25.02,
+      "marketing": 7.91,
+      "comissao": 3.65,
+      "taxa": 1.32,
+      "margem": 55.7
+    },
+    {
+      "data": "05/12/2026",
+      "data_ordem": "20261205",
+      "id": "5764706091548085111",
+      "bruto": 74.9,
+      "repasse": 44.53,
+      "marketing": 14.9,
+      "comissao": 6.23,
+      "taxa": 2.24,
+      "margem": 59.5
+    },
+    {
+      "data": "05/12/2026",
+      "data_ordem": "20261205",
+      "id": "5764705979484668844",
+      "bruto": 71.6,
+      "repasse": 41.17,
+      "marketing": 13.72,
+      "comissao": 6.04,
+      "taxa": 2.17,
+      "margem": 57.5
+    },
+    {
+      "data": "05/12/2026",
+      "data_ordem": "20261205",
+      "id": "5764705886492757381",
+      "bruto": 29.9,
+      "repasse": 17.01,
+      "marketing": 6.0,
+      "comissao": 2.49,
+      "taxa": 0.9,
+      "margem": 56.9
+    },
+    {
+      "data": "05/12/2026",
+      "data_ordem": "20261205",
+      "id": "5764705837490703803",
+      "bruto": 24.9,
+      "repasse": 7.98,
+      "marketing": 9.0,
+      "comissao": 1.78,
+      "taxa": 0.64,
+      "margem": 32.0
+    },
+    {
+      "data": "05/12/2026",
+      "data_ordem": "20261205",
+      "id": "5764705770851602105",
+      "bruto": 37.8,
+      "repasse": 16.85,
+      "marketing": 11.82,
+      "comissao": 2.67,
+      "taxa": 0.96,
+      "margem": 44.6
+    },
+    {
+      "data": "04/12/2026",
+      "data_ordem": "20261204",
+      "id": "5764705446933889127",
+      "bruto": 95.6,
+      "repasse": 50.78,
+      "marketing": 22.81,
+      "comissao": 7.36,
+      "taxa": 2.65,
+      "margem": 53.1
+    },
+    {
+      "data": "04/12/2026",
+      "data_ordem": "20261204",
+      "id": "5764705388498846186",
+      "bruto": 28.8,
+      "repasse": 13.17,
+      "marketing": 7.0,
+      "comissao": 2.3,
+      "taxa": 0.83,
+      "margem": 45.7
+    },
+    {
+      "data": "04/12/2026",
+      "data_ordem": "20261204",
+      "id": "5764705134177226290",
+      "bruto": 24.9,
+      "repasse": 7.98,
+      "marketing": 9.0,
+      "comissao": 1.78,
+      "taxa": 0.64,
+      "margem": 32.0
+    },
+    {
+      "data": "03/12/2026",
+      "data_ordem": "20261203",
+      "id": "5764705005235929677",
+      "bruto": 82.7,
+      "repasse": 40.48,
+      "marketing": 23.9,
+      "comissao": 6.12,
+      "taxa": 2.2,
+      "margem": 48.9
+    },
+    {
+      "data": "03/12/2026",
+      "data_ordem": "20261203",
+      "id": "5764704925523182840",
+      "bruto": 86.7,
+      "repasse": 49.9,
+      "marketing": 14.9,
+      "comissao": 7.28,
+      "taxa": 2.62,
+      "margem": 57.6
+    },
+    {
+      "data": "03/12/2026",
+      "data_ordem": "20261203",
+      "id": "5764704917574977351",
+      "bruto": 24.9,
+      "repasse": 7.98,
+      "marketing": 9.0,
+      "comissao": 1.78,
+      "taxa": 0.64,
+      "margem": 32.0
+    },
+    {
+      "data": "02/12/2026",
+      "data_ordem": "20261202",
+      "id": "5764704506730319159",
+      "bruto": 24.9,
+      "repasse": 7.98,
+      "marketing": 9.0,
+      "comissao": 1.78,
+      "taxa": 0.64,
+      "margem": 32.0
+    },
+    {
+      "data": "02/12/2026",
+      "data_ordem": "20261202",
+      "id": "5764704348860910600",
+      "bruto": 39.9,
+      "repasse": 24.06,
+      "marketing": 4.0,
+      "comissao": 3.56,
+      "taxa": 1.28,
+      "margem": 60.3
+    },
+    {
+      "data": "01/12/2026",
+      "data_ordem": "20261201",
+      "id": "5764704065481149944",
+      "bruto": 28.9,
+      "repasse": 9.38,
+      "marketing": 8.0,
+      "comissao": 2.22,
+      "taxa": 0.8,
+      "margem": 32.5
+    }
+  ],
+  "itens": [
+    {
+      "nome": "🥖 No Pão",
+      "qtd": 25,
+      "receita": 0.0
+    },
+    {
+      "nome": "🌿 1x Molho Verde + 🫒 1x Molho Azeitona",
+      "qtd": 15,
+      "receita": 0.0
+    },
+    {
+      "nome": "Mordidaço Clássico",
+      "qtd": 8,
+      "receita": 178.1
+    },
+    {
+      "nome": "Sem Ervilha",
+      "qtd": 8,
+      "receita": 0.0
+    },
+    {
+      "nome": "Mordidaço em Dobro",
+      "qtd": 7,
+      "receita": 180.3
+    },
+    {
+      "nome": "🥣 No Prato",
+      "qtd": 5,
+      "receita": 10.0
+    },
+    {
+      "nome": "Mordidaço Bacon",
+      "qtd": 5,
+      "receita": 158.3
+    },
+    {
+      "nome": "Combo Família Mordidaço",
+      "qtd": 3,
+      "receita": 247.4
+    },
+    {
+      "nome": "🌿 3x Molho Verde + 🫒 3x Molho Azeitona",
+      "qtd": 3,
+      "receita": 0.0
+    },
+    {
+      "nome": "1x Coca-Cola Original 350ml (Lata)",
+      "qtd": 3,
+      "receita": 0.0
+    },
+    {
+      "nome": "Sem Ketchup",
+      "qtd": 2,
+      "receita": 0.0
+    },
+    {
+      "nome": "🫒 2x Molho de Azeitona Azapa (Só Azeitona)",
+      "qtd": 2,
+      "receita": 0.0
+    },
+    {
+      "nome": "Coca-Cola 2,5 Litros (Normal ou Zero)",
+      "qtd": 2,
+      "receita": 37.8
+    },
+    {
+      "nome": "Catupiry Original Extra (40g)",
+      "qtd": 2,
+      "receita": 13.8
+    },
+    {
+      "nome": "🟢 1x Guaraná Antarctica 1,5L (Normal ou Diet)",
+      "qtd": 2,
+      "receita": 0.0
+    },
+    {
+      "nome": "Sem Vinagrete",
+      "qtd": 2,
+      "receita": 0.0
+    },
+    {
+      "nome": "Sem Milho",
+      "qtd": 2,
+      "receita": 0.0
+    },
+    {
+      "nome": "Bacon Crocante Extra em Cubos (40g)",
+      "qtd": 2,
+      "receita": 13.8
+    },
+    {
+      "nome": "Calabresa Ralada Douradinha (40g)",
+      "qtd": 2,
+      "receita": 11.8
+    },
+    {
+      "nome": "Escondidinho de Ninho com Nutella e Brownie (160ml)",
+      "qtd": 1,
+      "receita": 21.9
+    },
+    {
+      "nome": "👉 2º Dog: + Bacon Crocante Extra em Cubos (40g)",
+      "qtd": 1,
+      "receita": 6.9
+    },
+    {
+      "nome": "👉 3º Dog: + Bacon Crocante Extra em Cubos (40g)",
+      "qtd": 1,
+      "receita": 6.9
+    },
+    {
+      "nome": "👉 1º Dog: + 1 Salsicha Sadia Extra",
+      "qtd": 1,
+      "receita": 4.9
+    },
+    {
+      "nome": "🟢 1x Guaraná Antarctica 1,5L (Normal )",
+      "qtd": 1,
+      "receita": 0.0
+    },
+    {
+      "nome": "Combo Solo Tudão",
+      "qtd": 1,
+      "receita": 44.9
+    },
+    {
+      "nome": "Mordidaço Cremoso",
+      "qtd": 1,
+      "receita": 29.9
+    },
+    {
+      "nome": "🔴 Original (Normal)",
+      "qtd": 1,
+      "receita": 0.0
+    },
+    {
+      "nome": "🌿 2x Molho Verde de Ervas (Só Verde)",
+      "qtd": 1,
+      "receita": 0.0
+    },
+    {
+      "nome": "❌ Não enviar molhos (Dispensar cortesia)",
+      "qtd": 1,
+      "receita": 0.0
+    },
+    {
+      "nome": "Combo Mordidaço Casal",
+      "qtd": 1,
+      "receita": 82.7
+    },
+    {
+      "nome": "🌿 2x Molho Verde + 🫒 2x Molho Azeitona",
+      "qtd": 1,
+      "receita": 0.0
+    },
+    {
+      "nome": "Mordidaço Completo c/ Sobremesa",
+      "qtd": 1,
+      "receita": 39.9
+    },
+    {
+      "nome": "1x Suco Del Valle Pêssego 290ml (Lata)",
+      "qtd": 1,
+      "receita": 0.0
+    }
+  ],
+  "totais": {
+    "pedidos": 21,
+    "bruto": 1033.0,
+    "repasse": 526.97,
+    "marketing": 119.37,
+    "comissao": 81.44,
+    "taxa": 29.32,
+    "recompensas": 203.49,
+    "ticketMedio": 49.19,
+    "repasseMedio": 25.09,
+    "cmvEstimado": 184.8,
+    "lucroLiquido": 342.17,
+    "margemLiquida": 33.1,
+    "coberturaEmprestimo": 244.4
+  }
+}

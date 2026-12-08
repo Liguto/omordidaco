@@ -1934,6 +1934,16 @@ app.get(['/api/business/estoque', '/business/estoque'], (req, res) => {
   res.json(gestaoEstoque.carregarEstoque());
 });
 
+// Relatório Financeiro e Auditoria dos últimos 7 dias da 99Food
+app.get(['/api/business/relatorio-99food', '/business/relatorio-99food'], (req, res) => {
+  const filePath = path.join(__dirname, 'dados_99food_7dias.json');
+  if (fs.existsSync(filePath)) {
+    res.sendFile(filePath);
+  } else {
+    res.status(404).json({ error: 'Relatório 99Food não encontrado' });
+  }
+});
+
 // Entrada de Estoque / Compra Rápida (+X unidades)
 app.post(['/api/business/estoque/entrada', '/business/estoque/entrada'], (req, res) => {
   const { id, quantidade } = req.body || {};
