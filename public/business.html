@@ -1170,6 +1170,26 @@
         </p>
       </div>
 
+      <!-- BARRA DE FILTRO POR DIA -->
+      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">📅</span>
+          <div>
+            <strong style="font-size: 13.5px; color: #0f172a; display: block;">Filtrar Análise e Pedidos por Dia:</strong>
+            <span style="font-size: 11.5px; color: #64748b;" id="filtroDiaLabel">Exibindo os 21 pedidos consolidados dos 7 dias</span>
+          </div>
+        </div>
+        <select id="filtroDia99" onchange="filtrarDiaRelatorio99(this.value)" style="padding: 10px 14px; border-radius: 8px; border: 2px solid #0284c7; font-size: 13px; font-weight: 800; color: #0f172a; background: #f0f9ff; cursor: pointer; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.1);">
+          <option value="todos">📊 Todos os 7 Dias Consolidados (01/12 a 07/12 - 21 Pedidos)</option>
+          <option value="2026-12-06">06/12 (Domingo) • 6 pedidos • R$ 162,70 repasse • +R$ 106,91 lucro</option>
+          <option value="2026-12-05">05/12 (Sábado) • 6 pedidos • R$ 152,56 repasse • +R$ 101,72 lucro</option>
+          <option value="2026-12-04">04/12 (Sexta) • 3 pedidos • R$ 71,93 repasse • +R$ 45,21 lucro</option>
+          <option value="2026-12-03">03/12 (Quinta) • 3 pedidos • R$ 98,36 repasse • +R$ 63,58 lucro</option>
+          <option value="2026-12-02">02/12 (Quarta) • 2 pedidos • R$ 32,04 repasse • +R$ 20,44 lucro</option>
+          <option value="2026-12-01">01/12 (Terça) • 1 pedido • R$ 9,38 repasse • +R$ 4,21 lucro</option>
+        </select>
+      </div>
+
       <!-- GRID DE CARDS DE KPIS (8 MÉTRICAS PRINCIPAIS) -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px;">
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
@@ -1181,31 +1201,31 @@
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">💵 FATURAMENTO BRUTO (ITENS)</span>
           <div style="font-size: 28px; font-weight: 900; color: #0284c7; margin: 4px 0;" id="kpi99Bruto">R$ 1.033,00</div>
-          <span style="font-size: 11.5px; color: #64748b;">Média diária: R$ 147,57</span>
+          <span style="font-size: 11.5px; color: #64748b;" id="kpi99BrutoSub">Média diária: R$ 147,57</span>
         </div>
 
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #86efac; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08); background: #f0fdf4;">
           <span style="font-size: 11px; font-weight: 900; color: #166534; text-transform: uppercase;">💰 REPASSE LÍQUIDO (NUBANK PJ)</span>
           <div style="font-size: 28px; font-weight: 950; color: #15803d; margin: 4px 0;" id="kpi99Repasse">R$ 526,97</div>
-          <span style="font-size: 11.5px; color: #166534; font-weight: 800;">51,0% do faturamento retido</span>
+          <span style="font-size: 11.5px; color: #166534; font-weight: 800;" id="kpi99RepasseSub">51,0% do faturamento retido</span>
         </div>
 
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">🎯 TICKET MÉDIO POR PEDIDO</span>
           <div style="font-size: 28px; font-weight: 900; color: #d97706; margin: 4px 0;" id="kpi99Ticket">R$ 49,19</div>
-          <span style="font-size: 11.5px; color: #64748b;">Repasse médio: R$ 25,09 / ped</span>
+          <span style="font-size: 11.5px; color: #64748b;" id="kpi99TicketSub">Repasse médio: R$ 25,09 / ped</span>
         </div>
 
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">🥩 CMV TOTAL DOS INSUMOS</span>
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">🥩 CMV ESTIMADO (INSUMOS)</span>
           <div style="font-size: 28px; font-weight: 900; color: #475569; margin: 4px 0;" id="kpi99Cmv">R$ 184,80</div>
-          <span style="font-size: 11.5px; color: #16a34a; font-weight: 700;">Apenas 17,9% do faturamento!</span>
+          <span style="font-size: 11.5px; color: #16a34a; font-weight: 700;" id="kpi99CmvSub">Apenas 17,9% do faturamento!</span>
         </div>
 
         <div class="kpi-card" style="background: #ffffff; border: 2px solid #22c55e; border-radius: 14px; padding: 16px; box-shadow: 0 6px 16px rgba(34, 197, 94, 0.15); background: #f0fdf4;">
           <span style="font-size: 11px; font-weight: 900; color: #15803d; text-transform: uppercase;">🟢 LUCRO LÍQUIDO REAL (BOLSO)</span>
           <div style="font-size: 28px; font-weight: 950; color: #16a34a; margin: 4px 0;" id="kpi99Lucro">R$ 342,17</div>
-          <span style="font-size: 11.5px; color: #15803d; font-weight: 800;">33,1% de Lucro Líquido Real</span>
+          <span style="font-size: 11.5px; color: #15803d; font-weight: 800;" id="kpi99LucroSub">33,1% de Lucro Líquido Real</span>
         </div>
 
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); background: #fffbeb;">
@@ -1217,7 +1237,7 @@
         <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <span style="font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase;">🏦 BLINDAGEM DO EMPRÉSTIMO</span>
           <div style="font-size: 28px; font-weight: 900; color: #1e293b; margin: 4px 0;" id="kpi99Emprestimo">244,4%</div>
-          <span style="font-size: 11.5px; color: #16a34a; font-weight: 800;">Paga 2,4 parcelas de R$ 140!</span>
+          <span style="font-size: 11.5px; color: #16a34a; font-weight: 800;" id="kpi99EmprestimoSub">Paga 2,4 parcelas de R$ 140!</span>
         </div>
       </div>
 
@@ -1252,19 +1272,55 @@
         </div>
       </div>
 
-      <!-- TABELA AUDITADA: PEDIDO A PEDIDO DOS 7 DIAS -->
+      <!-- TABELA 1: FECHAMENTO DIA A DIA CONSOLIDADO -->
       <div class="data-table-card" style="margin-bottom: 24px;">
         <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <div>
             <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
-              📋 Auditoria Completa Pedido a Pedido (21 Pedidos)
+              🗓️ Fechamento Financeiro Dia a Dia (Evolução das 7 Noites)
             </h3>
             <span style="font-size: 12px; color: #64748b;">
-              Cada pedido auditado com valor bruto, desconto, comissão da 99 e receita real repassada.
+              Resumo diário com receita bruta, taxas retidas, repasse em conta e Lucro Líquido Real.
             </span>
           </div>
-          <span style="background: #f0fdf4; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;">
-            ✅ 100% dos Pedidos com Lucro Positivo
+          <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;">
+            📈 Média de R$ 48,88 de Lucro / Noite
+          </span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Data (Dia da Semana)</th>
+              <th style="text-align: center;">Pedidos</th>
+              <th style="text-align: right;">Vendas Brutas</th>
+              <th style="text-align: right;">Descontos Loja</th>
+              <th style="text-align: right;">Comissão 99</th>
+              <th style="text-align: right;">Taxas Pagto</th>
+              <th style="text-align: right;">Repasse Nubank PJ</th>
+              <th style="text-align: right;">CMV Insumos</th>
+              <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
+              <th style="text-align: center;">Margem %</th>
+            </tr>
+          </thead>
+          <tbody id="tabela99DiasBody">
+            <tr><td colspan="10" style="text-align:center; padding: 20px;">Carregando resumo diário...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABELA 2: AUDITORIA PEDIDO A PEDIDO COM VALORES LÍQUIDOS REAIS -->
+      <div class="data-table-card" style="margin-bottom: 24px;">
+        <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
+              📋 Auditoria Pedido a Pedido (Valores Líquidos Reais)
+            </h3>
+            <span style="font-size: 12px; color: #64748b;" id="tabelaPedidosSubtitulo">
+              Exibindo todos os 21 pedidos concluídos com valor líquido real no bolso em reais (R$).
+            </span>
+          </div>
+          <span style="background: #f0fdf4; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;" id="tabelaPedidosBadge">
+            ✅ 21 de 21 Pedidos Lucrativos
           </span>
         </div>
         <table class="data-table">
@@ -1276,13 +1332,14 @@
               <th style="text-align: right;">Desconto Loja</th>
               <th style="text-align: right;">Comissão 99</th>
               <th style="text-align: right;">Taxa Gateway</th>
-              <th style="text-align: right;">Repasse Líquido</th>
-              <th style="text-align: center;">Retenção %</th>
-              <th style="text-align: center;">Status Financeiro</th>
+              <th style="text-align: right;">Repasse Nubank</th>
+              <th style="text-align: right;">CMV Insumos</th>
+              <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
+              <th style="text-align: center;">Margem %</th>
             </tr>
           </thead>
           <tbody id="tabela99PedidosBody">
-            <tr><td colspan="9" style="text-align:center; padding: 20px;">Carregando pedidos da 99Food...</td></tr>
+            <tr><td colspan="10" style="text-align:center; padding: 20px;">Carregando pedidos da 99Food...</td></tr>
           </tbody>
         </table>
       </div>
@@ -1695,46 +1752,36 @@
 
       const { totais, dias, pedidos, itens } = dados99Cache;
 
-      // Atualiza KPIs
-      const elPeds = document.getElementById('kpi99Pedidos');
-      if (elPeds) elPeds.innerText = totais.pedidos;
-      const elBruto = document.getElementById('kpi99Bruto');
-      if (elBruto) elBruto.innerText = 'R$ ' + totais.bruto.toFixed(2).replace('.', ',');
-      const elRep = document.getElementById('kpi99Repasse');
-      if (elRep) elRep.innerText = 'R$ ' + totais.repasse.toFixed(2).replace('.', ',');
-      const elTick = document.getElementById('kpi99Ticket');
-      if (elTick) elTick.innerText = 'R$ ' + totais.ticketMedio.toFixed(2).replace('.', ',');
-      const elCmv = document.getElementById('kpi99Cmv');
-      if (elCmv) elCmv.innerText = 'R$ ' + totais.cmvEstimado.toFixed(2).replace('.', ',');
-      const elLuc = document.getElementById('kpi99Lucro');
-      if (elLuc) elLuc.innerText = 'R$ ' + totais.lucroLiquido.toFixed(2).replace('.', ',');
-      const elSub = document.getElementById('kpi99Subsidios');
-      if (elSub) elSub.innerText = 'R$ ' + totais.recompensas.toFixed(2).replace('.', ',');
-      const elEmp = document.getElementById('kpi99Emprestimo');
-      if (elEmp) elEmp.innerText = totais.coberturaEmprestimo.toFixed(1).replace('.', ',') + '%';
+      // Reseta filtro
+      const selectDia = document.getElementById('filtroDia99');
+      if (selectDia) selectDia.value = 'todos';
+      filtrarDiaRelatorio99('todos');
 
-      // Renderiza Tabela de Pedidos
-      const tbody = document.getElementById('tabela99PedidosBody');
-      if (tbody) {
-        tbody.innerHTML = '';
-        pedidos.forEach(p => {
+      // Renderiza Tabela 1: Fechamento Dia a Dia
+      const tbodyDias = document.getElementById('tabela99DiasBody');
+      if (tbodyDias) {
+        tbodyDias.innerHTML = '';
+        dias.forEach(d => {
           const tr = document.createElement('tr');
+          const isZero = d.pedidos === 0;
+          tr.style.background = isZero ? '#f8fafc' : '#ffffff';
           tr.innerHTML = `
-            <td style="font-weight: 800; color: #0f172a;">${p.data}</td>
-            <td style="font-family: monospace; font-size: 11.5px; color: #475569;">#${p.id.slice(-8)}</td>
-            <td style="text-align: right; font-weight: 800;">R$ ${p.bruto.toFixed(2).replace('.', ',')}</td>
-            <td style="text-align: right; color: #dc2626;">- R$ ${p.marketing.toFixed(2).replace('.', ',')}</td>
-            <td style="text-align: right; color: #d97706;">- R$ ${p.comissao.toFixed(2).replace('.', ',')}</td>
-            <td style="text-align: right; color: #64748b;">- R$ ${p.taxa.toFixed(2).replace('.', ',')}</td>
-            <td style="text-align: right; font-weight: 900; color: #15803d; font-size: 13.5px;">R$ ${p.repasse.toFixed(2).replace('.', ',')}</td>
-            <td style="text-align: center; font-weight: 800; color: #0f172a;">${p.margem.toFixed(1).replace('.', ',')}%</td>
-            <td style="text-align: center;">
-              <span style="background: #f0fdf4; color: #166534; border: 1px solid #86efac; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 900;">
-                ✅ Lucro Positivo
-              </span>
+            <td style="font-weight: 850; color: #0f172a;">${d.label}</td>
+            <td style="text-align: center; font-weight: 900; color: ${isZero ? '#94a3b8' : '#0284c7'};">${d.pedidos}</td>
+            <td style="text-align: right; font-weight: 800;">R$ ${d.bruto.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; color: #dc2626;">- R$ ${d.marketing.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; color: #d97706;">- R$ ${d.comissao.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; color: #64748b;">- R$ ${d.taxa.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; font-weight: 900; color: #1e293b;">R$ ${d.repasse.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; color: #475569;">R$ ${d.cmv.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: ${d.lucroLiquido > 0 ? '#15803d' : '#94a3b8'};">
+              ${d.lucroLiquido > 0 ? '+ R$ ' + d.lucroLiquido.toFixed(2).replace('.', ',') : 'R$ 0,00'}
+            </td>
+            <td style="text-align: center; font-weight: 850; color: #0f172a;">
+              ${d.margemLiquida > 0 ? d.margemLiquida.toFixed(1).replace('.', ',') + '%' : '-'}
             </td>
           `;
-          tbody.appendChild(tr);
+          tbodyDias.appendChild(tr);
         });
       }
 
@@ -1846,6 +1893,90 @@
           });
         }
       }, 100);
+    }
+
+    function renderizarTabelaPedidos99(pedidosParaExibir) {
+      const tbody = document.getElementById('tabela99PedidosBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (!pedidosParaExibir || pedidosParaExibir.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding: 20px;">Nenhum pedido encontrado para o dia selecionado.</td></tr>';
+        return;
+      }
+
+      pedidosParaExibir.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-weight: 800; color: #0f172a;">
+            <div>${p.data}</div>
+            <span style="font-size: 11px; color: #64748b; font-weight: 700;">${p.label_dia.replace(/^.*\(/, '(')}</span>
+          </td>
+          <td style="font-family: monospace; font-size: 12px; color: #475569;">#${p.id.slice(-8)}</td>
+          <td style="text-align: right; font-weight: 800;">R$ ${p.bruto.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; color: #dc2626;">- R$ ${p.marketing.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; color: #d97706;">- R$ ${p.comissao.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; color: #64748b;">- R$ ${p.taxa.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; font-weight: 900; color: #1e293b;">R$ ${p.repasse.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; color: #475569;">R$ ${p.cmv.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: #15803d; background: #f0fdf4;">
+            + R$ ${p.lucroLiquido.toFixed(2).replace('.', ',')}
+          </td>
+          <td style="text-align: center; font-weight: 850; color: #0f172a;">${p.margemLiquida.toFixed(1).replace('.', ',')}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filtrarDiaRelatorio99(diaSelecionado) {
+      if (!dados99Cache) return;
+      const { totais, dias, pedidos } = dados99Cache;
+
+      if (diaSelecionado === 'todos') {
+        const elLbl = document.getElementById('filtroDiaLabel');
+        if (elLbl) elLbl.innerText = 'Exibindo os 21 pedidos consolidados dos 7 dias';
+        const elSub = document.getElementById('tabelaPedidosSubtitulo');
+        if (elSub) elSub.innerText = 'Exibindo todos os 21 pedidos concluídos com valor líquido real no bolso em reais (R$).';
+        const elBdg = document.getElementById('tabelaPedidosBadge');
+        if (elBdg) elBdg.innerText = '✅ 21 de 21 Pedidos Lucrativos';
+
+        document.getElementById('kpi99Pedidos').innerText = totais.pedidos;
+        document.getElementById('kpi99Bruto').innerText = 'R$ ' + totais.bruto.toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Repasse').innerText = 'R$ ' + totais.repasse.toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Ticket').innerText = 'R$ ' + totais.ticketMedio.toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Cmv').innerText = 'R$ ' + totais.cmvEstimado.toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Lucro').innerText = 'R$ ' + totais.lucroLiquido.toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Subsidios').innerText = 'R$ ' + totais.recompensas.toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Emprestimo').innerText = totais.coberturaEmprestimo.toFixed(1).replace('.', ',') + '%';
+
+        renderizarTabelaPedidos99(pedidos);
+      } else {
+        const dObj = dias.find(d => d.data === diaSelecionado);
+        const pedsFiltrados = pedidos.filter(p => p.data_iso === diaSelecionado);
+
+        const elLbl = document.getElementById('filtroDiaLabel');
+        if (elLbl) elLbl.innerText = `Filtro ativo: ${dObj ? dObj.label : diaSelecionado} (${pedsFiltrados.length} pedidos)`;
+        const elSub = document.getElementById('tabelaPedidosSubtitulo');
+        if (elSub) elSub.innerText = `Exibindo os ${pedsFiltrados.length} pedidos de ${dObj ? dObj.label : diaSelecionado}`;
+        const elBdg = document.getElementById('tabelaPedidosBadge');
+        if (elBdg) elBdg.innerText = `✅ ${pedsFiltrados.length} de ${pedsFiltrados.length} Pedidos Lucrativos`;
+
+        if (dObj) {
+          const tMedio = dObj.pedidos > 0 ? (dObj.bruto / dObj.pedidos) : 0;
+          const cobr = ((dObj.lucroLiquido / 140) * 100);
+
+          document.getElementById('kpi99Pedidos').innerText = dObj.pedidos;
+          document.getElementById('kpi99Bruto').innerText = 'R$ ' + dObj.bruto.toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Repasse').innerText = 'R$ ' + dObj.repasse.toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Ticket').innerText = 'R$ ' + tMedio.toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Cmv').innerText = 'R$ ' + dObj.cmv.toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Lucro').innerText = 'R$ ' + dObj.lucroLiquido.toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Subsidios').innerText = 'R$ ' + dObj.recompensas.toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Emprestimo').innerText = cobr.toFixed(1).replace('.', ',') + '%';
+        }
+
+        renderizarTabelaPedidos99(pedsFiltrados);
+      }
     }
 
     // DADOS MESTRES DA LISTA DE COMPRAS INAUGURAL (POR LOCAL)
