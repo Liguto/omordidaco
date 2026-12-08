@@ -790,17 +790,20 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <!-- CONTROLE DE STATUS OPERACIONAL DA LOJA (ABERTA / PAUSADA / FECHADA) -->
-      <div id="controlStatusLoja" style="display: flex; align-items: center; background: #0f172a; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 2px; gap: 2px;">
-        <button type="button" id="btnStatusAberta" onclick="definirStatusLoja('aberta')" title="Loja Aberta: Recebendo pedidos normalmente" style="background: #16a34a; color: #ffffff; border: none; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
-          <span>🟢</span> <span>Aberta</span>
-        </button>
-        <button type="button" id="btnStatusPausada" onclick="definirStatusLoja('pausada')" title="Pausar Loja: Cozinha em alta demanda (interrompe novos pedidos temporariamente)" style="background: transparent; color: #94a3b8; border: none; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
-          <span>🟡</span> <span>Pausar</span>
-        </button>
-        <button type="button" id="btnStatusFechada" onclick="definirStatusLoja('fechada')" title="Fechar Loja: Fora do horário de atendimento" style="background: transparent; color: #94a3b8; border: none; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
-          <span>🔴</span> <span>Fechar</span>
-        </button>
+      <!-- CONTROLE DE STATUS OPERACIONAL EXCLUSIVO DO SITE OFICIAL -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="font-size: 11px; font-weight: 850; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Site:</span>
+        <div id="controlStatusLoja" style="display: flex; align-items: center; background: #0f172a; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 2px; gap: 2px;" title="Status de funcionamento do Site Oficial (omordidaco.com.br). Não afeta o iFood nem a 99Food!">
+          <button type="button" id="btnStatusAberta" onclick="definirStatusLoja('aberta')" title="Site Aberto: Aceitando pedidos no site normalmente (Não afeta iFood/99)" style="background: #16a34a; color: #ffffff; border: none; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
+            <span>🟢</span> <span>Aberto</span>
+          </button>
+          <button type="button" id="btnStatusPausada" onclick="definirStatusLoja('pausada')" title="Pausar Site: Suspende pedidos no site temporariamente (Não afeta iFood/99)" style="background: transparent; color: #94a3b8; border: none; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
+            <span>🟡</span> <span>Pausar</span>
+          </button>
+          <button type="button" id="btnStatusFechada" onclick="definirStatusLoja('fechada')" title="Fechar Site: Bloqueia checkout do site fora do horário (Não afeta iFood/99)" style="background: transparent; color: #94a3b8; border: none; padding: 5px 12px; border-radius: 18px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
+            <span>🔴</span> <span>Fechar</span>
+          </button>
+        </div>
       </div>
 
       <!-- BOTÃO TOGGLE: MODO DEGUSTAÇÃO FAMÍLIA -->
