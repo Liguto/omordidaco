@@ -1873,6 +1873,33 @@
       return '';
     }
 
+    // Extrai adicionais e retiradas específicos de um número de dog a partir das observações (iFood/99)
+    function extrairCustomizacoesPorDog(obsStr, num) {
+      if (!obsStr || typeof obsStr !== 'string') return { retiradas: [], adicionais: [], outros: [] };
+      const ret = [];
+      const adic = [];
+      const outros = [];
+
+      const partes = obsStr.split(/\s*\|\s*|\s*,\s*/).map(s => s.trim()).filter(Boolean);
+      const regexNum = new RegExp('\\b' + num + 'º\\s*dog', 'i');
+
+      partes.forEach(p => {
+        if (regexNum.test(p)) {
+          const pLimpo = p.replace(/\[\d+º\s*dog[^\]]*\]/i, '').replace(/^[❌➕\+\s]+/, '').trim();
+          const pUpper = p.toUpperCase();
+          if (pUpper.includes('SEM ') || pUpper.includes('RETIRAR') || p.includes('❌')) {
+            ret.push(pLimpo.startsWith('Sem ') ? pLimpo : 'Sem ' + pLimpo);
+          } else if (pUpper.includes('ADICION') || p.includes('➕') || p.includes('+')) {
+            adic.push(pLimpo.startsWith('+ ') ? pLimpo : '+ ' + pLimpo);
+          } else {
+            outros.push(pLimpo);
+          }
+        }
+      });
+
+      return { retiradas: ret, adicionais: adic, outros };
+    }
+
     // Decomposição inteligente dos dogs de combo e itens individuais
     function decomporFormatoItem(formatoStr, nomeCombo = '') {
       if (!formatoStr || typeof formatoStr !== 'string') return [];
@@ -3065,87 +3092,116 @@
           }
 
           if (isMultiplosDogs) {
-            dogs.forEach(d => {
-              const temRet = d.retiradas && d.retiradas.length > 0;
-              const temAdic = d.adicionais && d.adicionais.length > 0;
-              const temAlteracao = temRet || temAdic || d.isPrato;
+            let comboDogsHtml = '';
+            dogs.forEach((d, idx) => {
+              // Extrai customizações que possam ter vindo em observações gerais com prefixo de dog
+              const extraObs = extrairCustomizacoesPorDog(i.observacoes, idx + 1);
+              const retList = [...(d.retiradas || []), ...extraObs.retiradas];
+              const adicList = [...(d.adicionais || []), ...extraObs.adicionais];
+              const obsList = [...(d.outros || []), ...extraObs.outros];
 
-              if (!temAlteracao) {
-                // Lanche 100% padrão no pão: vem totalmente CLEAN!
-                formatoTicketHtml += `
-                  <div style="margin-left: 1mm; margin-top: 1.5mm; border-left: 2px solid #555; padding-left: 2mm; font-size: 10.5pt; font-weight: 900; color: #000000;">
-                    👉 ${d.nomeDog}: 🥖 No Pão (Padrão da Casa)
-                  </div>
-                `;
-              } else {
-                const tagFmt = d.isPrato 
-                  ? `<div style="border: 2.5px solid #000000; font-size: 11pt; font-weight: 950; text-align: center; padding: 2px 4px; margin: 2px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`
-                  : `<div style="font-size: 10pt; font-weight: 900; margin: 1px 0; color: #222222;">🥖 No Pão Bambini (18cm)</div>`;
-                
-                let retHtml = '';
-                if (temRet) {
-                  const retLimpo = [];
-                  d.retiradas.forEach(r => retLimpo.push(...sanitizarListaRetiradas(r)));
-                  retHtml = `
-                    <div style="border: 3px solid #000000; padding: 3px 6px; font-size: 12pt; font-weight: 950; margin: 3px 0; line-height: 1.35; color: #000000;">
-                      🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
-                      ${retLimpo.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
-                    </div>
-                  `;
-                }
+              let nomeLanche = d.nomeDog.replace(/^\d+º\s*dog\s*\(/i, '').replace(/\)$/, '').trim().toUpperCase();
+              if (!nomeLanche || nomeLanche === '1º DOG' || nomeLanche === '2º DOG' || nomeLanche === '3º DOG') {
+                nomeLanche = d.nomeDog.toUpperCase();
+              }
 
-                let adicHtml = '';
-                if (temAdic) {
-                  const adicLimpo = [];
-                  d.adicionais.forEach(a => adicLimpo.push(...sanitizarListaAdicionais(a)));
-                  adicHtml = `
-                    <div style="border: 2px dashed #000000; padding: 3px 6px; font-size: 11.5pt; font-weight: 950; margin: 3px 0; line-height: 1.3; color: #000000;">
-                      ➕ [ ADICIONAR ] ➕<br>
-                      ${adicLimpo.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
-                    </div>
-                  `;
-                }
+              const formatoStr = d.isPrato 
+                ? `<div style="font-size: 11pt; font-weight: 950; color: #000; background: #eee; border: 1.5px solid #000; padding: 2px 4px; margin: 2px 0; text-align: center;">🍲 FORMATO: NO PRATO (Marmita c/ Talheres)</div>`
+                : `<div style="font-size: 10pt; font-weight: bold; color: #333; margin: 1px 0;">🥖 Formato: No Pão Bambini (18cm)</div>`;
 
-                formatoTicketHtml += `
-                  <div style="margin-left: 1mm; margin-top: 2.5mm; border-left: 2.5px solid #000; padding-left: 2mm;">
-                    <div style="font-weight: 950; font-size: 11pt; text-transform: uppercase; color: #000000;">👉 ${d.nomeDog}</div>
-                    ${tagFmt}
-                    ${retHtml}
-                    ${adicHtml}
+              let adicHtml = '';
+              if (adicList.length > 0) {
+                const adicSanit = [];
+                adicList.forEach(a => adicSanit.push(...sanitizarListaAdicionais(a)));
+                adicHtml = `
+                  <div style="font-size: 11pt; font-weight: 950; color: #000; margin: 2px 0; padding-left: 2mm; border-left: 2.5px solid #000;">
+                    ➕ ADICIONAIS:<br>
+                    ${adicSanit.map(a => `   + ${a.toUpperCase()}`).join('<br>')}
                   </div>
                 `;
               }
+
+              let retHtml = '';
+              if (retList.length > 0) {
+                const retSanit = [];
+                retList.forEach(r => retSanit.push(...sanitizarListaRetiradas(r)));
+                retHtml = `
+                  <div style="font-size: 12pt; font-weight: 950; color: #000; margin: 3px 0; border: 2.5px solid #000; padding: 3px 5px; line-height: 1.3;">
+                    🚨 RETIRAR:<br>
+                    ${retSanit.map(r => `   ❌ ${r.toUpperCase()}`).join('<br>')}
+                  </div>
+                `;
+              }
+
+              let obsHtml = '';
+              if (obsList.length > 0) {
+                obsHtml = `
+                  <div style="font-size: 10pt; font-weight: 900; font-style: italic; color: #000; margin: 2px 0;">
+                    📝 Obs: ${obsList.join(' | ')}
+                  </div>
+                `;
+              }
+
+              const divisor = (idx < dogs.length - 1)
+                ? `<div style="border-bottom: 1.5px dashed #000; margin: 6px 0;"></div>`
+                : '';
+
+              comboDogsHtml += `
+                <div style="margin: 4px 0 2px 0;">
+                  <div style="font-size: 11.5pt; font-weight: 950; text-transform: uppercase; color: #000000; letter-spacing: -0.2px;">
+                    👉 ${idx + 1}º DOG: ${nomeLanche}
+                  </div>
+                  ${formatoStr}
+                  ${adicHtml}
+                  ${retHtml}
+                  ${obsHtml}
+                  ${divisor}
+                </div>
+              `;
             });
+
+            formatoTicketHtml = comboDogsHtml;
           } else {
             const isPrato = /prato|marmita/i.test(i.formato || '');
-            const temAlteracao = retiradasObs.length > 0 || adicionaisObs.length > 0 || isPrato;
+            const formatoStr = isPrato
+              ? `<div style="font-size: 11pt; font-weight: 950; color: #000; background: #eee; border: 1.5px solid #000; padding: 2px 4px; margin: 2px 0; text-align: center;">🍲 FORMATO: NO PRATO (Marmita c/ Talheres)</div>`
+              : `<div style="font-size: 10pt; font-weight: bold; color: #333; margin: 1px 0;">🥖 Formato: No Pão Bambini (18cm)</div>`;
 
-            if (isPrato) {
-              formatoTicketHtml = `<div style="border: 2.5px solid #000000; font-size: 11pt; font-weight: 950; text-align: center; padding: 2px 4px; margin: 2px 0; color: #000000;">🍲 >>> [ NO PRATO - MARMITA C/ TALHERES ] <<<</div>`;
-            } else if (!temAlteracao) {
-              // Lanche individual 100% padrão da casa: NÃO renderiza caixas, vem totalmente limpo!
-              formatoTicketHtml = `<div style="font-size: 9.5pt; font-weight: bold; color: #444444; margin: 1px 0 2px 2mm;">🥖 No Pão Bambini (Padrão)</div>`;
-            } else {
-              formatoTicketHtml = `<div style="font-size: 10pt; font-weight: 900; margin: 1px 0; color: #222222;">🥖 No Pão Bambini (18cm)</div>`;
+            let adicHtml = '';
+            if (adicionaisObs.length > 0) {
+              adicHtml = `
+                <div style="font-size: 11pt; font-weight: 950; color: #000; margin: 2px 0; padding-left: 2mm; border-left: 2.5px solid #000;">
+                  ➕ ADICIONAIS:<br>
+                  ${adicionaisObs.map(a => `   + ${a.toUpperCase()}`).join('<br>')}
+                </div>
+              `;
             }
-          }
 
-          let retiradasTicketHtml = '';
-          if (retiradasObs.length > 0 && !isMultiplosDogs) {
-            retiradasTicketHtml = `
-              <div style="border: 3.5px solid #000000; padding: 4px 6px; font-size: 12.5pt; font-weight: 950; margin: 4px 0; line-height: 1.35; color: #000000;">
-                🚨 [ ATENÇÃO RETIRAR ] 🚨<br>
-                ${retiradasObs.map(r => `❌ ${r.toUpperCase()}`).join('<br>')}
-              </div>
-            `;
-          }
+            let retHtml = '';
+            if (retiradasObs.length > 0) {
+              retHtml = `
+                <div style="font-size: 12pt; font-weight: 950; color: #000; margin: 3px 0; border: 2.5px solid #000; padding: 3px 5px; line-height: 1.3;">
+                  🚨 RETIRAR:<br>
+                  ${retiradasObs.map(r => `   ❌ ${r.toUpperCase()}`).join('<br>')}
+                </div>
+              `;
+            }
 
-          let adicionaisTicketHtml = '';
-          if (adicionaisObs.length > 0 && !isMultiplosDogs) {
-            adicionaisTicketHtml = `
-              <div style="border: 2.5px dashed #000000; padding: 4px 6px; font-size: 11.5pt; font-weight: 950; margin: 4px 0; line-height: 1.3; color: #000000;">
-                ➕ [ ADICIONAIS EXTRAS ] ➕<br>
-                ${adicionaisObs.map(a => `+ ${a.toUpperCase()}`).join('<br>')}
+            let obsHtml = '';
+            if (outrosObs.length > 0) {
+              obsHtml = `
+                <div style="font-size: 10pt; font-weight: 900; font-style: italic; color: #000; margin: 2px 0;">
+                  📝 Obs: ${outrosObs.join(' | ')}
+                </div>
+              `;
+            }
+
+            formatoTicketHtml = `
+              <div style="margin: 2px 0;">
+                ${formatoStr}
+                ${adicHtml}
+                ${retHtml}
+                ${obsHtml}
               </div>
             `;
           }
@@ -3153,7 +3209,7 @@
           let molhosTicketHtml = '';
           if (molhosObs.length > 0) {
             molhosTicketHtml = `
-              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2.5px solid #000; padding-left: 3px;">
                 🌿 MOLHOS: ${molhosObs.join(' | ')}
               </div>
             `;
@@ -3162,7 +3218,7 @@
           let bebidasTicketHtml = '';
           if (bebidasObs.length > 0) {
             bebidasTicketHtml = `
-              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2.5px solid #000; padding-left: 3px;">
                 🥤 BEBIDA: ${bebidasObs.join(' | ')}
               </div>
             `;
@@ -3171,32 +3227,20 @@
           let sobremesasTicketHtml = '';
           if (sobremesasObs.length > 0) {
             sobremesasTicketHtml = `
-              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2px solid #000; padding-left: 3px;">
+              <div style="font-size: 10.5pt; font-weight: 900; margin: 3px 0; border-left: 2.5px solid #000; padding-left: 3px;">
                 🍰 SOBREMESA: ${sobremesasObs.join(' | ')}
               </div>
             `;
           }
 
-          let outrosTicketHtml = '';
-          if (outrosObs.length > 0) {
-            outrosTicketHtml = `
-              <div style="font-size: 10pt; font-weight: 900; font-style: italic; border-left: 3px solid #000; padding-left: 4px; margin: 3px 0;">
-                Obs: ${outrosObs.join(' | ')}
-              </div>
-            `;
-          }
-
           itensCozinhaHtml += `
-            <div class="ticket-item" style="border-bottom: 1.5px dashed #000000; padding-bottom: 5px; margin-bottom: 6px;">
-              <div style="font-size: 13pt; font-weight: 950; text-transform: uppercase; line-height: 1.25;">• ${qtd}x ${nomeLimpo}</div>
+            <div class="ticket-item" style="border-bottom: 2px solid #000000; padding-bottom: 6px; margin-bottom: 8px;">
+              <div style="font-size: 13pt; font-weight: 950; text-transform: uppercase; line-height: 1.25; margin-bottom: 3px;">• ${qtd}x ${nomeLimpo}</div>
               ${bannerLancheCombo}
               ${formatoTicketHtml}
-              ${retiradasTicketHtml}
-              ${adicionaisTicketHtml}
               ${molhosTicketHtml}
               ${bebidasTicketHtml}
               ${sobremesasTicketHtml}
-              ${outrosTicketHtml}
             </div>
           `;
         });
