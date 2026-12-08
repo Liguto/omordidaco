@@ -120,7 +120,8 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'mod_versao_guarana_zero', item_name: '⚪ Zero Açúcar / Diet', price: 0, status: 1, is_sold_separately: false },
 
     // Bebidas Garrafa do Combo Família
-    { app_item_id: 'mod_guarana_1500ml', item_name: '🟢 1x Guaraná Antarctica 1,5L (Normal ou Diet)', price: 0, status: 1, is_sold_separately: false },
+    { app_item_id: 'mod_guarana_normal_1500ml', item_name: '🟢 1x Guaraná Antarctica 1,5L Normal (Incluso)', price: 0, status: 1, is_sold_separately: false },
+    { app_item_id: 'mod_guarana_zero_1500ml', item_name: '⚪ 1x Guaraná Antarctica 1,5L Zero/Diet (Incluso)', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_coca_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Original', price: 300, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_coca_zero_2500ml', item_name: '🔴 Upgrade: 1x Coca-Cola 2,5L Zero', price: 300, status: 1, is_sold_separately: false },
 
@@ -639,7 +640,8 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 1,
       buy_mode: 0,
       app_mg_items: [
-        { app_item_id: 'mod_guarana_1500ml', price: 0 },
+        { app_item_id: 'mod_guarana_normal_1500ml', price: 0 },
+        { app_item_id: 'mod_guarana_zero_1500ml', price: 0 },
         { app_item_id: 'mod_coca_2500ml', price: 300 },
         { app_item_id: 'mod_coca_zero_2500ml', price: 300 }
       ]
