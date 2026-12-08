@@ -3292,17 +3292,91 @@
           const nomeLimpo = i.nome ? i.nome.replace(/^\d+x\s*/i, '') : 'Item';
           const subtotalItem = Number(i.preco || 0).toFixed(2).replace('.', ',');
 
-          const isPrato = /prato|marmita/i.test(i.formato || '');
-          const formatoExibir = isPrato ? '• Formato: No Prato (Marmita c/ Talheres)' : (i.formato && !/tradicional|pão|pao/i.test(i.formato) ? `• ${i.formato.replace(/\s*•\s*/g, '<br>• ')}` : '');
+          const dogs = decomporFormatoItem(i.formato, nomeLimpo);
+          const isMultiplosDogs = dogs.length > 1 || (dogs.length === 1 && /1º|2º|3º|^\d+º/i.test(dogs[0].nomeDog));
+
+          let detalheItensHtml = '';
+
+          if (isMultiplosDogs) {
+            let comboItensList = '';
+            dogs.forEach((d, idx) => {
+              const extraObs = extrairCustomizacoesPorDog(i.observacoes, idx + 1);
+              const retList = [...(d.retiradas || []), ...extraObs.retiradas];
+              const adicList = [...(d.adicionais || []), ...extraObs.adicionais];
+              const obsList = [...(d.outros || []), ...extraObs.outros];
+
+              let nomeLanche = d.nomeDog.replace(/^\d+º\s*dog\s*\(/i, '').replace(/\)$/, '').trim();
+              if (!nomeLanche || nomeLanche === '1º Dog' || nomeLanche === '2º Dog' || nomeLanche === '3º Dog') {
+                nomeLanche = d.nomeDog;
+              }
+
+              const fmtTexto = d.isPrato ? 'No Prato (Marmita térmica c/ Talheres)' : 'No Pão Bambini (18cm)';
+
+              comboItensList += `
+                <div style="margin-left: 2mm; margin-top: 2px; font-size: 9pt; color: #111;">
+                  <strong style="color: #000;">👉 ${idx + 1}º Dog (${nomeLanche}):</strong> ${fmtTexto}
+                  ${adicList.length > 0 ? `<div style="margin-left: 3mm; font-weight: bold; color: #000;">• Adicionais: ${adicList.join(', ')}</div>` : ''}
+                  ${retList.length > 0 ? `<div style="margin-left: 3mm; font-weight: bold; color: #000;">• Retiradas: ${retList.join(', ')}</div>` : ''}
+                  ${obsList.length > 0 ? `<div style="margin-left: 3mm; font-style: italic; color: #333;">• Obs: ${obsList.join(' | ')}</div>` : ''}
+                </div>
+              `;
+            });
+            detalheItensHtml = comboItensList;
+          } else {
+            const isPrato = /prato|marmita/i.test(i.formato || '');
+            const fmtTexto = isPrato ? 'No Prato (Marmita térmica c/ Talheres)' : 'No Pão Bambini (18cm)';
+
+            let retiradasObs = [];
+            let adicionaisObs = [];
+            const textoCompletoObs = [i.observacoes, i.formato].filter(Boolean).join(' | ');
+            if (textoCompletoObs) {
+              const partesObs = textoCompletoObs.split(/\s*\|\s*|\s*\+\s*/).map(s => s.trim()).filter(Boolean);
+              partesObs.forEach(o => {
+                const oUpper = o.toUpperCase();
+                if (oUpper.includes('SEM ') || oUpper.includes('RETIRAR') || oUpper.includes('❌')) {
+                  retiradasObs.push(...sanitizarListaRetiradas(o));
+                } else if (oUpper.includes('ADICION') || oUpper.includes('➕') || (oUpper.includes('+') && !oUpper.includes('MOLHO') && !oUpper.includes('MAIONESE')) || oUpper.includes('TURBINAR')) {
+                  adicionaisObs.push(...sanitizarListaAdicionais(o));
+                }
+              });
+            }
+
+            detalheItensHtml = `
+              <div style="margin-left: 2mm; margin-top: 1px; font-size: 9pt; color: #222;">
+                <span>• Formato: ${fmtTexto}</span>
+                ${adicionaisObs.length > 0 ? `<div style="font-weight: bold; color: #000;">• Adicionais: ${adicionaisObs.join(', ')}</div>` : ''}
+                ${retiradasObs.length > 0 ? `<div style="font-weight: bold; color: #000;">• Retiradas: ${retiradasObs.join(', ')}</div>` : ''}
+              </div>
+            `;
+          }
+
+          // Molhos e bebidas daquele item/combo
+          let complementosExtraHtml = '';
+          const textoGeral = [i.observacoes, i.formato].filter(Boolean).join(' | ');
+          const partesGeral = textoGeral.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+          const molhosArr = [];
+          const bebidasArr = [];
+          const sobremesasArr = [];
+
+          partesGeral.forEach(p => {
+            const pu = p.toUpperCase();
+            if (pu.includes('MOLHO') || pu.includes('MAIONESE')) molhosArr.push(p.replace(/^🌿\s*/, ''));
+            else if (pu.includes('BEBIDA') || pu.includes('REFRI') || pu.includes('COCA') || pu.includes('GUARANÁ') || pu.includes('GUARANA') || pu.includes('VALLE')) bebidasArr.push(p.replace(/^🥤\s*/, ''));
+            else if (pu.includes('SOBREMESA') || pu.includes('TORTINHA') || pu.includes('ESCONDIDINHO')) sobremesasArr.push(p.replace(/^🍰\s*/, ''));
+          });
+
+          if (bebidasArr.length > 0) complementosExtraHtml += `<div style="margin-left: 2mm; font-size: 9pt; font-weight: bold;">• Bebida: ${bebidasArr.join(', ')}</div>`;
+          if (sobremesasArr.length > 0) complementosExtraHtml += `<div style="margin-left: 2mm; font-size: 9pt; font-weight: bold;">• Sobremesa: ${sobremesasArr.join(', ')}</div>`;
+          if (molhosArr.length > 0) complementosExtraHtml += `<div style="margin-left: 2mm; font-size: 8.5pt; color: #333;">• Molhos: ${molhosArr.join(' | ')}</div>`;
 
           itensClienteHtml += `
-            <div style="border-bottom: 1px dashed #000000; padding-bottom: 3px; margin-bottom: 4px;">
-              <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 10pt; gap: 4px;">
-                <span style="max-width: 68%; word-break: break-word;">• ${qtd}x ${nomeLimpo}</span>
+            <div style="border-bottom: 1px dashed #000000; padding-bottom: 4px; margin-bottom: 5px;">
+              <div style="display: flex; justify-content: space-between; font-weight: 950; font-size: 10.5pt; gap: 4px;">
+                <span style="max-width: 70%; word-break: break-word;">• ${qtd}x ${nomeLimpo}</span>
                 <span style="white-space: nowrap;">R$ ${subtotalItem}</span>
               </div>
-              ${formatoExibir ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm; font-weight: bold;">${formatoExibir}</div>` : ''}
-              ${i.observacoes ? `<div style="font-size: 8.5pt; color: #000; margin-left: 2mm; font-style: italic;">${i.observacoes.replace(/\s*\|\s*/g, '<br>')}</div>` : ''}
+              ${detalheItensHtml}
+              ${complementosExtraHtml}
             </div>
           `;
         });
@@ -3312,59 +3386,65 @@
           <div class="ticket-center" style="margin-bottom: 3px;">
             <img src="assets/logo_carimbo_termica.jpg" class="ticket-logo" alt="O Mordidaço">
           </div>
-          <div class="ticket-center ticket-large ticket-bold">O MORDIDAÇO</div>
-          <div class="ticket-center" style="font-size: 8.5pt;">Hot-Dogueria Artesanal • Campinas/SP</div>
-          <div class="ticket-divider"></div>
-          <div class="ticket-center" style="font-size: 12pt; font-weight: 950;">RECIBO DO CLIENTE / SACOLA</div>
-          <div class="ticket-center" style="font-size: 11pt; font-weight: 900;">PEDIDO #${p.numero}</div>
-          <div class="ticket-center" style="font-size: 8.5pt;">${p.dataHora}</div>
-          ${p.origem ? `<div class="ticket-center" style="font-size: 9pt; font-weight: bold;">CANAL: ${p.origem.toUpperCase()}</div>` : ''}
+          <div class="ticket-center ticket-large ticket-bold" style="font-size: 14pt; letter-spacing: 0.5px;">O MORDIDAÇO</div>
+          <div class="ticket-center" style="font-size: 8.5pt; font-weight: bold; color: #222;">
+            Hot-Dogueria Artesanal • Campinas/SP<br>
+            CNPJ: 69.985.669/0001-86 • WhatsApp: (19) 99788-1550
+          </div>
+          <div class="ticket-double-divider"></div>
+          <div class="ticket-center" style="font-size: 12pt; font-weight: 950; letter-spacing: 0.3px;">CUPOM DO CLIENTE / SACOLA</div>
+          <div class="ticket-center" style="font-size: 11.5pt; font-weight: 900;">PEDIDO #${p.numero}</div>
+          <div class="ticket-center" style="font-size: 8.5pt;">${p.dataHora} • CANAL: ${(p.origem || 'SITE OFICIAL').toUpperCase()}</div>
           <div class="ticket-divider"></div>
 
-          <div><span class="ticket-bold" style="font-size: 10pt;">CLIENTE:</span> <strong style="font-size: 11pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
-          <div><span class="ticket-bold" style="font-size: 9.5pt;">TEL/ZAP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
-          ${isRetirada ? `
-            <div><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO</div>
-            <div><span class="ticket-bold">LOCAL:</span> O Mordidaço (Jardim Tamoio)</div>
-          ` : `
-            <div><span class="ticket-bold">ENDEREÇO:</span> ${p.entrega ? p.entrega.endereco : 'Balcão'}</div>
-            <div><span class="ticket-bold">BAIRRO:</span> ${p.entrega ? p.entrega.bairro : ''}</div>
-            ${p.entrega && p.entrega.referencia ? `<div><span class="ticket-bold">REF:</span> ${p.entrega.referencia}</div>` : ''}
-          `}
+          <div style="font-size: 9.5pt; line-height: 1.35;">
+            <div><span class="ticket-bold">CLIENTE:</span> <strong style="font-size: 10.5pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
+            <div><span class="ticket-bold">WHATSAPP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
+            ${isRetirada ? `
+              <div style="margin-top: 2px;"><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO (Jardim Tamoio)</div>
+            ` : `
+              <div style="margin-top: 2px;"><span class="ticket-bold">ENDEREÇO:</span> ${p.entrega ? p.entrega.endereco : 'Balcão'}</div>
+              <div><span class="ticket-bold">BAIRRO:</span> ${p.entrega ? p.entrega.bairro : ''}</div>
+              ${p.entrega && p.entrega.referencia ? `<div><span class="ticket-bold">REFERÊNCIA:</span> ${p.entrega.referencia}</div>` : ''}
+            `}
+          </div>
 
           <div class="ticket-double-divider"></div>
-          <div class="ticket-bold" style="font-size: 10.5pt; text-align: center;">RESUMO DO PEDIDO:</div>
+          <div class="ticket-bold" style="font-size: 10.5pt; text-align: center; letter-spacing: 0.5px;">📋 DISCRIMINAÇÃO DOS ITENS:</div>
           <div class="ticket-divider"></div>
 
           ${itensClienteHtml}
 
           <div class="ticket-divider"></div>
           <div style="display: flex; justify-content: space-between; font-size: 9.5pt;">
-            <span>Subtotal:</span>
+            <span>Subtotal dos Produtos:</span>
             <span>R$ ${(Number(p.subtotal) || 0).toFixed(2).replace('.', ',')}</span>
           </div>
           ${p.desconto && p.desconto > 0 ? `
             <div style="display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 900; color: #000000;">
-              <span>Desconto (${p.cupom || '10% OFF'}):</span>
+              <span>Desconto Aplicado (${p.cupom || 'Promocional'}):</span>
               <span>- R$ ${Number(p.desconto).toFixed(2).replace('.', ',')}</span>
             </div>
           ` : ''}
           <div style="display: flex; justify-content: space-between; font-size: 9.5pt;">
-            <span>Taxa Entrega:</span>
-            <span>${(isRetirada) ? 'Grátis (Balcão)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ',')}</span>
+            <span>Taxa de Entrega:</span>
+            <span>${(isRetirada) ? 'Grátis (Balcão)' : (Number(p.taxaEntrega) === 0 ? 'R$ 0,00 (FRETE GRÁTIS!)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ','))}</span>
           </div>
-          <div class="ticket-bold ticket-right" style="margin-top: 3px; font-size: 12pt; padding-right: 1mm;">
-            TOTAL: R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
+          <div class="ticket-bold ticket-right" style="margin-top: 4px; font-size: 12.5pt; padding-right: 1mm; border-top: 1.5px solid #000; padding-top: 2px;">
+            TOTAL PAGO: R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
           </div>
           <div class="ticket-double-divider"></div>
 
-          <div class="ticket-bold" style="font-size: 10pt;">FORMA DE PAGAMENTO:</div>
-          <div class="ticket-bold" style="font-size: 11pt;">${p.pagamento}</div>
+          <div class="ticket-bold" style="font-size: 9.5pt;">PAGAMENTO / COBRANÇA:</div>
+          <div class="ticket-bold" style="font-size: 10.5pt; margin-top: 1px;">${p.pagamento}</div>
 
           <div class="ticket-divider"></div>
-          <div class="ticket-center" style="font-size: 8.5pt; font-weight: bold; margin-top: 4px;">
-            Feito com amor de nossa família para a sua!<br>
-            Instagram: @omordidaco.dogs • WhatsApp: (19) 99788-1550
+          <div class="ticket-center" style="font-size: 8.5pt; line-height: 1.4; margin-top: 4px;">
+            🎁 <strong>Mimo:</strong> 1 Paçoquinha de cortesia enviada na sacola!<br>
+            ⭐ <strong>Avalie nosso capricho no Google:</strong><br>
+            <span style="font-size: 8pt; font-weight: bold;">g.page/r/CYlsHKSBQvTzEBI/review</span><br>
+            Peça no WhatsApp: <strong>(19) 99788-1550</strong> • <strong>omordidaco.com.br</strong><br>
+            <em>Feito com amor de nossa família para a sua! ❤️</em>
           </div>
           <div style="height: 5mm;"></div>
         `;
