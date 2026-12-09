@@ -3225,7 +3225,27 @@
       definirTipoPedido('retirada');
     }
 
-    // Autocompletar de Endereço por CEP (ViaCEP)
+    // COORDENADAS FIXAS DA COZINHA (O MORDIDAÇO - RUA VIRGÍNIO VESCOVI, 400 - JARDIM TAMOIO)
+    const LAT_LOJA_MORDIDACO = -22.9243222;
+    const LNG_LOJA_MORDIDACO = -47.0150960;
+    const RAIO_MAXIMO_ENTREGA_DIRETA_KM = 3.0; // Raio geodésico de até 3,0km cobre até ~3,5km de rua
+
+    let distanciaEntregaClienteKm = null;
+
+    // FÓRMULA DE HAVERSINE (Cálculo matemático instantâneo e gratuito da distância real no globo)
+    function calcularDistanciaGeodesicaKm(lat1, lon1, lat2, lon2) {
+      const R = 6371; // Raio médio da Terra em km
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = 
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    // Autocompletar de Endereço por CEP e Validação de Raio por Coordenadas GPS
     let timeoutCep = null;
     async function formatarEConsultarCep(input) {
       let val = input.value.replace(/\D/g, '');
@@ -3240,36 +3260,69 @@
       const statusEl = document.getElementById('cepStatus');
       if (val.length === 8) {
         statusEl.style.display = 'block';
-        statusEl.innerHTML = '<span class="cep-loading-spinner"></span> Buscando endereço em Campinas...';
+        statusEl.innerHTML = '<span class="cep-loading-spinner"></span> Localizando endereço no mapa de Campinas...';
         statusEl.style.color = '#b45309';
 
         clearTimeout(timeoutCep);
         timeoutCep = setTimeout(async () => {
           try {
-            const res = await fetch(`https://viacep.com.br/ws/${val}/json/`);
-            const data = await res.json();
+            let lat = null, lng = null, logradouro = '', bairro = '';
 
-            if (data.erro) {
+            // 1. Tenta obter coordenadas geográficas via AwesomeAPI
+            try {
+              const resGeo = await fetch(`https://cep.awesomeapi.com.br/json/${val}`);
+              if (resGeo.ok) {
+                const dataGeo = await resGeo.json();
+                if (dataGeo.lat && dataGeo.lng) {
+                  lat = Number(dataGeo.lat);
+                  lng = Number(dataGeo.lng);
+                  logradouro = dataGeo.address || '';
+                  bairro = dataGeo.district || '';
+                }
+              }
+            } catch(e) {}
+
+            // 2. Consulta ViaCEP para garantir rua e bairro oficiais
+            try {
+              const resVia = await fetch(`https://viacep.com.br/ws/${val}/json/`);
+              const dataVia = await resVia.json();
+              if (!dataVia.erro) {
+                if (dataVia.logradouro) logradouro = dataVia.logradouro;
+                if (dataVia.bairro) bairro = dataVia.bairro;
+              }
+            } catch(e) {}
+
+            if (!logradouro && !bairro) {
               statusEl.innerHTML = '⚠️ CEP não encontrado. Preencha a rua e o bairro manualmente.';
               statusEl.style.color = '#dc2626';
               return;
             }
 
-            if (data.logradouro) {
-              document.getElementById('clienteRua').value = data.logradouro;
+            if (logradouro) document.getElementById('clienteRua').value = logradouro;
+            if (bairro) document.getElementById('clienteBairro').value = bairro;
+
+            // 3. Se temos coordenadas, calcula a distância matemática exata por Haversine!
+            let permitido = false;
+            if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
+              distanciaEntregaClienteKm = calcularDistanciaGeodesicaKm(LAT_LOJA_MORDIDACO, LNG_LOJA_MORDIDACO, lat, lng);
+              permitido = distanciaEntregaClienteKm <= RAIO_MAXIMO_ENTREGA_DIRETA_KM;
+            } else {
+              // Fallback de segurança por nome de bairro
+              permitido = ehBairroPermitido(bairro);
             }
-            if (data.bairro) {
-              document.getElementById('clienteBairro').value = data.bairro;
-            }
-            
-            const permitido = ehBairroPermitido(data.bairro);
+
             const alerta = document.getElementById('alertaRaioDistante');
             const btnConfirmar = document.getElementById('btnConfirmarPedidoCheckout');
 
             if (permitido) {
               if (alerta) alerta.style.display = 'none';
               if (btnConfirmar) btnConfirmar.style.display = 'flex';
-              statusEl.innerHTML = `✓ ${data.bairro ? data.bairro + ' ' : ''}(Dentro do raio de entrega direta!)`;
+              
+              const distTxt = (distanciaEntregaClienteKm !== null)
+                ? `(a ${distanciaEntregaClienteKm.toFixed(1).replace('.', ',')} km • Dentro do raio!)`
+                : '(Dentro do raio de entrega direta!)';
+
+              statusEl.innerHTML = `✓ ${bairro ? bairro + ' ' : ''}${distTxt}`;
               statusEl.style.color = '#16a34a';
               isRetiradaBalcao = false;
 
@@ -3277,9 +3330,17 @@
             } else {
               if (alerta) alerta.style.display = 'block';
               const nomeBairroEl = document.getElementById('nomeBairroDistante');
-              if (nomeBairroEl) nomeBairroEl.innerText = data.bairro || 'seu endereço';
+              if (nomeBairroEl) {
+                const distInfo = (distanciaEntregaClienteKm !== null) ? ` (${distanciaEntregaClienteKm.toFixed(1).replace('.', ',')} km)` : '';
+                nomeBairroEl.innerText = (bairro || 'seu endereço') + distInfo;
+              }
               if (btnConfirmar) btnConfirmar.style.display = 'none';
-              statusEl.innerHTML = `⚠️ ${data.bairro}: fora do raio de 2,5km. Peça pelo iFood / 99Food ou Retire no Balcão.`;
+
+              const distAviso = (distanciaEntregaClienteKm !== null)
+                ? `fica a ${distanciaEntregaClienteKm.toFixed(1).replace('.', ',')} km da cozinha (fora do raio de até 3 km)`
+                : 'fora do raio de entrega direta';
+
+              statusEl.innerHTML = `⚠️ ${bairro || 'Endereço'}: ${distAviso}. Peça pelo iFood / 99Food ou Retire no Balcão.`;
               statusEl.style.color = '#d97706';
             }
 
@@ -3302,7 +3363,12 @@
 
       const inputBairro = document.getElementById('clienteBairro');
       const nomeBairro = inputBairro ? inputBairro.value.trim() : '';
-      const isBairroPromo = ehBairroPromocaoFreteGratis(nomeBairro);
+
+      // Se a distância for até 2.5km no mapa (ou bairro da lista), aplica a promoção de frete grátis acima de R$ 30
+      const isBairroPromo = (distanciaEntregaClienteKm !== null)
+        ? (distanciaEntregaClienteKm <= 2.5)
+        : ehBairroPromocaoFreteGratis(nomeBairro);
+
       const atingeMinimoFreteGratis = subtotal >= 30.00;
 
       let taxa = 5.00;
@@ -3879,8 +3945,15 @@
           alert('Por favor, preencha todos os campos obrigatórios de entrega (Nome, Telefone, Rua, Número e Bairro).');
           return;
         }
-        if (!ehBairroPermitido(bairro)) {
-          alert('No momento, nossas entregas diretas são exclusivas para o raio de até 2,5km do Jardim Tamoio. Para distâncias maiores, faça seu pedido através do iFood ou 99Food, ou selecione a opção "Retirar no Balcão"!');
+        let dentroRaio = true;
+        if (distanciaEntregaClienteKm !== null) {
+          dentroRaio = distanciaEntregaClienteKm <= RAIO_MAXIMO_ENTREGA_DIRETA_KM;
+        } else {
+          dentroRaio = ehBairroPermitido(bairro);
+        }
+
+        if (!dentroRaio) {
+          alert('No momento, nossas entregas diretas são exclusivas para o raio de até 3km do Jardim Tamoio. Para distâncias maiores, faça seu pedido através do iFood ou 99Food, ou selecione a opção "Retirar no Balcão"!');
           return;
         }
       } else {
