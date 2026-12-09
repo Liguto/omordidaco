@@ -816,9 +816,14 @@
         <span>Online</span>
       </div>
 
-      <label class="switch-label">
+      <label class="switch-label" title="Ativar ou pausar a impressão automática">
         <input type="checkbox" id="chkAutoPrint">
         <span>🖨️ Auto-imprimir</span>
+      </label>
+
+      <label class="switch-label" title="Ativar ou silenciar o toque da campainha bluetooth nos pedidos">
+        <input type="checkbox" id="chkCampainhaSom" checked onchange="salvarConfigCampainha()">
+        <span id="labelCampainhaSom">🔔 Campainha</span>
       </label>
 
       <button class="btn-top" style="background: #0284c7;" onclick="abrirModalHistorico()">
@@ -1578,8 +1583,33 @@
       alert('Lista de telefones copiada para a área de transferência! Você pode colar no WhatsApp para criar sua Lista de Transmissão VIP.');
     }
 
+    function salvarConfigCampainha() {
+      const chk = document.getElementById('chkCampainhaSom');
+      if (!chk) return;
+      localStorage.setItem('mordidaco_campainha_som', chk.checked ? 'true' : 'false');
+      const label = document.getElementById('labelCampainhaSom');
+      if (label) label.innerText = chk.checked ? '🔔 Campainha' : '🔇 Mudo';
+      mostrarToastAviso(chk.checked ? '🔔 Campainha bluetooth ATIVADA!' : '🔇 Campainha bluetooth SILENCIADA (Mudo)!', 'sucesso');
+    }
+
+    function carregarConfigCampainha() {
+      const salvo = localStorage.getItem('mordidaco_campainha_som');
+      const chk = document.getElementById('chkCampainhaSom');
+      if (chk) {
+        chk.checked = salvo !== 'false';
+        const label = document.getElementById('labelCampainhaSom');
+        if (label) label.innerText = chk.checked ? '🔔 Campainha' : '🔇 Mudo';
+      }
+    }
+
     // Tocar Som do Alarme usando Web Audio API (Não precisa de arquivo mp3 externo!)
     function tocarAlarmeSonoro() {
+      const chk = document.getElementById('chkCampainhaSom');
+      if (chk && !chk.checked) {
+        console.log('🔇 Campainha bluetooth silenciada pelo usuário.');
+        return;
+      }
+
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         
@@ -3261,8 +3291,8 @@
             <span class="ticket-bold" style="font-size: 11pt;">CLIENTE:</span> <strong style="font-size: 12pt;">${p.cliente ? p.cliente.nome.toUpperCase() : 'CLIENTE'}</strong>
           </div>
           ${isRetirada ? `
-            <div class="ticket-center" style="border: 3px solid #000000; padding: 3px 0; margin: 3px 0; font-size: 11.5pt; font-weight: 950;">
-              *** 🛍️ RETIRADA NO BALCÃO ***
+            <div class="ticket-center" style="border: 3px solid #000000; padding: 3px 0; margin: 3px 0; font-size: 11pt; font-weight: 950;">
+              *** 🛍️ RETIRADA: Rua Virgínio Vescovi, 400 - Casa A (Jd. Tamoio) ***
             </div>
           ` : `
             <div style="font-size: 10pt; font-weight: bold; margin-bottom: 2px;">
@@ -3401,7 +3431,7 @@
             <div><span class="ticket-bold">CLIENTE:</span> <strong style="font-size: 10.5pt;">${p.cliente ? p.cliente.nome : 'Cliente'}</strong></div>
             <div><span class="ticket-bold">WHATSAPP:</span> ${p.cliente ? p.cliente.telefone : ''}</div>
             ${isRetirada ? `
-              <div style="margin-top: 2px;"><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO (Jardim Tamoio)</div>
+              <div style="margin-top: 2px;"><span class="ticket-bold">MODALIDADE:</span> 🛍️ RETIRADA NO BALCÃO: Rua Virgínio Vescovi, 400 - Casa A, Jardim Tamoio</div>
             ` : `
               <div style="margin-top: 2px;"><span class="ticket-bold">ENDEREÇO:</span> ${p.entrega ? p.entrega.endereco : 'Balcão'}</div>
               <div><span class="ticket-bold">BAIRRO:</span> ${p.entrega ? p.entrega.bairro : ''}</div>
@@ -3953,6 +3983,7 @@
 
     // Inicialização da Cozinha
     verificarSegurancaPin();
+    carregarConfigCampainha();
 
     try {
       const tamSalvo = localStorage.getItem('mordidaco_kanban_tamanho') || 'grande';

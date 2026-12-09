@@ -1487,13 +1487,14 @@
           <div style="font-size: 14px; font-weight: 900; color: #166534; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
             <span>📍</span> <span>Retirada no Balcão — O Mordidaço</span>
           </div>
-          <p style="font-size: 12.5px; color: #14532d; line-height: 1.45; margin: 0 0 6px 0;">
-            <strong>Localização:</strong> Jardim Tamoio, Campinas - SP.<br>
-            <strong>Tempo de preparo estimado:</strong> ~20 a 30 minutos após confirmação.<br>
-            <strong>Taxa:</strong> <span style="color: #15803d; font-weight: 900;">R$ 0,00 (Grátis)</span>
+          <p style="font-size: 13px; color: #14532d; line-height: 1.5; margin: 0 0 6px 0;">
+            <strong>Endereço de Retirada:</strong> Rua Virgínio Vescovi, 400 - Casa A, Jardim Tamoio - Campinas/SP.<br>
+            <strong>Ponto de Retirada:</strong> Portão Principal (Casa A).<br>
+            <strong>Tempo de preparo estimado:</strong> ~15 a 25 minutos após confirmação.<br>
+            <strong>Taxa de Retirada:</strong> <span style="color: #15803d; font-weight: 900;">R$ 0,00 (Grátis)</span>
           </p>
           <small style="display: block; font-size: 11.5px; color: #15803d; font-weight: 800;">
-            📲 Assim que o pedido estiver pronto, avisaremos no seu WhatsApp com a rota e instruções exatas de retirada!
+            📲 Avisaremos no seu WhatsApp assim que o lanche sair quentinho para você retirar!
           </small>
         </div>
       </div>
@@ -3103,28 +3104,39 @@
       mostrarToast(isAtivo ? '✓ Pedido cancelado e tela liberada para novos pedidos.' : '✓ Pedido removido da tela.');
     }
 
-    // LISTA DE BAIRROS ATENDIDOS NO RAIO DE 2.5KM DO JARDIM TAMOIO (CAMPINAS)
+    // LISTA DE BAIRROS ATENDIDOS NO RAIO DE ATÉ 3KM DO JARDIM TAMOIO (CAMPINAS)
     const BAIRROS_PERMITIDOS_RAIO_2KM = [
       'tamoio', 'jardim tamoio', 'jd tamoio', 'jd. tamoio',
+      'andorinhas', 'vila andorinhas', 'jardim andorinhas', 'jd andorinhas', 'jd. andorinhas',
       'carlos lourenco', 'carlos lourenço', 'jardim carlos lourenco', 'jardim carlos lourenço', 'jd carlos lourenco', 'jd carlos lourenço', 'jd. carlos lourenco', 'jd. carlos lourenço',
       'itatiaia', 'jardim itatiaia', 'jd itatiaia', 'jd. itatiaia',
+      'paranapanema', 'jardim paranapanema', 'jd paranapanema', 'jd. paranapanema',
+      'sao fernando', 'jardim sao fernando', 'jd sao fernando', 'jd. sao fernando',
+      'vila lemos', 'lemos',
+      'vila formosa', 'formosa',
+      'proença', 'proenca', 'jardim proença', 'jardim proenca',
+      'guarani', 'jardim guarani', 'jd guarani',
+      'primavera', 'jardim primavera', 'jd primavera',
       'cura d\'ars', 'cura dars', 'vila cura d\'ars', 'vila cura dars', 'cura d ars',
       'santa eudoxia', 'jardim santa eudoxia', 'jd santa eudoxia', 'jd. santa eudoxia',
       'sao gabriel', 'jardim sao gabriel', 'jd sao gabriel', 'jd. sao gabriel',
       'swift', 'parque da figueira', 'pq da figueira',
-      'vila lemos', 'lemos',
       'georgina', 'vila georgina',
       'jambeiro', 'parque jambeiro', 'pq jambeiro', 'pq. jambeiro',
       'nova europa', 'jardim nova europa', 'jd nova europa', 'jd. nova europa',
       'parque prado', 'pq prado', 'pq. prado', 'prado',
+      'vila marieta', 'marieta',
+      'joaquim inacio', 'vila joaquim inacio',
       'balcao', 'retirada'
     ];
 
     // BAIRROS DA PROMOÇÃO DE ENTREGA GRÁTIS ATÉ 2.5KM (A PARTIR DE R$ 30,00)
     const BAIRROS_PROMOCAO_FRETE_GRATIS = [
       'tamoio', 'jardim tamoio', 'jd tamoio', 'jd. tamoio',
+      'andorinhas', 'vila andorinhas', 'jardim andorinhas', 'jd andorinhas', 'jd. andorinhas',
       'carlos lourenco', 'carlos lourenço', 'jardim carlos lourenco', 'jardim carlos lourenço', 'jd carlos lourenco', 'jd carlos lourenço', 'jd. carlos lourenco', 'jd. carlos lourenço',
-      'itatiaia', 'jardim itatiaia', 'jd itatiaia', 'jd. itatiaia'
+      'itatiaia', 'jardim itatiaia', 'jd itatiaia', 'jd. itatiaia',
+      'paranapanema', 'jardim paranapanema', 'jd paranapanema', 'jd. paranapanema'
     ];
 
     function normalizarTexto(txt) {
@@ -3880,7 +3892,7 @@
 
       const enderecoCompleto = isModoEvento
         ? 'Presencial: Rua Virgínio Vescovi, 400 - Casa A (Jd. Tamoio)'
-        : (isRetiradaBalcao ? 'Retirada no Balcão (Jardim Tamoio)' : `${rua}, nº ${numero}`);
+        : (isRetiradaBalcao ? 'Rua Virgínio Vescovi, 400 - Casa A' : `${rua}, nº ${numero}`);
       
       const { subtotal, valorDesconto, taxa, total } = recalcularTotaisCarrinho();
 
@@ -3998,8 +4010,8 @@
               `--------------------------------\n` +
               `👤 *Cliente:* ${nome}\n` +
               `📱 *WhatsApp:* ${telefone}\n` +
-              `📍 *Tipo:* ${pedidoPayload.entrega.tipo}\n` +
-              `🏠 *Endereço:* ${pedidoPayload.entrega.endereco} - ${pedidoPayload.entrega.bairro}\n` +
+              `📍 *Tipo:* ${isRetiradaBalcao ? '🛍️ Retirada no Balcão' : '🛵 Entrega'}\n` +
+              `🏠 *${isRetiradaBalcao ? 'Local p/ Retirada' : 'Endereço'}:* ${isRetiradaBalcao ? 'Rua Virgínio Vescovi, 400 - Casa A, Jardim Tamoio - Campinas/SP' : pedidoPayload.entrega.endereco + ' - ' + pedidoPayload.entrega.bairro}\n` +
               (ref ? `🧭 *Ponto de Ref:* ${ref}\n` : '') +
               `--------------------------------\n` +
               `*ITENS DO PEDIDO:*\n${itensMsg}\n` +
