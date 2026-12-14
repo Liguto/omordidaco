@@ -1105,10 +1105,11 @@ app.post(['/api/pedidos', '/pedidos'], async (req, res) => {
     const uniqueSuffix = Math.floor(Math.random() * 10000);
 
     const novoPedido = {
-      id: 'PED-' + agora + '-' + uniqueSuffix,
-      numero: proximoNumero,
-      dataHora: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-      status: 'Pendente',
+      id: body.id || ('PED-' + agora + '-' + uniqueSuffix),
+      numero: body.numero || proximoNumero,
+      origem: body.origem || 'Site',
+      dataHora: body.dataHora || new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+      status: body.status || 'Pendente',
       statusAtualizadoEm: agora,
       acompanharWhatsapp: acompanharWhatsapp !== undefined ? Boolean(acompanharWhatsapp) : true,
       cliente,
@@ -1620,7 +1621,7 @@ app.use('/api/ifood/sandbox', homologacaoIFoodRouter);
 // ====================================================
 
 // Webhook oficial da 99Food (Callback URL)
-app.post(['/api/99food/webhook', '/99food/webhook'], (req, res) => {
+app.post(['/api/99food/webhook', '/99food/webhook'], async (req, res) => {
   // A 99Food EXIGE retorno imediato { "errno": 0, "errmsg": "ok" }
   res.json({ errno: 0, errmsg: "ok" });
 
@@ -1634,11 +1635,19 @@ app.post(['/api/99food/webhook', '/99food/webhook'], (req, res) => {
       }
     }
 
+    const orderId = payload.exact_order_id || payload.order_id || (payload.order && payload.order.order_id) || (payload.data && payload.data.order_id);
     const eventType = payload.type || payload.event || payload.eventType || (payload.order ? 'orderNew' : 'desconhecido');
-    integracao99Food.registrarLog99('INFO', `Webhook 99Food recebido: ${eventType}`);
+    integracao99Food.registrarLog99('INFO', `Webhook 99Food recebido: ${eventType} (ID: ${orderId})`);
 
-    if (eventType === 'orderNew' || payload.order || payload.order_items || (payload.data && payload.data.order_info)) {
-      const novoPedido = integracao99Food.converterPedido99ParaInterno(payload);
+    if (eventType === 'orderNew' || payload.order || payload.order_items || (payload.data && payload.data.order_info) || (orderId && !payload.order_status)) {
+      let dadosCompletos = payload;
+      // Se o payload não trouxe a lista de itens, busca os detalhes oficiais da 99Food na hora
+      if ((!payload.order_items && !payload.order && (!payload.data || !payload.data.order_info)) && orderId) {
+        const det = await integracao99Food.obterDetalhesPedido99(orderId);
+        if (det) dadosCompletos = det;
+      }
+
+      const novoPedido = integracao99Food.converterPedido99ParaInterno(dadosCompletos);
 
       recarregarPedidosDoDisco();
       const jaExiste = pedidos.some(p => p.id === novoPedido.id);

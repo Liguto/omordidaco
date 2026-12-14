@@ -369,8 +369,30 @@ function criarPedidoSimulado99Food() {
   return converterPedido99ParaInterno(pedido99Mock);
 }
 
+/**
+ * Consulta os detalhes completos de um pedido diretamente na API da 99Food
+ */
+async function obterDetalhesPedido99(orderId) {
+  try {
+    const token = await obterTokenAcesso99();
+    if (!token) return null;
+
+    const url = `${BASE_URL_99}/v1/order/order/detail?auth_token=${encodeURIComponent(token)}&order_id=${encodeURIComponent(String(orderId))}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.errno === 0 && data.data) {
+      return data.data;
+    }
+    return null;
+  } catch (err) {
+    registrarLog99('ERRO', `Erro ao buscar detalhes do pedido 99Food #${orderId}: ${err.message}`);
+    return null;
+  }
+}
+
 module.exports = {
   obterTokenAcesso99,
+  obterDetalhesPedido99,
   confirmarPedido99,
   marcarPedidoPronto99,
   marcarPedidoEntregue99,

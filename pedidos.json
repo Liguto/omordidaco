@@ -1,5 +1,55 @@
 [
   {
+    "id": "99_5764710144193660358",
+    "numero": "99_2",
+    "dataHora": "14/12/2026, 18:19:24",
+    "timestamp": 1797283164815,
+    "origem": "99Food",
+    "deliveryType": 1,
+    "status": "Em Preparo",
+    "cliente": {
+      "nome": "Tiago (Cliente 99Food #2)",
+      "telefone": "(19) 99788-1550"
+    },
+    "entrega": {
+      "endereco": "R. Carioca, 175 - Jardim Itatiaia, Campinas - SP",
+      "bairro": "Jardim Itatiaia",
+      "referencia": "Ref: a",
+      "cep": "13101-324"
+    },
+    "itens": [
+      {
+        "id": "dog_dobro_1",
+        "nome": "Mordidaço em Dobro",
+        "formato": "Tradicional no Pão",
+        "preco": 27.9,
+        "quantidade": 1,
+        "observacoes": "❌ Sem Vinagrete, ❌ Sem Mostarda | 🌿 Molhos: 2x Molho Verde de Ervas"
+      },
+      {
+        "id": "dog_dobro_2",
+        "nome": "Mordidaço em Dobro",
+        "formato": "Tradicional no Pão",
+        "preco": 27.9,
+        "quantidade": 1,
+        "observacoes": "❌ Sem Ervilha, ❌ Sem Vinagrete, ❌ Sem Mostarda | 🌿 Molhos: 2x Molho de Azeitona Azapa"
+      },
+      {
+        "id": "dog_bacon_3",
+        "nome": "Mordidaço Bacon",
+        "formato": "Tradicional no Pão",
+        "preco": 26.9,
+        "quantidade": 1,
+        "observacoes": "❌ Sem Vinagrete, ❌ Sem Mostarda | 🌿 Molhos: 2x Molho Verde de Ervas"
+      }
+    ],
+    "pagamento": "99Food Online (Já Pago pela Plataforma)",
+    "subtotal": 82.7,
+    "taxaEntrega": 0,
+    "total": 82.7,
+    "statusAtualizadoEm": 1797283164815
+  },
+  {
     "id": "99_5764710224673965487",
     "numero": "99_1",
     "dataHora": "14/12/2026, 21:02:35",
