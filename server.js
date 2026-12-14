@@ -640,7 +640,7 @@ const CARDAPIO = {
           destaque: false,
           isLanche: true,
           imagem: "assets/produtos/dog_queijudo.jpg",
-          disponivel: false
+          disponivel: true
         },
         {
           id: "mordidaco-bacon",
