@@ -1648,10 +1648,7 @@ app.post(['/api/99food/webhook', '/99food/webhook'], (req, res) => {
         salvarPedidosNuvem();
         try { gestaoEstoque.deduzirEstoquePorPedido(novoPedido); } catch(e) {}
 
-        notificarCozinha({
-          tipo: 'novo_pedido',
-          pedido: novoPedido
-        });
+        notificarCozinha(novoPedido);
         integracao99Food.registrarLog99('SUCESSO', `Novo pedido 99Food #${novoPedido.numero} adicionado ao KDS!`);
       }
     } else if (eventType === 'orderConfirm' || payload.order_status === 20 || (payload.data && payload.data.order_status === 20)) {

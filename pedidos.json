@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "id": "99_5764710224673965487",
+    "numero": "99_1",
+    "dataHora": "14/12/2026, 21:02:35",
+    "timestamp": 1797282155565,
+    "origem": "99Food",
+    "deliveryType": 1,
+    "status": "Em Preparo",
+    "cliente": {
+      "nome": "Cliente 99Food (#1)",
+      "telefone": "(19) 99788-1550"
+    },
+    "entrega": {
+      "endereco": "R . Francisco de Campos Abreu, 1672 - Vila Georgina, Campinas - SP, nº privacy protection",
+      "bairro": "privacy protection",
+      "referencia": "",
+      "cep": ""
+    },
+    "itens": [
+      {
+        "id": "dog_classico",
+        "nome": "Mordidaço Clássico",
+        "formato": "Tradicional no Pão",
+        "preco": 43.8,
+        "quantidade": 2,
+        "observacoes": "🌿 Molhos: ❌ Não enviar molhos (Dispensar cortesia)"
+      }
+    ],
+    "pagamento": "99Food Online (Já Pago pela Plataforma)",
+    "subtotal": 43.8,
+    "taxaEntrega": 0,
+    "total": 43.8,
+    "statusAtualizadoEm": 0
+  }
+]

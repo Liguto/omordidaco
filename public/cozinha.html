@@ -1669,6 +1669,15 @@
       } catch (e) {}
     }
 
+    function compararPedidosDecrescente(a, b) {
+      const tA = Number(a.timestamp) || 0;
+      const tB = Number(b.timestamp) || 0;
+      if (tB !== tA) return tB - tA;
+      const nA = parseInt(String(a.numero || '').replace(/\D/g, '')) || 0;
+      const nB = parseInt(String(b.numero || '').replace(/\D/g, '')) || 0;
+      return nB - nA;
+    }
+
     let ultimoHashPedidos = '';
 
     function gerarHashPedidos(lista, filtro) {
@@ -1723,7 +1732,7 @@
               }
             });
 
-            pedidosLocais.sort((a, b) => (b.numero || 0) - (a.numero || 0));
+            pedidosLocais.sort(compararPedidosDecrescente);
             salvarCacheLocalPedidos();
 
             // DIFFING ANTI-PISCAR: Só reconstrói o DOM se houver mudança real de dados ou status!
@@ -1753,7 +1762,7 @@
       if (!jaExiste) {
         tocarAlarmeSonoro();
         pedidosLocais.unshift(novoPedido);
-        pedidosLocais.sort((a, b) => (b.numero || 0) - (a.numero || 0));
+        pedidosLocais.sort(compararPedidosDecrescente);
         salvarCacheLocalPedidos();
         ultimoHashPedidos = '';
         renderizarPedidos();
@@ -3728,6 +3737,8 @@
                 renderizarPedidos();
                 atualizarEstatisticas();
                 carregarHistorico();
+              } else if (dados.tipo === 'novo_pedido' && dados.pedido) {
+                receberNovoPedido(dados.pedido);
               } else if (dados.id && dados.numero && (dados.itens || dados.cliente)) {
                 receberNovoPedido(dados);
               }
@@ -3785,6 +3796,8 @@
               renderizarPedidos();
               atualizarEstatisticas();
               carregarHistorico();
+            } else if (data.tipo === 'novo_pedido' && data.pedido) {
+              receberNovoPedido(data.pedido);
             } else if (data.id && data.numero && (data.itens || data.cliente)) {
               receberNovoPedido(data);
             }
