@@ -526,7 +526,7 @@ function salvarStatusLoja(novoStatus, mensagem = '', modoEvento = undefined, eve
   if (novoStatus === 'pausada') {
     msgPadrao = 'Cozinha em pausa temporária devido à alta demanda. Voltamos em instantes!';
   } else if (novoStatus === 'fechada') {
-    msgPadrao = 'Loja fechada no momento. Atendimento no site de Segunda a Segunda das 17h30 às 21h30.';
+    msgPadrao = 'Loja fechada no momento. Atendimento no site: Pedidos para Entrega das 17h30 às 21h30 e Retirada no Balcão das 17h30 às 22h30.';
   }
 
   const statusFinal = novoStatus || statusLojaCache.status || 'aberta';
@@ -598,7 +598,7 @@ const CARDAPIO = {
     slogan: "Uma mordida e você entende!",
     sloganSecundario: "A mordida mais caprichada de Campinas !",
     endereco: "Jardim Tamoio, Campinas - SP",
-    horarioFuncionamento: "Segunda a Segunda das 17h30 às 21h30",
+    horarioFuncionamento: "Segunda a Segunda: Entregas das 17h30 às 21h30 | Retirada no Balcão das 17h30 às 22h30",
     tempoEntrega: "10 a 25 min",
     taxaEntregaPadrao: 5.00,
     whatsapp: "5519997881550"
@@ -1082,11 +1082,29 @@ app.get(['/pedido/:id', '/acompanhar/:id'], (req, res) => {
 // Receber Novo Pedido
 app.post(['/api/pedidos', '/pedidos'], async (req, res) => {
   if (statusLojaCache.status === 'fechada') {
-    return res.status(400).json({ error: 'Loja fechada no momento. Nosso horário de atendimento no site é de Segunda a Segunda das 17h30 às 21h30.' });
+    return res.status(400).json({ error: 'Loja fechada no momento. Atendimento: Entregas até às 21h30 e Retirada no Balcão até às 22h30.' });
   }
   if (statusLojaCache.status === 'pausada') {
     return res.status(400).json({ error: 'Cozinha em pausa temporária devido à alta demanda. Aguarde alguns instantes e tente novamente!' });
   }
+
+  // Validação de horário oficial de Campinas/SP (America/Sao_Paulo):
+  // Entregas até às 21h30 (1290 min). Retirada no Balcão estende até 22h30 (1350 min).
+  try {
+    const agoraSP = new Date();
+    const horaSP = agoraSP.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
+    const [h, m] = horaSP.split(':').map(Number);
+    const minDia = (h * 60) + m;
+
+    const body = req.body || {};
+    const isRetirada = Boolean(body.entrega && (body.entrega.tipo === 'Retirada' || (body.entrega.endereco && body.entrega.endereco.includes('Balcão'))));
+
+    if (!statusLojaCache.modoEvento && statusLojaCache.status === 'aberta') {
+      if (!isRetirada && minDia > 1290 && minDia < 1350) {
+        return res.status(400).json({ error: '🛵 Nossos pedidos para Entrega encerram às 21h30! Selecione a opção "Retirar no Balcão" para retirar seu pedido até às 22h30!' });
+      }
+    }
+  } catch(e) {}
 
   recarregarPedidosDoDisco();
   if (KV_URL && KV_TOKEN) {

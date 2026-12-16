@@ -1180,6 +1180,16 @@
         </nav>
       </div>
 
+      <!-- BANNER DE HORÁRIOS OPERACIONAIS E FORMAS DE PAGAMENTO -->
+      <div style="margin: 10px 16px 0 16px; padding: 8px 16px; border-radius: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0; color: #334155; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px;">
+          <span>⏰</span> <span><strong>Horários:</strong> 🛵 Entrega até <strong>21h30</strong> • 🛍️ Retirada no Balcão até <strong>22h30</strong></span>
+        </span>
+        <span style="color: #15803d; font-weight: 850; display: inline-flex; align-items: center; gap: 4px;">
+          <span>💳</span> <span>Maquininha na Entrega (VR, VA, Crédito, Débito & Pix)</span>
+        </span>
+      </div>
+
       <!-- BANNER DINÂMICO DE STATUS OPERACIONAL DA LOJA (ABERTA / PAUSADA / FECHADA) -->
       <div id="bannerStatusLoja" style="display: none; margin: 14px 16px 0 16px; padding: 13px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.06); transition: all 0.3s ease;"></div>
 
@@ -1284,11 +1294,23 @@
           </div>
 
           <div class="footer-col">
-            <h4>💳 Formas de Pagamento</h4>
+            <h4>⏰ Horário de Atendimento</h4>
             <p>
-              • <strong>Pix:</strong> Transferência rápida ou QR Code<br>
-              • <strong>Cartões de Crédito e Débito:</strong> Link de Pagamento Seguro enviado no WhatsApp<br>
-              • <strong>Dinheiro com troco:</strong> Informar no checkout
+              • 🛵 <strong>Pedidos para Entrega:</strong> até às 21h30<br>
+              • 🛍️ <strong>Retirada no Balcão:</strong> até às 22h30<br>
+              • 📅 <strong>Dias:</strong> Segunda a Segunda<br>
+              • 📍 <strong>Balcão:</strong> Rua Virgínio Vescovi, 400 - Casa A
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>💳 Pagamento na Entrega</h4>
+            <p>
+              Levamos a maquininha PagBank até você:<br>
+              • <strong>Vale-Refeição / VR / VA:</strong> Pluxee (Sodexo), Alelo, Ticket e VR!<br>
+              • <strong>Pix na maquininha:</strong> QR Code na hora ou WhatsApp<br>
+              • <strong>Cartões de Crédito e Débito</strong><br>
+              • <strong>Dinheiro com troco</strong> garantido
             </p>
           </div>
         </div>
@@ -1488,6 +1510,7 @@
           <p style="font-size: 13px; color: #14532d; line-height: 1.5; margin: 0 0 6px 0;">
             <strong>Endereço de Retirada:</strong> Rua Virgínio Vescovi, 400 - Casa A, Jardim Tamoio - Campinas/SP.<br>
             <strong>Ponto de Retirada:</strong> Portão Principal (Casa A).<br>
+            <strong>⏰ Horário Estendido de Retirada:</strong> Aberto até as <strong>22h30</strong> (pedidos para entrega encerram às 21h30).<br>
             <strong>Tempo de preparo estimado:</strong> ~15 a 25 minutos após confirmação.<br>
             <strong>Taxa de Retirada:</strong> <span style="color: #15803d; font-weight: 900;">R$ 0,00 (Grátis)</span>
           </p>
@@ -1574,39 +1597,41 @@
         </div>
       </div>
 
-      <!-- FORMA DE PAGAMENTO -->
-      <h4 style="font-size: 15px; font-weight: 800; margin-top: 18px; margin-bottom: 8px; color: var(--dark);">💵 Forma de Pagamento</h4>
-
-      <!-- AVISO TEMPORÁRIO DE MAQUININHA QUEBRADA -->
-      <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;">
-        <span style="font-size: 20px; line-height: 1;">ℹ️</span>
-        <div style="font-size: 12px; color: #1e40af; line-height: 1.45;">
-          <strong>Aviso Temporário:</strong> Nossa maquininha física quebrou! Se você for pagar no <strong>Cartão de Crédito ou Débito</strong>, emitimos e enviamos um <strong>Link de Pagamento Seguro</strong> direto no seu WhatsApp para você pagar online com total rapidez e segurança!
-        </div>
-      </div>
+      <!-- FORMA DE PAGAMENTO (NA ENTREGA COM A MAQUININHA) -->
+      <h4 style="font-size: 15px; font-weight: 800; margin-top: 18px; margin-bottom: 8px; color: var(--dark);">💵 Forma de Pagamento (na Entrega ou Retirada)</h4>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Levamos a maquininha PagBank Moderninha Pro 2 até você. Escolha como prefere pagar:</p>
 
       <div class="payment-badge selected" onclick="selecionarPagamento('pix', this)">
-        <input type="radio" name="formaPagto" value="Pix (Chave Pix no WhatsApp / Entrega)" checked style="display:none;">
+        <input type="radio" name="formaPagto" value="Pix na Maquininha (ou WhatsApp)" checked style="display:none;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <strong>📱 Pix (Chave Pix / QR Code)</strong>
-          <span style="font-size: 10px; font-weight: 850; background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px;">RÁPIDO & PRÁTICO ⚡</span>
+          <strong>📱 Pix na Entrega / Maquininha</strong>
+          <span style="font-size: 10px; font-weight: 850; background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px;">QR CODE NA HORA ⚡</span>
         </div>
-        <span>Enviamos a chave Pix oficial no seu WhatsApp para transferência imediata ou na entrega.</span>
+        <span>O motoboy gera o QR Code Pix na maquininha na entrega ou enviamos a chave Pix no WhatsApp.</span>
       </div>
 
-      <div class="payment-badge" onclick="selecionarPagamento('link_cartao', this)">
-        <input type="radio" name="formaPagto" value="Cartão via Link de Pagamento (WhatsApp)" style="display:none;">
+      <div class="payment-badge" onclick="selecionarPagamento('cartao', this)">
+        <input type="radio" name="formaPagto" value="Cartão Débito/Crédito na Maquininha" style="display:none;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <strong>💳 Cartão Crédito/Débito (Link de Pagamento)</strong>
-          <span style="font-size: 10px; font-weight: 850; background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px;">ONLINE SEGURO 🔒</span>
+          <strong>💳 Cartão de Débito ou Crédito</strong>
+          <span style="font-size: 10px; font-weight: 850; background: #eff6ff; color: #1d4ed8; padding: 2px 6px; border-radius: 4px;">MAQUININHA FÍSICA ✅</span>
         </div>
-        <span>Enviaremos um link de pagamento oficial e seguro no seu WhatsApp para você pagar no cartão online.</span>
+        <span>Levamos a maquininha PagBank até a sua porta (aproximação ou chip).</span>
+      </div>
+
+      <div class="payment-badge" onclick="selecionarPagamento('voucher', this)">
+        <input type="radio" name="formaPagto" value="Vale-Refeição / VR / VA (Pluxee, Alelo, Ticket, VR)" style="display:none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <strong>💳 Vale-Refeição / VR / VA</strong>
+          <span style="font-size: 10px; font-weight: 850; background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px;">BENEFÍCIOS PAT ✅</span>
+        </div>
+        <span>Aceitamos na maquininha: Pluxee (Sodexo), Alelo, Ticket e VR Benefícios!</span>
       </div>
 
       <div class="payment-badge" onclick="selecionarPagamento('dinheiro', this)">
         <input type="radio" name="formaPagto" value="Dinheiro na Entrega" style="display:none;">
         <strong>💵 Dinheiro na Entrega</strong>
-        <span>Pagamento em notas na entrega (informe se precisa de troco abaixo).</span>
+        <span>Pagamento em notas na hora em que o pedido chegar (informe troco abaixo).</span>
       </div>
 
       <!-- CAMPO DE TROCO (EXIBIDO SE DINHEIRO FOR SELECIONADO) -->
@@ -1758,7 +1783,7 @@
     let cardapioGlobal = null;
     let carrinho = [];
     let itemSelecionadoTemp = null;
-    let formaPagtoSelecionada = 'Pix (Chave Pix no WhatsApp / Entrega)';
+    let formaPagtoSelecionada = 'Pix na Maquininha (ou WhatsApp)';
     let statusLojaAtual = 'aberta';
     let mensagemLojaAtual = '';
 
@@ -1848,7 +1873,7 @@
           banner.style.background = '#fee2e2';
           banner.style.color = '#991b1b';
           banner.style.border = '1.5px solid #fecaca';
-          banner.innerHTML = `🌙 <strong>Loja Fechada no Momento</strong><br><span style="font-size:12px; font-weight:600;">${mensagem || 'Nosso atendimento no site é de Segunda a Segunda das 17h30 às 21h30. Fique à vontade para explorar o cardápio!'}</span>`;
+          banner.innerHTML = `🌙 <strong>Loja Fechada no Momento</strong><br><span style="font-size:12px; font-weight:600;">${mensagem || 'Nosso atendimento no site é de Segunda a Segunda: Pedidos para Entrega até às 21h30 e Retirada no Balcão até às 22h30. Fique à vontade para explorar o cardápio!'}</span>`;
         }
         if (btnCheckout) {
           btnCheckout.disabled = true;
@@ -3943,6 +3968,20 @@
           return;
         }
       } else if (!isRetiradaBalcao) {
+        // Validação de horário de entrega: encerra às 21h30
+        try {
+          const agoraSP = new Date();
+          const horaSPStr = agoraSP.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
+          const [horaH, horaM] = horaSPStr.split(':').map(Number);
+          const minutosNoDia = (horaH * 60) + horaM;
+
+          // Entre 21h31 e 22h30: Entrega encerrada, mas Retirada no Balcão continua ABERTA!
+          if (minutosNoDia > 1290 && minutosNoDia < 1350) {
+            alert('🛵 Nossos pedidos para Entrega (Delivery) encerram às 21h30!\n\nNo momento (até às 22h30), estamos abertos exclusivamente para Retirada no Balcão!\n\nPor favor, selecione a opção "Retirar no Balcão" para retirar seu pedido quentinho na Rua Virgínio Vescovi, 400 - Casa A!');
+            return;
+          }
+        } catch(e) {}
+
         if (!nome || !telefone || !rua || !numero || !bairro) {
           alert('Por favor, preencha todos os campos obrigatórios de entrega (Nome, Telefone, Rua, Número e Bairro).');
           return;
