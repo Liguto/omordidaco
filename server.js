@@ -1000,12 +1000,84 @@ function desmascararPedidoIFoodSeNecessario(p) {
   return p;
 }
 
+// Comparador multi-nível anti-duplicação robusto para 99Food (inteiros de 64 bits), iFood e Site
+function saoMesmoPedido(pA, pB) {
+  if (!pA || !pB) return false;
+  if (pA.id && pB.id && pA.id === pB.id) return true;
+
+  if (pA.origem === '99Food' && pB.origem === '99Food') {
+    const idA = String(pA.exactOrderId || pA.orderIdBruto || pA.id || '').replace(/^99_/, '');
+    const idB = String(pB.exactOrderId || pB.orderIdBruto || pB.id || '').replace(/^99_/, '');
+    if (idA && idB && idA === idB) return true;
+
+    // Tolerância a truncamento de float64 da DiDi (primeiros 14 dígitos idênticos)
+    if (idA.length >= 14 && idB.length >= 14 && idA.slice(0, 14) === idB.slice(0, 14)) {
+      return true;
+    }
+
+    // Mesmo número de pedido da 99 (ex: 99_2) no mesmo ciclo de atendimento (< 12 horas)
+    const numA = String(pA.numero || '').replace(/^99_/, '');
+    const numB = String(pB.numero || '').replace(/^99_/, '');
+    if (numA && numB && numA === numB && Math.abs((pA.timestamp || 0) - (pB.timestamp || 0)) < 12 * 3600 * 1000) {
+      return true;
+    }
+  }
+
+  if (pA.origem === 'iFood' && pB.origem === 'iFood') {
+    const idA = String(pA.id || '').replace(/^ifood_/, '');
+    const idB = String(pB.id || '').replace(/^ifood_/, '');
+    if (idA && idB && idA === idB) return true;
+  }
+
+  return false;
+}
+
+// Auto-arquivamento de pedidos antigos da bancada para manter o KDS 100% limpo e focado na noite atual
+function arquivarPedidosAntigosAutomaticamente() {
+  const agora = Date.now();
+  const limite12Horas = agora - (12 * 3600 * 1000);
+  const limiteConcluidos2Horas = agora - (2 * 3600 * 1000);
+
+  let houveMudanca = false;
+  const pedidosAtivos = [];
+
+  (pedidos || []).forEach(p => {
+    if (!p) return;
+    const t = Number(p.timestamp) || agora;
+    const isAntigoDemais = t < limite12Horas;
+    const isConcluidoAntigo = (p.status === 'Entregue' || p.status === 'Cancelado') && (p.statusAtualizadoEm || t) < limiteConcluidos2Horas;
+
+    if (isAntigoDemais || isConcluidoAntigo) {
+      houveMudanca = true;
+      const jaNoHist = (historicoPedidos || []).some(h => saoMesmoPedido(h, p));
+      if (!jaNoHist) {
+        historicoPedidos.push({ ...p, status: p.status || 'Entregue' });
+      }
+    } else {
+      pedidosAtivos.push(p);
+    }
+  });
+
+  if (houveMudanca) {
+    pedidos = pedidosAtivos;
+    salvarPedidos();
+    salvarHistorico();
+    if (KV_URL && KV_TOKEN) {
+      salvarPedidosNuvem().catch(() => {});
+      salvarHistoricoNuvem().catch(() => {});
+    }
+  }
+}
+
 // Listar Pedidos (para a Cozinha)
 app.get(['/api/pedidos', '/pedidos'], async (req, res) => {
   recarregarPedidosDoDisco();
   if (KV_URL && KV_TOKEN) {
     await carregarPedidosNuvem();
   }
+  recarregarHistoricoDoDisco();
+  arquivarPedidosAntigosAutomaticamente();
+
   // Garante timestamp de atualização em pedidos legados e desmascara sandbox iFood
   pedidos.forEach(p => {
     if (!p.statusAtualizadoEm) {
@@ -1492,15 +1564,27 @@ app.post(['/api/pedidos/restaurar-lote', '/pedidos/restaurar-lote'], async (req,
   });
 });
 
-// Limpar Apenas Pedidos Entregues / Concluídos da Bancada
-app.post(['/api/pedidos/limpar-entregues', '/pedidos/limpar-entregues'], async (req, res) => {
+// Limpar Apenas Pedidos Entregues / Concluídos da Bancada e Arquivar no Histórico
+app.post(['/api/pedidos/limpar-entregues', '/pedidos/limpar-entregues', '/api/pedidos/limpar-concluidos'], async (req, res) => {
   recarregarPedidosDoDisco();
+  recarregarHistoricoDoDisco();
+
   const entregues = pedidos.filter(p => p.status === 'Entregue' || p.status === 'Concluído' || p.status === 'Cancelado');
+  
+  entregues.forEach(p => {
+    const jaTem = historicoPedidos.some(h => saoMesmoPedido(h, p));
+    if (!jaTem) {
+      historicoPedidos.push(p);
+    }
+  });
+
   pedidos = pedidos.filter(p => p.status !== 'Entregue' && p.status !== 'Concluído' && p.status !== 'Cancelado');
   salvarPedidos();
+  salvarHistorico();
 
   if (KV_URL && KV_TOKEN) {
     await salvarPedidosNuvem();
+    await salvarHistoricoNuvem();
   }
 
   notificarCozinha({
@@ -1668,7 +1752,7 @@ app.post(['/api/99food/webhook', '/99food/webhook'], async (req, res) => {
       const novoPedido = integracao99Food.converterPedido99ParaInterno(dadosCompletos);
 
       recarregarPedidosDoDisco();
-      const jaExiste = pedidos.some(p => p.id === novoPedido.id);
+      const jaExiste = pedidos.some(p => saoMesmoPedido(p, novoPedido));
       if (!jaExiste) {
         pedidos.unshift(novoPedido);
         salvarPedidos();
@@ -1677,6 +1761,8 @@ app.post(['/api/99food/webhook', '/99food/webhook'], async (req, res) => {
 
         notificarCozinha(novoPedido);
         integracao99Food.registrarLog99('SUCESSO', `Novo pedido 99Food #${novoPedido.numero} adicionado ao KDS!`);
+      } else {
+        integracao99Food.registrarLog99('INFO', `Webhook 99Food ignorado: Pedido #${novoPedido.numero} já existente no KDS (deduplicado).`);
       }
     } else if (eventType === 'orderConfirm' || payload.order_status === 20 || (payload.data && payload.data.order_status === 20)) {
       const matchId = req.rawBody ? req.rawBody.match(/"order_id"\s*:\s*([0-9]{15,22})/) : null;

@@ -164,8 +164,23 @@ async function marcarPedidoEntregue99(orderId) {
 function converterPedido99ParaInterno(rawOrder) {
   if (!rawOrder) return null;
   const order99 = rawOrder.order_info || (rawOrder.data && rawOrder.data.order_info) || rawOrder.data || rawOrder;
-  const orderId = String(rawOrder.exact_order_id || (rawOrder.data && rawOrder.data.exact_order_id) || order99.order_id || rawOrder.order_id || Date.now());
-  const orderIndex = String(order99.order_index || rawOrder.order_index || Math.floor(100 + Math.random() * 900));
+  const orderId = String(
+    rawOrder.exact_order_id ||
+    (rawOrder.data && rawOrder.data.exact_order_id) ||
+    (rawOrder.order_info && rawOrder.order_info.exact_order_id) ||
+    (order99 && order99.exact_order_id) ||
+    order99.order_id ||
+    rawOrder.order_id ||
+    Date.now()
+  );
+  const orderIndex = String(
+    rawOrder.exact_order_index ||
+    (rawOrder.data && rawOrder.data.exact_order_index) ||
+    (order99 && order99.exact_order_index) ||
+    order99.order_index ||
+    rawOrder.order_index ||
+    ''
+  );
 
   // Converte itens e adicionais
   const itensFormatados = (order99.order_items || rawOrder.order_items || []).map(item => {
@@ -371,6 +386,7 @@ function criarPedidoSimulado99Food() {
 
 /**
  * Consulta os detalhes completos de um pedido diretamente na API da 99Food
+ * Preserva o exact_order_id e order_index de 64 bits para evitar truncamento numérico
  */
 async function obterDetalhesPedido99(orderId) {
   try {
@@ -379,8 +395,18 @@ async function obterDetalhesPedido99(orderId) {
 
     const url = `${BASE_URL_99}/v1/order/order/detail?auth_token=${encodeURIComponent(token)}&order_id=${encodeURIComponent(String(orderId))}`;
     const res = await fetch(url);
-    const data = await res.json();
+    const rawText = await res.text();
+
+    const matchOrderId = rawText.match(/"order_id"\s*:\s*([0-9]{15,22})/);
+    const exactId = matchOrderId ? matchOrderId[1] : String(orderId);
+
+    const matchIndex = rawText.match(/"order_index"\s*:\s*([0-9]{1,6})/);
+    const exactIndex = matchIndex ? matchIndex[1] : null;
+
+    const data = JSON.parse(rawText);
     if (data.errno === 0 && data.data) {
+      data.data.exact_order_id = exactId;
+      if (exactIndex) data.data.exact_order_index = exactIndex;
       return data.data;
     }
     return null;

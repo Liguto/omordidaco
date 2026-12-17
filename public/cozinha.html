@@ -830,6 +830,10 @@
         📜 Histórico (<span id="totalHistoricoBadge">0</span>)
       </button>
 
+      <button class="btn-top" style="background: #475569; color: #ffffff;" onclick="executarLimpezaConcluidos()" title="Limpar e arquivar pedidos concluídos ou entregues da bancada">
+        🧹 Limpar Concluídos
+      </button>
+
       <a href="/business.html" class="btn-top" style="background: #047857; text-decoration: none; color: #ffffff; display: inline-flex; align-items: center; gap: 6px;" title="Painel Business: Estoque Inteligente e Análises Financeiras">
         💼 Business
       </a>
@@ -1655,7 +1659,8 @@
         if (salvo) {
           const arr = JSON.parse(salvo);
           if (Array.isArray(arr) && arr.length > 0) {
-            pedidosLocais = arr;
+            const limite12h = Date.now() - (12 * 3600 * 1000);
+            pedidosLocais = arr.filter(p => (Number(p.timestamp) || 0) > limite12h);
             renderizarPedidos();
             atualizarEstatisticas();
           }
@@ -1667,6 +1672,20 @@
       try {
         localStorage.setItem('mordidaco_pedidos_cache', JSON.stringify(pedidosLocais));
       } catch (e) {}
+    }
+
+    function saoMesmoPedidoCliente(pA, pB) {
+      if (!pA || !pB) return false;
+      if (pA.id && pB.id && pA.id === pB.id) return true;
+      if (pA.origem === '99Food' && pB.origem === '99Food') {
+        const idA = String(pA.id || '').replace(/^99_/, '');
+        const idB = String(pB.id || '').replace(/^99_/, '');
+        if (idA && idB && (idA === idB || (idA.length >= 14 && idB.length >= 14 && idA.slice(0, 14) === idB.slice(0, 14)))) return true;
+        const nA = String(pA.numero || '').replace(/^99_/, '');
+        const nB = String(pB.numero || '').replace(/^99_/, '');
+        if (nA && nB && nA === nB) return true;
+      }
+      return false;
     }
 
     function compararPedidosDecrescente(a, b) {
@@ -1718,13 +1737,12 @@
               }
             });
 
-            // Sincronização inteligente: Se algum pedido foi removido/deletado no servidor, remove localmente
-            const idsServidor = new Set(listaServidor.map(p => p.id));
-            pedidosLocais = pedidosLocais.filter(p => idsServidor.has(p.id));
+            // Sincronização inteligente: Remove pedidos que não estão mais no servidor ativo
+            pedidosLocais = pedidosLocais.filter(pLocal => listaServidor.some(pServ => saoMesmoPedidoCliente(pServ, pLocal)));
 
-            // Atualiza ou insere novos pedidos do servidor
+            // Atualiza ou insere novos pedidos do servidor sem duplicar
             listaServidor.forEach(pServidor => {
-              const idx = pedidosLocais.findIndex(p => p.id === pServidor.id);
+              const idx = pedidosLocais.findIndex(p => saoMesmoPedidoCliente(p, pServidor));
               if (idx !== -1) {
                 pedidosLocais[idx] = { ...pedidosLocais[idx], ...pServidor };
               } else {
@@ -1758,7 +1776,7 @@
 
     function receberNovoPedido(novoPedido) {
       if (!novoPedido || !novoPedido.id) return;
-      const jaExiste = pedidosLocais.some(p => p.id === novoPedido.id);
+      const jaExiste = pedidosLocais.some(p => saoMesmoPedidoCliente(p, novoPedido));
       if (!jaExiste) {
         tocarAlarmeSonoro();
         pedidosLocais.unshift(novoPedido);
@@ -2586,6 +2604,26 @@
       atualizarEstatisticas();
       try {
         await fetch(`/api/pedidos/${id}`, { method: 'DELETE' });
+      } catch (e) {}
+    }
+
+    async function executarLimpezaConcluidos() {
+      const temEntregues = pedidosLocais.some(p => p.status === 'Entregue' || p.status === 'Concluído' || p.status === 'Cancelado');
+      if (!temEntregues) {
+        mostrarToastAviso('Nenhum pedido entregue ou concluído na tela para arquivar.', 'aviso');
+        return;
+      }
+      if (!confirm('Deseja arquivar e limpar todos os pedidos Entregues/Concluídos da bancada?')) return;
+      pedidosLocais = pedidosLocais.filter(p => p.status !== 'Entregue' && p.status !== 'Concluído' && p.status !== 'Cancelado');
+      salvarCacheLocalPedidos();
+      ultimoHashPedidos = '';
+      renderizarPedidos();
+      atualizarEstatisticas();
+      try {
+        const res = await fetch('/api/pedidos/limpar-concluidos', { method: 'POST' });
+        const data = await res.json();
+        carregarHistorico();
+        mostrarToastAviso(`🧹 ${data.removidos || data.arquivados || 0} pedidos arquivados no histórico com sucesso!`, 'sucesso');
       } catch (e) {}
     }
 
