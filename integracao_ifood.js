@@ -491,20 +491,34 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
     }
   }
 
-  // Pagamento (com desduplicação de registros)
+  // Pagamento (com desduplicação de registros e detecção de cobrança na entrega)
   let pagamentoStr = 'Pago via iFood';
+  let isPagarNaEntrega = false;
+  let valorCobrarNaEntrega = 0;
+
   if (ifoodOrder.payments && Array.isArray(ifoodOrder.payments.methods) && ifoodOrder.payments.methods.length > 0) {
     const metodosFormatados = ifoodOrder.payments.methods.map(m => {
       const metodoNome = m.name || m.method || 'Cartão';
       const tipoPagto = m.type === 'PREPAID' ? 'Pago Online no App' : 'Pagar na Entrega';
+      if (m.type === 'POSTPAID' || m.type === 'PENDING' || tipoPagto === 'Pagar na Entrega') {
+        isPagarNaEntrega = true;
+        valorCobrarNaEntrega += Number(m.value || 0);
+      }
       return `${metodoNome} (${tipoPagto})`;
     });
     pagamentoStr = [...new Set(metodosFormatados)].join(', ');
   }
 
+  // Se o iFood indicar pending explícito
+  if (ifoodOrder.payments?.pending && Number(ifoodOrder.payments.pending) > 0) {
+    isPagarNaEntrega = true;
+    valorCobrarNaEntrega = Number(ifoodOrder.payments.pending);
+  }
+
   const subtotal = Number(ifoodOrder.total?.subTotal || ifoodOrder.total?.orderAmount || 0);
   const taxaEntrega = Number(ifoodOrder.total?.deliveryFee || 0);
-  const total = Number(ifoodOrder.total?.orderAmount || (subtotal + taxaEntrega));
+  const desconto = Number(ifoodOrder.total?.benefits || 0);
+  const total = Number(ifoodOrder.total?.orderAmount || (subtotal + taxaEntrega - desconto));
 
   return {
     id: `ifood_${ifoodOrder.id}`,
@@ -523,8 +537,11 @@ function converterPedidoIFoodParaInterno(ifoodOrder) {
     itens: itensFormatados,
     subtotal,
     taxaEntrega,
+    desconto,
     total,
     pagamento: pagamentoStr,
+    isPagarNaEntrega,
+    valorCobrarNaEntrega: isPagarNaEntrega ? (valorCobrarNaEntrega || total) : 0,
     status: 'Em Preparo',
     dataHora: new Date(ifoodOrder.createdAt || Date.now()).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
     statusAtualizadoEm: Date.now()

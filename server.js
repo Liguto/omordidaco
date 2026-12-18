@@ -648,8 +648,8 @@ const CARDAPIO = {
         },
         {
           id: "mordidaco-frango-catupiry",
-          nome: "Mordidaço Cremoso",
-          descricao: "Pão macio Bambini (70g/18cm), 1 salsicha Sadia, frango desfiado temperado, Catupiry® Original cremoso, purê de batata artesanal, maionese Hellmann's, ketchup, mostarda, milho, vinagrete e batata palha crocante.",
+          nome: "Mordidaço Frango c/ Catupiry Original",
+          descricao: "Pão macio Bambini (70g/18cm), 1 salsicha Sadia, frango desfiado temperado artesanal, Catupiry® Original cremoso legítimo, purê de batata artesanal, maionese Hellmann's, ketchup, mostarda, milho, vinagrete e batata palha crocante.",
           preco: 25.90,
           adicionalPrato: 2.00,
           permiteFormato: true,

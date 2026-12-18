@@ -3497,9 +3497,9 @@
             <span>Subtotal dos Produtos:</span>
             <span>R$ ${(Number(p.subtotal) || 0).toFixed(2).replace('.', ',')}</span>
           </div>
-          ${p.desconto && p.desconto > 0 ? `
+          ${(p.desconto && Number(p.desconto) > 0) ? `
             <div style="display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 900; color: #000000;">
-              <span>Desconto Aplicado (${p.cupom || 'Promocional'}):</span>
+              <span>Desconto / Cupons:</span>
               <span>- R$ ${Number(p.desconto).toFixed(2).replace('.', ',')}</span>
             </div>
           ` : ''}
@@ -3507,13 +3507,25 @@
             <span>Taxa de Entrega:</span>
             <span>${(isRetirada) ? 'Grátis (Balcão)' : (Number(p.taxaEntrega) === 0 ? 'R$ 0,00 (FRETE GRÁTIS!)' : 'R$ ' + (Number(p.taxaEntrega) || 0).toFixed(2).replace('.', ','))}</span>
           </div>
-          <div class="ticket-bold ticket-right" style="margin-top: 4px; font-size: 12.5pt; padding-right: 1mm; border-top: 1.5px solid #000; padding-top: 2px;">
-            TOTAL PAGO: R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
-          </div>
           <div class="ticket-double-divider"></div>
 
-          <div class="ticket-bold" style="font-size: 9.5pt;">PAGAMENTO / COBRANÇA:</div>
-          <div class="ticket-bold" style="font-size: 10.5pt; margin-top: 1px;">${p.pagamento}</div>
+          ${(p.isPagarNaEntrega || (p.pagamento && (p.pagamento.toUpperCase().includes('PAGAR NA ENTREGA') || p.pagamento.toUpperCase().includes('DEBIT') || p.pagamento.toUpperCase().includes('DINHEIRO') || (p.pagamento.toUpperCase().includes('CREDIT') && p.pagamento.toUpperCase().includes('ENTREGA')) || p.pagamento.toUpperCase().includes('MAQUININHA')) && !p.pagamento.toUpperCase().includes('ONLINE') && !p.pagamento.toUpperCase().includes('JÁ PAGO'))) ? `
+            <div style="border: 2px solid #000000; padding: 4px; margin: 4px 0; text-align: center; background: #fff;">
+              <div style="font-size: 10pt; font-weight: 900; color: #000;">⚠️ COBRAR DO CLIENTE NA ENTREGA:</div>
+              <div style="font-size: 14pt; font-weight: 950; color: #000; margin-top: 1px;">
+                R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
+              </div>
+              <div style="font-size: 8.5pt; font-weight: 800; margin-top: 2px;">FORMA: ${p.pagamento}</div>
+            </div>
+          ` : `
+            <div style="border: 1.5px solid #000000; padding: 3px; margin: 4px 0; text-align: center;">
+              <div style="font-size: 8.5pt; font-weight: 800;">STATUS DA COBRANÇA:</div>
+              <div style="font-size: 12pt; font-weight: 950; margin-top: 1px;">
+                ✅ JÁ PAGO ONLINE NO APP: R$ ${(Number(p.total) || 0).toFixed(2).replace('.', ',')}
+              </div>
+              <div style="font-size: 8pt; font-weight: 700;">(NÃO COBRAR NADA DO CLIENTE)</div>
+            </div>
+          `}
 
           <div class="ticket-divider"></div>
           <div class="ticket-center" style="border: 2px dashed #000; padding: 5px 4px; margin: 4px 0; font-size: 9.5pt; line-height: 1.35;">
