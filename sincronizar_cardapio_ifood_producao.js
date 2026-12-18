@@ -57,12 +57,14 @@ async function criarProduto(nome, descricao, serving = 'SERVES_1') {
   });
 }
 
-async function atualizarProduto(productId, nome, descricao, serving = 'SERVES_1') {
-  return request(`/products/${productId}`, 'PUT', {
+async function atualizarProduto(productId, nome, descricao, serving = 'SERVES_1', imagePath = undefined) {
+  const body = {
     name: nome,
     description: descricao,
     serving
-  });
+  };
+  if (imagePath) body.imagePath = imagePath;
+  return request(`/products/${productId}`, 'PUT', body);
 }
 
 async function atualizarPrecoItem(itemId, preco) {
@@ -123,14 +125,16 @@ async function sincronizarTudo() {
   await atualizarPrecoItem('1dc9c6ba-88c1-45a5-ad5f-556fb7d667da', 33.90);
   console.log('  ✓ Mordidaço Bacon atualizado: R$ 33,90');
 
-  // Mordidaço Cremoso
+  // Mordidaço Frango com Catupiry Original (antigo Cremoso)
   await atualizarProduto(
     '31b11fd2-79b3-4229-a1cc-85839bc9a322',
-    'Mordidaço Cremoso',
-    '1 salsicha Sadia, frango desfiado temperado, Catupiry® Original cremoso, maionese Hellmann\'s, ketchup, mostarda, milho, vinagrete, purê de batata artesanal e batata palha crocante.'
+    'Mordidaço Frango com Catupiry Original',
+    '1 salsicha Sadia, frango desfiado temperado artesanal, Catupiry® Original cremoso legítimo, maionese Hellmann\'s, ketchup, mostarda, milho, vinagrete, purê de batata artesanal e batata palha crocante.',
+    'SERVES_1',
+    '1aafd9ac-f972-49bd-9a5d-9fec4036132e/202612181843_yl7zcatcgfn.jpeg'
   );
   await atualizarPrecoItem('a758a12b-4ca2-43e3-8184-bebd525aed5e', 34.90);
-  console.log('  ✓ Mordidaço Cremoso atualizado: R$ 34,90');
+  console.log('  ✓ Mordidaço Frango com Catupiry Original atualizado c/ foto: R$ 34,90');
 
   // 3. Cadastrar Novos Lanches
   console.log('\n🌱 Cadastrando novos modelos de lanches...');
