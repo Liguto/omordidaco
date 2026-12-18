@@ -1167,7 +1167,7 @@ app.post(['/api/pedidos', '/pedidos'], async (req, res) => {
       numero: body.numero || proximoNumero,
       origem: body.origem || 'Site',
       dataHora: body.dataHora || new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-      status: body.status || 'Pendente',
+      status: body.status || 'Em Preparo', // Entra AUTOMATICAMENTE na primeira coluna (Em Preparo)
       statusAtualizadoEm: agora,
       acompanharWhatsapp: acompanharWhatsapp !== undefined ? Boolean(acompanharWhatsapp) : true,
       cliente,

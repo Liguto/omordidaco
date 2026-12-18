@@ -4299,6 +4299,7 @@
                 let badgeBg = '#fef3c7';
                 let badgeCor = '#b45309';
                 if (p.status === 'Em Preparo') { icone = '🔥'; badgeBg = '#dbeafe'; badgeCor = '#1d4ed8'; }
+                else if (p.status === 'Pronto') { icone = '📦'; badgeBg = '#fef3c7'; badgeCor = '#92400e'; }
                 else if (p.status === 'Saiu p/ Entrega') { icone = '🛵'; badgeBg = '#f3e8ff'; badgeCor = '#6b21a8'; }
                 else if (p.status === 'Entregue') { icone = '✅'; badgeBg = '#dcfce7'; badgeCor = '#15803d'; }
 
@@ -4327,6 +4328,15 @@
         step1 = 'active'; step2 = '';
         msgTitulo = 'Pedido recebido com sucesso!';
         msgDesc = 'O alarme já tocou na cozinha e nossa equipe já está conferindo sua comanda.';
+      } else if (pedidoAtual.status === 'Pronto') {
+        const isRetiradaAtual = pedidoAtual.entrega && (pedidoAtual.entrega.tipo === 'Retirada' || (pedidoAtual.entrega.endereco && pedidoAtual.entrega.endereco.includes('Balcão')));
+        badgeClass = 'badge-pronto';
+        badgeTxt = isRetiradaAtual ? '🛍️ Pronto p/ Retirar' : '📦 Pedido Pronto';
+        step1 = 'completed'; step2 = 'completed active'; step3 = '';
+        msgTitulo = isRetiradaAtual ? 'Seu pedido está PRONTINHO no balcão!' : 'Seu pedido está prontinho e embalado!';
+        msgDesc = isRetiradaAtual
+          ? 'Pode vir retirar seu lanche quentinho na Rua Virgínio Vescovi, 400 - Casa A, Jardim Tamoio. Estamos te esperando!'
+          : 'Seu lanche acabou de ser embalado na sacola térmica e já está aguardando a saída do motoboy!';
       } else if (pedidoAtual.status === 'Saiu p/ Entrega') {
         badgeClass = 'badge-saiu';
         badgeTxt = '🛵 Com o Motoboy';
