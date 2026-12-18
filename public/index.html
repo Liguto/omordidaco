@@ -1199,23 +1199,14 @@
         <span><strong>PROMOÇÃO VIZINHANÇA:</strong> Entrega <strong>GRÁTIS</strong> no Jardim Tamoio, Jardim Carlos Lourenço e Jardim Itatiaia a partir de R$ 30,00!</span>
       </div>
 
-      <!-- BANNER EXCLUSIVO: NOITE DE DEGUSTAÇÃO DA FAMÍLIA -->
-      <div id="bannerEventoDegustacao" style="display: none; margin: 14px 16px 0 16px; padding: 18px 22px; border-radius: 14px; background: linear-gradient(135deg, #7c2d12 0%, #ea1d2c 100%); color: #ffffff; box-shadow: 0 4px 16px rgba(234, 29, 44, 0.28); text-align: center;">
-        <div style="font-size: 17px; font-weight: 950; letter-spacing: -0.3px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <span>🌭</span> <span>Noite de Degustação da Família !</span> <span>🥤</span>
+      <!-- BANNER EXCLUSIVO: MODO APENAS RETIRADA NO BALCÃO -->
+      <div id="bannerApenasRetirada" style="display: none; margin: 14px 16px 0 16px; padding: 14px 20px; border-radius: 12px; background: linear-gradient(135deg, #b45309 0%, #d97706 100%); color: #ffffff; box-shadow: 0 4px 16px rgba(217, 119, 6, 0.28); text-align: center;">
+        <div style="font-size: 15px; font-weight: 950; letter-spacing: -0.2px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>🛍️</span> <span>HOJE ESTAMOS ATENDENDO EXCLUSIVAMENTE PARA RETIRADA NO BALCÃO!</span>
         </div>
-        <p style="font-size: 13px; opacity: 0.95; line-height: 1.45; margin-bottom: 10px;">
-          📅 Sábado 28/11 a partir das 19h • 📍 Rua Virgínio Vescovi, 400 - Casa A (Jd. Tamoio)<br>
-          <strong style="font-size: 14.5px; color: #fde68a;">💰 Valor: R$ 20,00 por pessoa</strong> (Incluso: 1 Hot Dog à sua escolha + 1 Bebida em lata)
+        <p style="font-size: 12.5px; opacity: 0.95; line-height: 1.45; margin: 4px 0 0 0; color: #fef3c7;">
+          Venha retirar seu lanche quentinho na <strong>Rua Virgínio Vescovi, 400 - Casa A, Jardim Tamoio</strong> (Entregas em domicílio temporariamente pausadas).
         </p>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; font-weight: 800;">
-          <span style="background: rgba(255,255,255,0.18); border: 1px dashed rgba(255,255,255,0.4); padding: 4px 12px; border-radius: 20px;">
-            🍰 Quer um docinho? Adicione a Tortinha de Limão por + R$ 5,00!
-          </span>
-          <span style="background: rgba(255,255,255,0.18); border: 1px dashed rgba(255,255,255,0.4); padding: 4px 12px; border-radius: 20px;">
-            📲 Chave Pix: omordidaco@gmail.com
-          </span>
-        </div>
       </div>
 
       <!-- 2. DESKTOP APP BAR (SOMENTE NO COMPUTADOR) -->
@@ -1884,22 +1875,23 @@
         }
       }
 
-      // BANNER & BADGES DO MODO EVENTO (NOITE DE DEGUSTAÇÃO PRESENCIAL)
-      const bannerEvento = document.getElementById('bannerEventoDegustacao');
-      if (bannerEvento) {
-        bannerEvento.style.display = (cardapioGlobal && cardapioGlobal.modoEvento) ? 'block' : 'none';
+      // BANNER & BADGES DO MODO APENAS RETIRADA NO BALCÃO
+      const isApenasRetirada = Boolean(cardapioGlobal && cardapioGlobal.modoApenasRetirada);
+      const bannerRetirada = document.getElementById('bannerApenasRetirada');
+      if (bannerRetirada) {
+        bannerRetirada.style.display = isApenasRetirada ? 'block' : 'none';
       }
-      if (cardapioGlobal && cardapioGlobal.modoEvento) {
+      if (isApenasRetirada && statusLojaAtual === 'aberta') {
         if (pillSidebar) {
-          pillSidebar.innerText = '🎉 Noite de Degustação';
-          pillSidebar.style.background = 'rgba(234, 29, 44, 0.15)';
-          pillSidebar.style.color = '#ea1d2c';
-          pillSidebar.style.borderColor = 'rgba(234, 29, 44, 0.3)';
+          pillSidebar.innerText = '🛍️ Só Retirada no Balcão';
+          pillSidebar.style.background = 'rgba(217, 119, 6, 0.15)';
+          pillSidebar.style.color = '#b45309';
+          pillSidebar.style.borderColor = 'rgba(217, 119, 6, 0.3)';
         }
         if (pillMobile) {
-          pillMobile.innerText = '🎉 Degustação';
-          pillMobile.style.background = 'rgba(234, 29, 44, 0.2)';
-          pillMobile.style.color = '#f87171';
+          pillMobile.innerText = '🛍️ Só Retirada';
+          pillMobile.style.background = 'rgba(217, 119, 6, 0.2)';
+          pillMobile.style.color = '#f59e0b';
         }
       }
     }
@@ -1912,6 +1904,9 @@
           try {
             const data = JSON.parse(event.data);
             if (data.tipo === 'status_loja') {
+              if (data.modoApenasRetirada !== undefined && cardapioGlobal) {
+                cardapioGlobal.modoApenasRetirada = Boolean(data.modoApenasRetirada);
+              }
               aplicarStatusLoja(data.status, data.mensagem);
             }
           } catch(e) {}
@@ -3196,6 +3191,12 @@
     let isRetiradaBalcao = false;
 
     function definirTipoPedido(tipo) {
+      if (tipo === 'entrega' && cardapioGlobal && cardapioGlobal.modoApenasRetirada) {
+        alert('🛍️ No momento nosso site está aceitando pedidos EXCLUSIVAMENTE para Retirada no Balcão!\n\nPor favor, venha retirar seu lanche quentinho na Rua Virgínio Vescovi, 400 - Casa A, Jardim Tamoio.');
+        definirTipoPedido('retirada');
+        return;
+      }
+
       const btnEntrega = document.getElementById('btnTipoEntrega');
       const btnRetirada = document.getElementById('btnTipoRetirada');
       const secaoEndereco = document.getElementById('secaoEnderecoEntrega');
@@ -3385,7 +3386,6 @@
     }
 
     function recalcularTotaisCarrinho() {
-      const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
       const subtotal = carrinho.reduce((acc, item) => acc + item.preco, 0);
 
       const inputBairro = document.getElementById('clienteBairro');
@@ -3399,7 +3399,7 @@
       const atingeMinimoFreteGratis = subtotal >= 30.00;
 
       let taxa = 5.00;
-      if (isModoEvento || isRetiradaBalcao) {
+      if (isRetiradaBalcao) {
         taxa = 0.00;
       } else if (isBairroPromo && atingeMinimoFreteGratis) {
         taxa = 0.00;
@@ -3505,19 +3505,20 @@
         container.appendChild(btnMais);
       }
 
-      const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
-      const blocoEvento = document.getElementById('blocoEventoPresencial');
-      const blocoEntrega = document.getElementById('blocoEntregaNormal');
-      const secaoEnd = document.getElementById('secaoEnderecoEntrega');
-
-      if (isModoEvento) {
-        if (blocoEvento) blocoEvento.style.display = 'block';
-        if (blocoEntrega) blocoEntrega.style.display = 'none';
-        if (secaoEnd) secaoEnd.style.display = 'none';
+      if (cardapioGlobal && cardapioGlobal.modoApenasRetirada) {
+        definirTipoPedido('retirada');
+        const btnEntrega = document.getElementById('btnTipoEntrega');
+        if (btnEntrega) {
+          btnEntrega.style.opacity = '0.4';
+          btnEntrega.style.cursor = 'not-allowed';
+          btnEntrega.title = 'Entregas temporariamente pausadas. Aceitando exclusivamente pedidos para Retirada no Balcão!';
+        }
       } else {
-        if (blocoEvento) blocoEvento.style.display = 'none';
-        if (blocoEntrega) blocoEntrega.style.display = 'block';
-        if (secaoEnd && !isRetiradaBalcao) secaoEnd.style.display = 'block';
+        const btnEntrega = document.getElementById('btnTipoEntrega');
+        if (btnEntrega) {
+          btnEntrega.style.opacity = '1';
+          btnEntrega.style.cursor = 'pointer';
+        }
       }
 
       const { total } = recalcularTotaisCarrinho();
@@ -3962,12 +3963,14 @@
 
       const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
 
-      if (isModoEvento) {
-        if (!nome || !telefone) {
-          alert('Por favor, informe seu Nome e WhatsApp/Telefone para identificarmos seu pedido na degustação!');
+      if (!isRetiradaBalcao) {
+        // Trava se o restaurante estiver no modo Apenas Retirada no Balcão
+        if (cardapioGlobal && cardapioGlobal.modoApenasRetirada) {
+          alert('🛍️ No momento nosso site está aceitando pedidos EXCLUSIVAMENTE para Retirada no Balcão!\n\nPor favor, selecione a opção "Retirar no Balcão" no topo para retirar seu pedido na Rua Virgínio Vescovi, 400 - Casa A.');
+          definirTipoPedido('retirada');
           return;
         }
-      } else if (!isRetiradaBalcao) {
+
         // Validação de horário de entrega: encerra às 21h30
         try {
           const agoraSP = new Date();
@@ -4004,9 +4007,7 @@
         }
       }
 
-      const enderecoCompleto = isModoEvento
-        ? 'Presencial: Rua Virgínio Vescovi, 400 - Casa A (Jd. Tamoio)'
-        : (isRetiradaBalcao ? 'Rua Virgínio Vescovi, 400 - Casa A' : `${rua}, nº ${numero}`);
+      const enderecoCompleto = isRetiradaBalcao ? 'Rua Virgínio Vescovi, 400 - Casa A' : `${rua}, nº ${numero}`;
       
       const { subtotal, valorDesconto, taxa, total } = recalcularTotaisCarrinho();
 
@@ -4024,10 +4025,10 @@
       const pedidoPayload = {
         cliente: { nome, telefone },
         entrega: {
-          tipo: isModoEvento ? 'Presencial / Degustação' : (isRetiradaBalcao ? 'Retirada' : 'Entrega'),
+          tipo: isRetiradaBalcao ? 'Retirada' : 'Entrega',
           endereco: enderecoCompleto,
-          bairro: isModoEvento ? 'Jardim Tamoio (Presencial)' : (isRetiradaBalcao ? 'Jardim Tamoio' : bairro),
-          referencia: isModoEvento ? 'Noite de Degustação da Família' : (isRetiradaBalcao ? 'Retirada no Balcão' : ref),
+          bairro: isRetiradaBalcao ? 'Jardim Tamoio' : bairro,
+          referencia: isRetiradaBalcao ? 'Retirada no Balcão (Casa A)' : ref,
           cep: isModoEvento ? '13101-259' : (isRetiradaBalcao ? '13101-259' : cep),
           taxa
         },

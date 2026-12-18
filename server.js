@@ -521,7 +521,7 @@ try {
   console.error('[STATUS LOJA] Erro ao ler status_loja.json:', e.message);
 }
 
-function salvarStatusLoja(novoStatus, mensagem = '', modoEvento = undefined, eventoConfig = undefined) {
+function salvarStatusLoja(novoStatus, mensagem = '', modoApenasRetirada = undefined) {
   let msgPadrao = '';
   if (novoStatus === 'pausada') {
     msgPadrao = 'Cozinha em pausa temporária devido à alta demanda. Voltamos em instantes!';
@@ -535,14 +535,7 @@ function salvarStatusLoja(novoStatus, mensagem = '', modoEvento = undefined, eve
     ...statusLojaCache,
     status: statusFinal,
     mensagem: mensagem !== undefined && mensagem !== null && mensagem !== '' ? mensagem : (novoStatus ? msgPadrao : statusLojaCache.mensagem),
-    modoEvento: modoEvento !== undefined ? Boolean(modoEvento) : Boolean(statusLojaCache.modoEvento),
-    eventoConfig: eventoConfig || statusLojaCache.eventoConfig || {
-      titulo: '🌭 Noite de Degustação da Família ! 🥤',
-      subtitulo: 'Sábado 28/11 a partir das 19h • Local: Rua Virgínio Vescovi, 400 - Casa A',
-      precoFixoPessoa: 20.00,
-      precoSobremesaExtra: 5.00,
-      chavePix: 'omordidaco@gmail.com'
-    },
+    modoApenasRetirada: modoApenasRetirada !== undefined ? Boolean(modoApenasRetirada) : Boolean(statusLojaCache.modoApenasRetirada),
     atualizadoEm: new Date().toISOString()
   };
 
@@ -552,7 +545,7 @@ function salvarStatusLoja(novoStatus, mensagem = '', modoEvento = undefined, eve
     console.error('[STATUS LOJA] Erro ao gravar status_loja.json:', e.message);
   }
 
-  console.log(`[STATUS LOJA] Loja alterada para: ${statusLojaCache.status.toUpperCase()} (Modo Evento: ${statusLojaCache.modoEvento})`);
+  console.log(`[STATUS LOJA] Loja alterada para: ${statusLojaCache.status.toUpperCase()} (Apenas Retirada: ${statusLojaCache.modoApenasRetirada})`);
 
   // Notifica imediatamente via SSE a todos os clientes conectados (cozinha e clientes)
   sseClients.forEach(client => {
@@ -902,53 +895,22 @@ app.get('/cozinha', (req, res) => {
 });
 
 // Rotas de Status Operacional da Loja (Aberta, Pausada, Fechada)
-app.get(['/api/status-loja', '/status-loja'], (req, res) => {
+app.get(['/api/status-loja', '/status-loja', '/api/restaurante/status', '/restaurante/status'], (req, res) => {
   res.json(statusLojaCache);
 });
 
-app.post(['/api/status-loja', '/status-loja'], (req, res) => {
-  const { status, mensagem, modoEvento, eventoConfig } = req.body || {};
+app.post(['/api/status-loja', '/status-loja', '/api/restaurante/status', '/restaurante/status'], (req, res) => {
+  const { status, mensagem, modoApenasRetirada } = req.body || {};
   if (status && !['aberta', 'pausada', 'fechada'].includes(status)) {
     return res.status(400).json({ error: 'Status inválido. Use "aberta", "pausada" ou "fechada".' });
   }
-  salvarStatusLoja(status, mensagem, modoEvento, eventoConfig);
+  salvarStatusLoja(status, mensagem, modoApenasRetirada);
   res.json({ success: true, ...statusLojaCache });
 });
 
-// Obter Cardápio (Injeta o status da loja, modo evento e garante ordenação do mais barato ao mais caro em cada categoria)
+// Obter Cardápio (Injeta o status da loja, modo apenas retirada e garante ordenação do mais barato ao mais caro em cada categoria)
 app.get(['/api/cardapio', '/cardapio'], (req, res) => {
   let categoriasBase = CARDAPIO.categorias;
-
-  if (statusLojaCache.modoEvento) {
-    // No modo evento, remove todos os combos e ajusta o cardapio para a Noite de Degustacao
-    categoriasBase = CARDAPIO.categorias
-      .filter(cat => cat.id !== 'combos')
-      .map(cat => {
-        if (cat.id === 'hotdogs') {
-          return {
-            ...cat,
-            nome: "🌭 Escolha o seu Hot Dog (R$ 20,00 • Bebida em Lata Inclusa)",
-            itens: cat.itens.map(i => ({
-              ...i,
-              preco: 20.00,
-              descricao: i.descricao + " • Incluso no Combo Degustação: 1 Bebida em Lata à sua escolha!"
-            }))
-          };
-        }
-        if (cat.id === 'sobremesas') {
-          return {
-            ...cat,
-            nome: "🍰 Sobremesa de Hoje (Tortinha de Limão)",
-            itens: cat.itens.filter(i => i.id.includes('limao')).map(i => ({
-              ...i,
-              preco: 5.00,
-              descricao: "Farofinha amanteigada com creme aveludado de limão fresco e raspas verdes no pote de 160ml! (Apenas R$ 5,00 hoje!)"
-            }))
-          };
-        }
-        return cat;
-      });
-  }
 
   const categoriasOrdenadas = categoriasBase.map(cat => ({
     ...cat,
@@ -960,14 +922,12 @@ app.get(['/api/cardapio', '/cardapio'], (req, res) => {
   const resposta = {
     ...CARDAPIO,
     categorias: categoriasOrdenadas,
-    modoEvento: Boolean(statusLojaCache.modoEvento),
-    eventoConfig: statusLojaCache.eventoConfig,
+    modoApenasRetirada: Boolean(statusLojaCache.modoApenasRetirada),
     restaurante: {
       ...CARDAPIO.restaurante,
       statusLoja: statusLojaCache.status,
       mensagemLoja: statusLojaCache.mensagem,
-      modoEvento: Boolean(statusLojaCache.modoEvento),
-      eventoConfig: statusLojaCache.eventoConfig
+      modoApenasRetirada: Boolean(statusLojaCache.modoApenasRetirada)
     }
   };
   res.json(resposta);
@@ -1158,6 +1118,14 @@ app.post(['/api/pedidos', '/pedidos'], async (req, res) => {
   }
   if (statusLojaCache.status === 'pausada') {
     return res.status(400).json({ error: 'Cozinha em pausa temporária devido à alta demanda. Aguarde alguns instantes e tente novamente!' });
+  }
+
+  const body = req.body || {};
+  const isRetirada = Boolean(body.entrega && (body.entrega.tipo === 'Retirada' || (body.entrega.endereco && body.entrega.endereco.includes('Balcão'))));
+
+  // Trava operacional do Modo Apenas Retirada no Balcão
+  if (statusLojaCache.modoApenasRetirada && !isRetirada) {
+    return res.status(400).json({ error: '🛍️ No momento nosso site está aceitando pedidos EXCLUSIVAMENTE para Retirada no Balcão! Por favor, selecione a opção "Retirar no Balcão" no topo do carrinho.' });
   }
 
   // Validação de horário oficial de Campinas/SP (America/Sao_Paulo):
