@@ -275,12 +275,12 @@ async function sincronizarCardapioCompleto() {
     },
     {
       app_item_id: 'dog_cremoso',
-      item_name: 'Mordidaço Cremoso',
+      item_name: 'Mordidaço Frango com Catupiry Original',
       price: 2990,
       activity_price: 2890,
       status: 1,
       is_sold_separately: true,
-      short_desc: 'Pão macio Bambini (70g/18cm), 1 salsicha Sadia, frango desfiado temperado, Catupiry® Original cremoso, purê artesanal, maionese Hellmann\'s, milho, vinagrete e batata palha.',
+      short_desc: 'Pão macio Bambini (70g/18cm), 1 salsicha Sadia, frango desfiado temperado artesanal, Catupiry® Original cremoso legítimo, purê artesanal, maionese Hellmann\'s, milho, vinagrete e batata palha.',
       app_modifier_group_ids: ['mg_formato', 'mg_molhos_solo', 'mg_retirar', 'mg_adicionais']
     },
     {
