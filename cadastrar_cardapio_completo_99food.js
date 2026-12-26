@@ -55,7 +55,7 @@ async function sincronizarCardapioCompleto() {
         'agua_mineral_sem_gas', 'agua_mineral_com_gas',
         'refri_coca_lata',
         'suco_delvalle_goiaba', 'suco_delvalle_pessego', 'suco_delvalle_limon',
-        'cerveja_original_lata', 'cerveja_heineken_ln',
+        'cerveja_heineken_ln',
         'refri_guarana_1500ml', 'refri_coca_2500ml'
       ]
     },
@@ -363,7 +363,6 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'suco_delvalle_goiaba', item_name: 'Suco Del Valle Goiaba 290ml (Lata)', price: 850, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/dell_valle_goiaba.jpg', short_desc: 'Lata 290ml gelada' },
     { app_item_id: 'suco_delvalle_pessego', item_name: 'Suco Del Valle Pêssego 290ml (Lata)', price: 850, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/dell_valle_pessego.jpg', short_desc: 'Lata 290ml gelada' },
     { app_item_id: 'suco_delvalle_limon', item_name: 'Refresco Del Valle Limon Tropical 290ml', price: 850, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/dell_valle_limonada.jpg', short_desc: 'Lata 290ml refrescante e gelada' },
-    { app_item_id: 'cerveja_original_lata', item_name: 'Cerveja Original 350ml (Lata)', price: 990, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/original_lata.webp', short_desc: 'Lata 350ml trincando de gelada' },
     { app_item_id: 'cerveja_heineken_ln', item_name: 'Cerveja Heineken 330ml (Long Neck)', price: 1290, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/heineken_longneck.jpg', short_desc: 'Long Neck 330ml gelada' },
     { app_item_id: 'refri_guarana_1500ml', item_name: 'Guaraná Antarctica 1,5 Litros (Normal ou Zero)', price: 1490, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/guarana_15_litros.jpg', short_desc: 'Garrafa 1,5 Litros gelada. Escolha Tradicional ou Zero Açúcar/Diet.', app_modifier_group_ids: ['mg_versao_guarana_15'] },
     { app_item_id: 'refri_coca_2500ml', item_name: 'Coca-Cola 2,5 Litros (Normal ou Zero)', price: 2190, status: 1, is_sold_separately: true, head_img: 'https://omordidaco.com.br/assets/produtos/coca_cola_2_5_litros.webp', short_desc: 'Garrafa 2,5 Litros tamanho família gelada. Escolha Normal (Original) ou Zero Açúcar.', app_modifier_group_ids: ['mg_versao_coca_25'] }
