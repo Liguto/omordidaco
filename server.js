@@ -819,7 +819,8 @@ const CARDAPIO = {
           preco: 15.90,
           destaque: true,
           isSobremesa: true,
-          imagem: "assets/produtos/escondidinho_nutella.jpg"
+          imagem: "assets/produtos/escondidinho_nutella.jpg",
+          disponivel: false
         }
       ]
     },
