@@ -3384,7 +3384,8 @@
     }
 
     function recalcularTotaisCarrinho() {
-      const subtotal = carrinho.reduce((acc, item) => acc + item.preco, 0);
+      const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
+      const subtotal = carrinho.reduce((acc, item) => acc + (Number(item.preco) || 0), 0);
 
       const inputBairro = document.getElementById('clienteBairro');
       const nomeBairro = inputBairro ? inputBairro.value.trim() : '';
@@ -3473,80 +3474,90 @@
     }
 
     function abrirCarrinho() {
-      const container = document.getElementById('carrinhoItensList');
-      container.innerHTML = '';
-
-      carrinho.forEach((item, index) => {
-        const row = document.createElement('div');
-        row.className = 'cart-row';
-        row.innerHTML = `
-          <div style="flex: 1; padding-right: 8px;">
-            <div class="cart-row-title">${item.nome}</div>
-            ${item.formato ? `<div class="cart-row-sub">Formato: ${item.formato}</div>` : ''}
-            ${item.observacoes ? `<div class="cart-row-sub">Obs: ${item.observacoes}</div>` : ''}
-          </div>
-          <div class="cart-row-actions" style="display: flex; align-items: center; gap: 6px;">
-            <strong style="color: var(--primary-dark); font-size: 14.5px; white-space: nowrap;">R$ ${item.preco.toFixed(2).replace('.', ',')}</strong>
-            <button type="button" class="btn-qty" onclick="duplicarItemCarrinho(${index})" title="Pedir mais 1 igual" style="background: #f1f5f9; color: #15803d; font-weight: 900; border: 1.5px solid #cbd5e1; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;">+</button>
-            <button type="button" class="btn-qty" onclick="removerItemCarrinho(${index})" title="Remover item" style="background: #fef2f2; color: #dc2626; font-weight: 900; border: 1.5px solid #fecaca; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center;">✕</button>
-          </div>
-        `;
-        container.appendChild(row);
-      });
-
-      if (carrinho.length > 0) {
-        const btnMais = document.createElement('button');
-        btnMais.type = 'button';
-        btnMais.style.cssText = 'width: 100%; margin-top: 6px; margin-bottom: 12px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 800; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;';
-        btnMais.innerHTML = '<span>➕</span> <span>Adicionar Mais Itens ao Pedido</span>';
-        btnMais.onclick = () => fecharModal('checkoutModal');
-        container.appendChild(btnMais);
-      }
-
-      if (cardapioGlobal && cardapioGlobal.modoApenasRetirada) {
-        definirTipoPedido('retirada');
-        const btnEntrega = document.getElementById('btnTipoEntrega');
-        if (btnEntrega) {
-          btnEntrega.style.opacity = '0.4';
-          btnEntrega.style.cursor = 'not-allowed';
-          btnEntrega.title = 'Entregas temporariamente pausadas. Aceitando exclusivamente pedidos para Retirada no Balcão!';
-        }
-      } else {
-        const btnEntrega = document.getElementById('btnTipoEntrega');
-        if (btnEntrega) {
-          btnEntrega.style.opacity = '1';
-          btnEntrega.style.cursor = 'pointer';
-        }
-      }
-
-      const { total } = recalcularTotaisCarrinho();
-
-      // Auto-preencher dados do cliente recorrente
       try {
-        const dadosSalvos = localStorage.getItem('mordidaco_cliente');
-        if (dadosSalvos) {
-          const d = JSON.parse(dadosSalvos);
-          const elNome = document.getElementById('clienteNome');
-          const elTel = document.getElementById('clienteTelefone');
-          const elCep = document.getElementById('clienteCep');
-          const elRua = document.getElementById('clienteRua');
-          const elNum = document.getElementById('clienteNumero');
-          const elBairro = document.getElementById('clienteBairro');
-          const elRef = document.getElementById('clienteRef');
-          if (!elNome.value && d.nome) elNome.value = d.nome;
-          if (!elTel.value && d.telefone) elTel.value = d.telefone;
-          if (!elCep.value && d.cep) elCep.value = d.cep;
-          if (!elRua.value && d.rua) elRua.value = d.rua;
-          if (!elNum.value && d.numero) elNum.value = d.numero;
-          if (!elBairro.value && d.bairro) elBairro.value = d.bairro;
-          if (!elRef.value && d.referencia) elRef.value = d.referencia;
-          const aviso = document.getElementById('avisoDadosSalvos');
-          if (aviso) aviso.style.display = 'flex';
-        }
-      } catch (e) {}
+        const container = document.getElementById('carrinhoItensList');
+        if (container) {
+          container.innerHTML = '';
 
-      dispararPixel('InitiateCheckout', { value: total, currency: 'BRL', num_items: carrinho.length });
-      definirTipoPedido(isRetiradaBalcao ? 'retirada' : 'entrega');
+          carrinho.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.className = 'cart-row';
+            const precoFormatado = (Number(item.preco) || 0).toFixed(2).replace('.', ',');
+            row.innerHTML = `
+              <div style="flex: 1; padding-right: 8px;">
+                <div class="cart-row-title">${item.nome}</div>
+                ${item.formato ? `<div class="cart-row-sub">Formato: ${item.formato}</div>` : ''}
+                ${item.observacoes ? `<div class="cart-row-sub">Obs: ${item.observacoes}</div>` : ''}
+              </div>
+              <div class="cart-row-actions" style="display: flex; align-items: center; gap: 6px;">
+                <strong style="color: var(--primary-dark); font-size: 14.5px; white-space: nowrap;">R$ ${precoFormatado}</strong>
+                <button type="button" class="btn-qty" onclick="duplicarItemCarrinho(${index})" title="Pedir mais 1 igual" style="background: #f1f5f9; color: #15803d; font-weight: 900; border: 1.5px solid #cbd5e1; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;">+</button>
+                <button type="button" class="btn-qty" onclick="removerItemCarrinho(${index})" title="Remover item" style="background: #fef2f2; color: #dc2626; font-weight: 900; border: 1.5px solid #fecaca; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center;">✕</button>
+              </div>
+            `;
+            container.appendChild(row);
+          });
+
+          if (carrinho.length > 0) {
+            const btnMais = document.createElement('button');
+            btnMais.type = 'button';
+            btnMais.style.cssText = 'width: 100%; margin-top: 6px; margin-bottom: 12px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 800; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;';
+            btnMais.innerHTML = '<span>➕</span> <span>Adicionar Mais Itens ao Pedido</span>';
+            btnMais.onclick = () => fecharModal('checkoutModal');
+            container.appendChild(btnMais);
+          }
+        }
+
+        if (cardapioGlobal && cardapioGlobal.modoApenasRetirada) {
+          definirTipoPedido('retirada');
+          const btnEntrega = document.getElementById('btnTipoEntrega');
+          if (btnEntrega) {
+            btnEntrega.style.opacity = '0.4';
+            btnEntrega.style.cursor = 'not-allowed';
+            btnEntrega.title = 'Entregas temporariamente pausadas. Aceitando exclusivamente pedidos para Retirada no Balcão!';
+          }
+        } else {
+          const btnEntrega = document.getElementById('btnTipoEntrega');
+          if (btnEntrega) {
+            btnEntrega.style.opacity = '1';
+            btnEntrega.style.cursor = 'pointer';
+          }
+        }
+
+        const { total } = recalcularTotaisCarrinho();
+
+        // Auto-preencher dados do cliente recorrente
+        try {
+          const dadosSalvos = localStorage.getItem('mordidaco_cliente');
+          if (dadosSalvos) {
+            const d = JSON.parse(dadosSalvos);
+            const elNome = document.getElementById('clienteNome');
+            const elTel = document.getElementById('clienteTelefone');
+            const elCep = document.getElementById('clienteCep');
+            const elRua = document.getElementById('clienteRua');
+            const elNum = document.getElementById('clienteNumero');
+            const elBairro = document.getElementById('clienteBairro');
+            const elRef = document.getElementById('clienteRef');
+            if (elNome && !elNome.value && d.nome) elNome.value = d.nome;
+            if (elTel && !elTel.value && d.telefone) elTel.value = d.telefone;
+            if (elCep && !elCep.value && d.cep) elCep.value = d.cep;
+            if (elRua && !elRua.value && d.rua) elRua.value = d.rua;
+            if (elNum && !elNum.value && d.numero) elNum.value = d.numero;
+            if (elBairro && !elBairro.value && d.bairro) elBairro.value = d.bairro;
+            if (elRef && !elRef.value && d.referencia) elRef.value = d.referencia;
+            const aviso = document.getElementById('avisoDadosSalvos');
+            if (aviso) aviso.style.display = 'flex';
+          }
+        } catch (e) {}
+
+        try {
+          dispararPixel('InitiateCheckout', { value: total, currency: 'BRL', num_items: carrinho.length });
+        } catch(e) {}
+
+        definirTipoPedido(isRetiradaBalcao ? 'retirada' : 'entrega');
+      } catch (e) {
+        console.error('Erro na abertura do carrinho:', e);
+      }
       abrirModal('checkoutModal');
     }
 
