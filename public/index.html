@@ -3962,26 +3962,12 @@
       const isModoEvento = Boolean(cardapioGlobal && cardapioGlobal.modoEvento);
 
       if (!isRetiradaBalcao) {
-        // Trava se o restaurante estiver no modo Apenas Retirada no Balcão
+        // Trava se o restaurante estiver manualmente no modo Apenas Retirada no Balcão (via KDS)
         if (cardapioGlobal && cardapioGlobal.modoApenasRetirada) {
           alert('🛍️ No momento nosso site está aceitando pedidos EXCLUSIVAMENTE para Retirada no Balcão!\n\nPor favor, selecione a opção "Retirar no Balcão" no topo para retirar seu pedido na Rua Virgínio Vescovi, 400 - Casa A.');
           definirTipoPedido('retirada');
           return;
         }
-
-        // Validação de horário de entrega: encerra às 21h30
-        try {
-          const agoraSP = new Date();
-          const horaSPStr = agoraSP.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
-          const [horaH, horaM] = horaSPStr.split(':').map(Number);
-          const minutosNoDia = (horaH * 60) + horaM;
-
-          // Entre 21h31 e 22h30: Entrega encerrada, mas Retirada no Balcão continua ABERTA!
-          if (minutosNoDia > 1290 && minutosNoDia < 1350) {
-            alert('🛵 Nossos pedidos para Entrega (Delivery) encerram às 21h30!\n\nNo momento (até às 22h30), estamos abertos exclusivamente para Retirada no Balcão!\n\nPor favor, selecione a opção "Retirar no Balcão" para retirar seu pedido quentinho na Rua Virgínio Vescovi, 400 - Casa A!');
-            return;
-          }
-        } catch(e) {}
 
         if (!nome || !telefone || !rua || !numero || !bairro) {
           alert('Por favor, preencha todos os campos obrigatórios de entrega (Nome, Telefone, Rua, Número e Bairro).');
@@ -4027,7 +4013,7 @@
           endereco: enderecoCompleto,
           bairro: isRetiradaBalcao ? 'Jardim Tamoio' : bairro,
           referencia: isRetiradaBalcao ? 'Retirada no Balcão (Casa A)' : ref,
-          cep: isModoEvento ? '13101-259' : (isRetiradaBalcao ? '13101-259' : cep),
+          cep: isRetiradaBalcao ? '13101-259' : (cep || '13101-259'),
           taxa
         },
         itens: carrinho,
@@ -4045,7 +4031,10 @@
           body: JSON.stringify(pedidoPayload)
         });
 
-        if (!res.ok) throw new Error('Falha ao enviar pedido');
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Falha ao enviar pedido para o restaurante');
+        }
         const pedidoCriado = await res.json();
         ultimoPedidoCriadoId = pedidoCriado.id;
         if (!pedidoCriado.statusAtualizadoEm) {
@@ -4144,7 +4133,7 @@
         // Inicia o rastreador ao vivo na tela imediatamente
         iniciarRastreamentoAoVivo(pedidoCriado.id, pedidoCriado);
       } catch (err) {
-        alert('Erro ao enviar pedido para o restaurante. Verifique sua conexão.');
+        alert(err.message || 'Erro ao enviar pedido para o restaurante. Verifique sua conexão.');
       }
     }
 

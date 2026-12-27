@@ -1123,28 +1123,10 @@ app.post(['/api/pedidos', '/pedidos'], async (req, res) => {
   const body = req.body || {};
   const isRetirada = Boolean(body.entrega && (body.entrega.tipo === 'Retirada' || (body.entrega.endereco && body.entrega.endereco.includes('Balcão'))));
 
-  // Trava operacional do Modo Apenas Retirada no Balcão
+  // Trava operacional do Modo Apenas Retirada no Balcão (acionada manualmente pelo KDS)
   if (statusLojaCache.modoApenasRetirada && !isRetirada) {
     return res.status(400).json({ error: '🛍️ No momento nosso site está aceitando pedidos EXCLUSIVAMENTE para Retirada no Balcão! Por favor, selecione a opção "Retirar no Balcão" no topo do carrinho.' });
   }
-
-  // Validação de horário oficial de Campinas/SP (America/Sao_Paulo):
-  // Entregas até às 21h30 (1290 min). Retirada no Balcão estende até 22h30 (1350 min).
-  try {
-    const agoraSP = new Date();
-    const horaSP = agoraSP.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
-    const [h, m] = horaSP.split(':').map(Number);
-    const minDia = (h * 60) + m;
-
-    const body = req.body || {};
-    const isRetirada = Boolean(body.entrega && (body.entrega.tipo === 'Retirada' || (body.entrega.endereco && body.entrega.endereco.includes('Balcão'))));
-
-    if (!statusLojaCache.modoEvento && statusLojaCache.status === 'aberta') {
-      if (!isRetirada && minDia > 1290 && minDia < 1350) {
-        return res.status(400).json({ error: '🛵 Nossos pedidos para Entrega encerram às 21h30! Selecione a opção "Retirar no Balcão" para retirar seu pedido até às 22h30!' });
-      }
-    }
-  } catch(e) {}
 
   recarregarPedidosDoDisco();
   if (KV_URL && KV_TOKEN) {
