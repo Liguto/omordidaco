@@ -2721,15 +2721,27 @@
           const isCasal = item.id === 'combo-casal' || item.id === 'combo-casal-vip';
 
           let cotaTexto = 'Até 2 Grátis';
+          let opt1 = '🌿 1x Maionese de Ervas + 🫒 1x Azeitona Azapa';
+          let val1 = '1x Ervas + 1x Azeitona';
+          let opt2 = '🌿 2x Maionese de Ervas Frescas (Só Molho Verde)';
+          let val2 = '2x Ervas';
           let opt3 = '🫒 2x Maionese de Azeitona Azapa (Só Azeitona)';
           let val3 = '2x Azeitona';
 
           if (isFamilia) {
             cotaTexto = 'Até 6 Grátis (2 por lanche)';
+            opt1 = '🌿 3x Maionese de Ervas + 🫒 3x Azeitona Azapa';
+            val1 = '3x Ervas + 3x Azeitona';
+            opt2 = '🌿 6x Maionese de Ervas Frescas (Só Verde)';
+            val2 = '6x Ervas';
             opt3 = '🫒 6x Maionese de Azeitona Azapa (Só Azeitona)';
             val3 = '6x Azeitona';
           } else if (isCasal) {
             cotaTexto = 'Até 4 Grátis (2 por lanche)';
+            opt1 = '🌿 2x Maionese de Ervas + 🫒 2x Azeitona Azapa';
+            val1 = '2x Ervas + 2x Azeitona';
+            opt2 = '🌿 4x Maionese de Ervas Frescas (Só Verde)';
+            val2 = '4x Ervas';
             opt3 = '🫒 4x Maionese de Azeitona Azapa (Só Azeitona)';
             val3 = '4x Azeitona';
           }
@@ -2742,18 +2754,27 @@
                 </label>
                 <span style="font-size: 11px; font-weight: 800; color: #15803d; background: #dcfce7; padding: 2px 8px; border-radius: 6px;">${cotaTexto}</span>
               </div>
-              <div style="font-size: 11px; font-weight: 800; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; border-radius: 6px; padding: 4px 8px; margin-bottom: 8px;">
-                ⚠️ Maionese Verde esgotada hoje! Servindo exclusivamente nossa deliciosa Maionese de Azeitona Preta Azapa.
-              </div>
-              <p style="font-size: 11.5px; color: #64748b; margin: 0 0 8px 0;">Selecione seus molhos cortesia:</p>
+              <p style="font-size: 11.5px; color: #64748b; margin: 0 0 8px 0;">Selecione os molhos artesanais inclusos gratuitamente:</p>
               <div style="display: flex; flex-direction: column; gap: 6px;">
-                <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; border-radius: 8px; background: #ffffff; border: 1.5px solid #15803d;">
-                  <input type="radio" name="opcaoMolhoCortesia" value="${val3}" checked onchange="recalcularPrecoModal()">
+                <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1;">
+                  <input type="radio" name="opcaoMolhoCortesia" value="${val1}" checked onchange="recalcularPrecoModal()">
+                  <span style="font-size: 12px;">${opt1} • <strong style="color:#15803d;">Grátis</strong></span>
+                </label>
+                <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1;">
+                  <input type="radio" name="opcaoMolhoCortesia" value="${val2}" onchange="recalcularPrecoModal()">
+                  <span style="font-size: 12px;">${opt2} • <strong style="color:#15803d;">Grátis</strong></span>
+                </label>
+                <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1;">
+                  <input type="radio" name="opcaoMolhoCortesia" value="${val3}" onchange="recalcularPrecoModal()">
                   <span style="font-size: 12px;">${opt3} • <strong style="color:#15803d;">Grátis</strong></span>
                 </label>
                 <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1;">
+                  <input type="radio" name="opcaoMolhoCortesia" value="1x Ervas" onchange="recalcularPrecoModal()">
+                  <span style="font-size: 12px;">🌿 Apenas 1x Maionese de Ervas Frescas (1 Pote Verde) • <strong style="color:#15803d;">Grátis</strong></span>
+                </label>
+                <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1;">
                   <input type="radio" name="opcaoMolhoCortesia" value="1x Azeitona" onchange="recalcularPrecoModal()">
-                  <span style="font-size: 12px;">🫒 Apenas 1x Maionese de Azeitona Azapa (1 Pote) • <strong style="color:#15803d;">Grátis</strong></span>
+                  <span style="font-size: 12px;">🫒 Apenas 1x Maionese de Azeitona Azapa (1 Pote Azeitona) • <strong style="color:#15803d;">Grátis</strong></span>
                 </label>
                 <label class="check-option" style="cursor: pointer; margin: 0; padding: 8px 10px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1;">
                   <input type="radio" name="opcaoMolhoCortesia" value="Sem Molhos" onchange="recalcularPrecoModal()">
@@ -2765,7 +2786,7 @@
               <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center;">
                 <div>
                   <span style="font-size: 12px; font-weight: 800; color: #334155;">Deseja mais molho além da cortesia?</span><br>
-                  <small style="font-size: 11px; color: #64748b;">+ R$ 3,50 por pote extra de 30ml (Azeitona Azapa)</small>
+                  <small style="font-size: 11px; color: #64748b;">+ R$ 3,50 por pote extra de 30ml</small>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <button type="button" onclick="alterarQtdMolhoExtra(-1)" style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;">-</button>

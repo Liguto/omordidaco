@@ -77,18 +77,18 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'mod_prato', item_name: '🥣 No Prato', price: 200, status: 1, is_sold_separately: false, short_desc: 'Sem pão! +40g de purê artesanal e kit talheres (garfo + faca)' },
 
     // Molhos Cortesia da Casa - Solos e Dogs (1 lanche)
-    { app_item_id: 'mod_molho_solo_misto', item_name: '🌿 1x Molho Verde + 🫒 1x Molho Azeitona', price: 0, status: 2, is_sold_separately: false },
-    { app_item_id: 'mod_molho_solo_verde', item_name: '🌿 2x Molho Verde de Ervas (Só Verde)', price: 0, status: 2, is_sold_separately: false },
+    { app_item_id: 'mod_molho_solo_misto', item_name: '🌿 1x Molho Verde + 🫒 1x Molho Azeitona', price: 0, status: 1, is_sold_separately: false },
+    { app_item_id: 'mod_molho_solo_verde', item_name: '🌿 2x Molho Verde de Ervas (Só Verde)', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_molho_solo_azeitona', item_name: '🫒 2x Molho de Azeitona Azapa (Só Azeitona)', price: 0, status: 1, is_sold_separately: false },
 
     // Molhos Cortesia da Casa - Casal e Casal VIP (2 lanches)
-    { app_item_id: 'mod_molho_casal_misto', item_name: '🌿 2x Molho Verde + 🫒 2x Molho Azeitona', price: 0, status: 2, is_sold_separately: false },
-    { app_item_id: 'mod_molho_casal_verde', item_name: '🌿 4x Molho Verde de Ervas (Só Verde)', price: 0, status: 2, is_sold_separately: false },
+    { app_item_id: 'mod_molho_casal_misto', item_name: '🌿 2x Molho Verde + 🫒 2x Molho Azeitona', price: 0, status: 1, is_sold_separately: false },
+    { app_item_id: 'mod_molho_casal_verde', item_name: '🌿 4x Molho Verde de Ervas (Só Verde)', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_molho_casal_azeitona', item_name: '🫒 4x Molho de Azeitona Azapa (Só Azeitona)', price: 0, status: 1, is_sold_separately: false },
 
     // Molhos Cortesia da Casa - Família (3 lanches)
-    { app_item_id: 'mod_molho_familia_misto', item_name: '🌿 3x Molho Verde + 🫒 3x Molho Azeitona', price: 0, status: 2, is_sold_separately: false },
-    { app_item_id: 'mod_molho_familia_verde', item_name: '🌿 6x Molho Verde de Ervas (Só Verde)', price: 0, status: 2, is_sold_separately: false },
+    { app_item_id: 'mod_molho_familia_misto', item_name: '🌿 3x Molho Verde + 🫒 3x Molho Azeitona', price: 0, status: 1, is_sold_separately: false },
+    { app_item_id: 'mod_molho_familia_verde', item_name: '🌿 6x Molho Verde de Ervas (Só Verde)', price: 0, status: 1, is_sold_separately: false },
     { app_item_id: 'mod_molho_familia_azeitona', item_name: '🫒 6x Molho de Azeitona Azapa (Só Azeitona)', price: 0, status: 1, is_sold_separately: false },
 
     // Opção de Dispensar Molhos (Comum a todos)
@@ -134,7 +134,7 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'add_pure_dog1', item_name: '👉 1º Dog: + Purê de Batata Artesanal Extra (80g)', price: 490, status: 1, is_sold_separately: false },
     { app_item_id: 'add_milho_dog1', item_name: '👉 1º Dog: + Milho Verde Extra', price: 350, activity_price: 200, status: 1, is_sold_separately: false },
     { app_item_id: 'add_ervilha_dog1', item_name: '👉 1º Dog: + Ervilha Extra', price: 350, status: 1, is_sold_separately: false },
-    { app_item_id: 'add_molho_ervas_dog1', item_name: '👉 1º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 2, is_sold_separately: false },
+    { app_item_id: 'add_molho_ervas_dog1', item_name: '👉 1º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 1, is_sold_separately: false },
     { app_item_id: 'add_molho_azeitona_dog1', item_name: '👉 1º Dog: + Pote de Maionese de Azeitonas Azapa (30ml)', price: 450, status: 1, is_sold_separately: false },
     { app_item_id: 'add_batata_palha_dog1', item_name: '👉 1º Dog: + Batata Palha Crocante Extra', price: 350, status: 1, is_sold_separately: false },
 
@@ -146,7 +146,7 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'add_pure_dog2', item_name: '👉 2º Dog: + Purê de Batata Artesanal Extra (80g)', price: 490, status: 1, is_sold_separately: false },
     { app_item_id: 'add_milho_dog2', item_name: '👉 2º Dog: + Milho Verde Extra', price: 350, activity_price: 200, status: 1, is_sold_separately: false },
     { app_item_id: 'add_ervilha_dog2', item_name: '👉 2º Dog: + Ervilha Extra', price: 350, status: 1, is_sold_separately: false },
-    { app_item_id: 'add_molho_ervas_dog2', item_name: '👉 2º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 2, is_sold_separately: false },
+    { app_item_id: 'add_molho_ervas_dog2', item_name: '👉 2º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 1, is_sold_separately: false },
     { app_item_id: 'add_molho_azeitona_dog2', item_name: '👉 2º Dog: + Pote de Maionese de Azeitonas Azapa (30ml)', price: 450, status: 1, is_sold_separately: false },
     { app_item_id: 'add_batata_palha_dog2', item_name: '👉 2º Dog: + Batata Palha Crocante Extra', price: 350, status: 1, is_sold_separately: false },
 
@@ -158,7 +158,7 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'add_pure_dog3', item_name: '👉 3º Dog: + Purê de Batata Artesanal Extra (80g)', price: 490, status: 1, is_sold_separately: false },
     { app_item_id: 'add_milho_dog3', item_name: '👉 3º Dog: + Milho Verde Extra', price: 350, activity_price: 200, status: 1, is_sold_separately: false },
     { app_item_id: 'add_ervilha_dog3', item_name: '👉 3º Dog: + Ervilha Extra', price: 350, status: 1, is_sold_separately: false },
-    { app_item_id: 'add_molho_ervas_dog3', item_name: '👉 3º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 2, is_sold_separately: false },
+    { app_item_id: 'add_molho_ervas_dog3', item_name: '👉 3º Dog: + Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 1, is_sold_separately: false },
     { app_item_id: 'add_molho_azeitona_dog3', item_name: '👉 3º Dog: + Pote de Maionese de Azeitonas Azapa (30ml)', price: 450, status: 1, is_sold_separately: false },
     { app_item_id: 'add_batata_palha_dog3', item_name: '👉 3º Dog: + Batata Palha Crocante Extra', price: 350, status: 1, is_sold_separately: false },
 
@@ -352,7 +352,7 @@ async function sincronizarCardapioCompleto() {
     { app_item_id: 'add_pure', item_name: 'Purê de Batata Artesanal Extra (80g)', price: 490, status: 1, is_sold_separately: false, head_img: 'https://omordidaco.com.br/assets/produtos/pure_extra.png', short_desc: 'Purê de batata artesanal cremoso' },
     { app_item_id: 'add_milho', item_name: 'Milho Verde Extra', price: 350, status: 1, is_sold_separately: false, head_img: 'https://omordidaco.com.br/assets/produtos/milho_extra.jpg', short_desc: 'Milho verde selecionado' },
     { app_item_id: 'add_ervilha', item_name: 'Ervilha Extra', price: 350, status: 1, is_sold_separately: false, head_img: 'https://omordidaco.com.br/assets/produtos/ervilha_extra.jpg', short_desc: 'Ervilha fresca tenra' },
-    { app_item_id: 'add_molho_ervas', item_name: 'Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 2, is_sold_separately: false, head_img: 'https://omordidaco.com.br/assets/produtos/maionese_verde_extra.webp', short_desc: 'Maionese temperada com ervas frescas em potinho de 30ml' },
+    { app_item_id: 'add_molho_ervas', item_name: 'Pote de Maionese de Ervas Frescas (30ml)', price: 450, status: 1, is_sold_separately: false, head_img: 'https://omordidaco.com.br/assets/produtos/maionese_verde_extra.webp', short_desc: 'Maionese temperada com ervas frescas em potinho de 30ml' },
     { app_item_id: 'add_molho_azeitona', item_name: 'Pote de Maionese de Azeitonas Azapa (30ml)', price: 450, status: 1, is_sold_separately: false, head_img: 'https://omordidaco.com.br/assets/produtos/maionese_azeitona_extra.webp', short_desc: 'Maionese temperada com azeitonas pretas Azapa em potinho de 30ml' },
     { app_item_id: 'add_batata_palha', item_name: 'Batata Palha Crocante Extra', price: 350, status: 1, is_sold_separately: false, head_img: 'https://omordidaco.com.br/assets/produtos/batata_palha-Extra.webp', short_desc: 'Batata palha fininha crocante' },
 
@@ -426,6 +426,8 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 1,
       buy_mode: 0,
       app_mg_items: [
+        { app_item_id: 'mod_molho_solo_misto', price: 0 },
+        { app_item_id: 'mod_molho_solo_verde', price: 0 },
         { app_item_id: 'mod_molho_solo_azeitona', price: 0 },
         { app_item_id: 'mod_molho_dispensar', price: 0 }
       ]
@@ -438,6 +440,8 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 1,
       buy_mode: 0,
       app_mg_items: [
+        { app_item_id: 'mod_molho_casal_misto', price: 0 },
+        { app_item_id: 'mod_molho_casal_verde', price: 0 },
         { app_item_id: 'mod_molho_casal_azeitona', price: 0 },
         { app_item_id: 'mod_molho_dispensar', price: 0 }
       ]
@@ -450,6 +454,8 @@ async function sincronizarCardapioCompleto() {
       quantity_max_permitted: 1,
       buy_mode: 0,
       app_mg_items: [
+        { app_item_id: 'mod_molho_familia_misto', price: 0 },
+        { app_item_id: 'mod_molho_familia_verde', price: 0 },
         { app_item_id: 'mod_molho_familia_azeitona', price: 0 },
         { app_item_id: 'mod_molho_dispensar', price: 0 }
       ]
@@ -489,6 +495,7 @@ async function sincronizarCardapioCompleto() {
         { app_item_id: 'add_pure', price: 490 },
         { app_item_id: 'add_milho', price: 350 },
         { app_item_id: 'add_ervilha', price: 350 },
+        { app_item_id: 'add_molho_ervas', price: 450 },
         { app_item_id: 'add_molho_azeitona', price: 450 },
         { app_item_id: 'add_batata_palha', price: 350 }
       ]
@@ -509,6 +516,7 @@ async function sincronizarCardapioCompleto() {
         { app_item_id: 'add_pure_dog1', price: 490 },
         { app_item_id: 'add_milho_dog1', price: 350 },
         { app_item_id: 'add_ervilha_dog1', price: 350 },
+        { app_item_id: 'add_molho_ervas_dog1', price: 450 },
         { app_item_id: 'add_molho_azeitona_dog1', price: 450 },
         { app_item_id: 'add_batata_palha_dog1', price: 350 }
       ]
@@ -529,6 +537,7 @@ async function sincronizarCardapioCompleto() {
         { app_item_id: 'add_pure_dog2', price: 490 },
         { app_item_id: 'add_milho_dog2', price: 350 },
         { app_item_id: 'add_ervilha_dog2', price: 350 },
+        { app_item_id: 'add_molho_ervas_dog2', price: 450 },
         { app_item_id: 'add_molho_azeitona_dog2', price: 450 },
         { app_item_id: 'add_batata_palha_dog2', price: 350 }
       ]
@@ -549,6 +558,7 @@ async function sincronizarCardapioCompleto() {
         { app_item_id: 'add_pure_dog3', price: 490 },
         { app_item_id: 'add_milho_dog3', price: 350 },
         { app_item_id: 'add_ervilha_dog3', price: 350 },
+        { app_item_id: 'add_molho_ervas_dog3', price: 450 },
         { app_item_id: 'add_molho_azeitona_dog3', price: 450 },
         { app_item_id: 'add_batata_palha_dog3', price: 350 }
       ]

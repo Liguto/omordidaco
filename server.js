@@ -879,7 +879,7 @@ const CARDAPIO = {
         { id: "add-salsicha", nome: "1 Salsicha Sadia Extra", preco: 3.50, imagem: "assets/produtos/salsicha_extra.jpg" },
         { id: "add-parmesao", nome: "Parmesão Ralado Fresco (20g)", preco: 3.50, imagem: "assets/produtos/parmesao_extra.jpg" },
         { id: "add-pure", nome: "Purê de Batata Artesanal Extra (80g)", preco: 3.50, imagem: "assets/produtos/pure_extra.png" },
-        { id: "add-molho-ervas", nome: "Pote de Maionese de Ervas Frescas (30ml)", preco: 3.50, imagem: "assets/produtos/maionese_verde_extra.webp", disponivel: false },
+        { id: "add-molho-ervas", nome: "Pote de Maionese de Ervas Frescas (30ml)", preco: 3.50, imagem: "assets/produtos/maionese_verde_extra.webp" },
         { id: "add-molho-azeitona", nome: "Pote de Maionese de Azeitonas Azapa (30ml)", preco: 3.50, imagem: "assets/produtos/maionese_azeitona_extra.webp" },
         { id: "add-calabresa", nome: "Calabresa Ralada Douradinha (40g)", preco: 4.50, imagem: "assets/produtos/calabresa_ralada.jpg" },
         { id: "add-catupiry", nome: "Catupiry Original Extra (40g)", preco: 5.00, imagem: "assets/produtos/catupiry_extra.jpg" },
