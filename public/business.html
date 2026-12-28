@@ -1323,21 +1323,21 @@
         </div>
       </div>
 
-      <!-- SUB-ABAS DA SEÇÃO 99FOOD (SEM SCROLL HORIZONTAL) -->
+      <!-- SUB-ABAS DA SEÇÃO 99FOOD (PADRÃO IDÊNTICO AO IFOOD) -->
       <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; flex-wrap: wrap;">
-        <button class="subtab-99-btn active" id="btnSubtab99Graficos" onclick="trocarSubAba99('graficos')" style="background: #0284c7; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+        <button class="subtab-99-btn active" id="btnSubtab99Pedidos" onclick="trocarSubAba99('pedidos')" style="background: #f59e0b; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+          <span>📋</span> <span>Tabela de Pedidos (<span id="countSubtab99Pedidos">76</span>)</span>
+        </button>
+        <button class="subtab-99-btn" id="btnSubtab99Graficos" onclick="trocarSubAba99('graficos')" style="background: #f1f5f9; color: #475569; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
           <span>📊</span> <span>Indicadores & Gráficos</span>
         </button>
         <button class="subtab-99-btn" id="btnSubtab99Dia" onclick="trocarSubAba99('dia')" style="background: #f1f5f9; color: #475569; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-          <span>🗓️</span> <span>Fechamento Dia a Dia (7 Noites)</span>
-        </button>
-        <button class="subtab-99-btn" id="btnSubtab99Pedidos" onclick="trocarSubAba99('pedidos')" style="background: #f1f5f9; color: #475569; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-          <span>📋</span> <span>Pedidos Auditados (R$ Líquido Real)</span>
+          <span>🗓️</span> <span>Fechamento Dia a Dia</span>
         </button>
       </div>
 
       <!-- SUB-VIEW 1: GRÁFICOS E RANKING ESTRITO DE LANCHES -->
-      <div id="subView99Graficos">
+      <div id="subView99Graficos" style="display: none;">
         <!-- PAINEL DE GRÁFICOS (2 COLUNAS) -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 20px;">
           <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
@@ -1413,8 +1413,8 @@
         </div>
       </div>
 
-      <!-- SUB-VIEW 3: PEDIDOS AUDITADOS -->
-      <div id="subView99Pedidos" style="display: none;">
+      <!-- SUB-VIEW 3: PEDIDOS AUDITADOS (PADRÃO VISÍVEL IGUAL AO IFOOD) -->
+      <div id="subView99Pedidos" style="display: block;">
         <div class="data-table-card" style="margin-bottom: 20px; overflow-x: auto;">
           <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div>
@@ -1422,11 +1422,11 @@
                 📋 Auditoria Pedido a Pedido (Valores Líquidos Reais)
               </h3>
               <span style="font-size: 12px; color: #64748b;" id="tabelaPedidosSubtitulo">
-                Exibindo todos os 21 pedidos concluídos com valor líquido real no bolso em reais (R$).
+                Exibindo todos os 76 pedidos concluídos com valor líquido real no bolso em reais (R$).
               </span>
             </div>
             <span style="background: #f0fdf4; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;" id="tabelaPedidosBadge">
-              ✅ 21 de 21 Pedidos Lucrativos
+              ✅ 76 de 76 Pedidos Lucrativos
             </span>
           </div>
           <table class="data-table">
@@ -2323,7 +2323,7 @@
 
       const btnAtivo = document.getElementById('btnSubtab99' + subaba.charAt(0).toUpperCase() + subaba.slice(1));
       if (btnAtivo) {
-        btnAtivo.style.background = '#0284c7';
+        btnAtivo.style.background = '#f59e0b';
         btnAtivo.style.color = '#ffffff';
       }
 
@@ -2564,20 +2564,21 @@
 
       if (diaSelecionado === 'todos') {
         const elLbl = document.getElementById('filtroDiaLabel');
-        if (elLbl) elLbl.innerText = 'Exibindo os 21 pedidos consolidados dos 7 dias';
+        if (elLbl) elLbl.innerText = `Exibindo todos os ${totais.pedidos} pedidos consolidados dos 30 dias`;
         const elSub = document.getElementById('tabelaPedidosSubtitulo');
-        if (elSub) elSub.innerText = 'Exibindo todos os 21 pedidos concluídos com valor líquido real no bolso em reais (R$).';
+        if (elSub) elSub.innerText = `Exibindo todos os ${totais.pedidos} pedidos concluídos com valor líquido real no bolso em reais (R$).`;
         const elBdg = document.getElementById('tabelaPedidosBadge');
-        if (elBdg) elBdg.innerText = '✅ 21 de 21 Pedidos Lucrativos';
+        if (elBdg) elBdg.innerText = `✅ ${totais.pedidos} de ${totais.pedidos} Pedidos Lucrativos`;
 
         document.getElementById('kpi99Pedidos').innerText = totais.pedidos;
-        document.getElementById('kpi99Bruto').innerText = 'R$ ' + totais.bruto.toFixed(2).replace('.', ',');
-        document.getElementById('kpi99Repasse').innerText = 'R$ ' + totais.repasse.toFixed(2).replace('.', ',');
-        document.getElementById('kpi99Ticket').innerText = 'R$ ' + totais.ticketMedio.toFixed(2).replace('.', ',');
-        document.getElementById('kpi99Cmv').innerText = 'R$ ' + totais.cmvEstimado.toFixed(2).replace('.', ',');
-        document.getElementById('kpi99Lucro').innerText = 'R$ ' + totais.lucroLiquido.toFixed(2).replace('.', ',');
-        document.getElementById('kpi99Subsidios').innerText = 'R$ ' + totais.recompensas.toFixed(2).replace('.', ',');
-        document.getElementById('kpi99Emprestimo').innerText = totais.coberturaEmprestimo.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('kpi99Bruto').innerText = 'R$ ' + Number(totais.bruto || 0).toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Repasse').innerText = 'R$ ' + Number(totais.repasse || 0).toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Ticket').innerText = 'R$ ' + Number(totais.ticketMedio || 0).toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Cmv').innerText = 'R$ ' + Number(totais.cmvEstimado || totais.cmv || 0).toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Lucro').innerText = 'R$ ' + Number(totais.lucroLiquido || 0).toFixed(2).replace('.', ',');
+        document.getElementById('kpi99Subsidios').innerText = 'R$ ' + Number(totais.recompensas || totais.recompensas99 || 0).toFixed(2).replace('.', ',');
+        const cobr = totais.coberturaEmprestimo || ((totais.lucroLiquido / 140) * 100);
+        document.getElementById('kpi99Emprestimo').innerText = Number(cobr || 0).toFixed(1).replace('.', ',') + '%';
 
         renderizarTabelaPedidos99(pedidos);
       } else {
@@ -2596,13 +2597,13 @@
           const cobr = ((dObj.lucroLiquido / 140) * 100);
 
           document.getElementById('kpi99Pedidos').innerText = dObj.pedidos;
-          document.getElementById('kpi99Bruto').innerText = 'R$ ' + dObj.bruto.toFixed(2).replace('.', ',');
-          document.getElementById('kpi99Repasse').innerText = 'R$ ' + dObj.repasse.toFixed(2).replace('.', ',');
-          document.getElementById('kpi99Ticket').innerText = 'R$ ' + tMedio.toFixed(2).replace('.', ',');
-          document.getElementById('kpi99Cmv').innerText = 'R$ ' + dObj.cmv.toFixed(2).replace('.', ',');
-          document.getElementById('kpi99Lucro').innerText = 'R$ ' + dObj.lucroLiquido.toFixed(2).replace('.', ',');
-          document.getElementById('kpi99Subsidios').innerText = 'R$ ' + dObj.recompensas.toFixed(2).replace('.', ',');
-          document.getElementById('kpi99Emprestimo').innerText = cobr.toFixed(1).replace('.', ',') + '%';
+          document.getElementById('kpi99Bruto').innerText = 'R$ ' + Number(dObj.bruto || 0).toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Repasse').innerText = 'R$ ' + Number(dObj.repasse || 0).toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Ticket').innerText = 'R$ ' + Number(tMedio || 0).toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Cmv').innerText = 'R$ ' + Number(dObj.cmv || 0).toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Lucro').innerText = 'R$ ' + Number(dObj.lucroLiquido || 0).toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Subsidios').innerText = 'R$ ' + Number(dObj.recompensas || 0).toFixed(2).replace('.', ',');
+          document.getElementById('kpi99Emprestimo').innerText = Number(cobr || 0).toFixed(1).replace('.', ',') + '%';
         }
 
         renderizarTabelaPedidos99(pedsFiltrados);
