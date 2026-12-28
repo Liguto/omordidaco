@@ -1934,6 +1934,15 @@
       return '';
     }
 
+    // Helper para identificar ingredientes que são acréscimos/adicionais
+    function isIngredienteAdicional(str) {
+      if (!str || typeof str !== 'string') return false;
+      const s = str.toLowerCase();
+      if (s.includes('sem ') || s.includes('retirar') || s.includes('❌')) return false;
+      if (/^(sem\s+)?(no\s+)?p[aã]o$/i.test(s.trim()) || /^(no\s+)?prato$/i.test(s.trim()) || s.includes('marmita')) return false;
+      return /salsicha|catupiry|bacon|calabresa|pur[eê]|parmes[aã]o|milho|ervilha|batata\s*palha|mu[cç]arela|queijo|acrésc|acresc|adicion|turbinar|extra/i.test(s);
+    }
+
     // Extrai adicionais e retiradas específicos de um número de dog a partir das observações (iFood/99)
     function extrairCustomizacoesPorDog(obsStr, num) {
       if (!obsStr || typeof obsStr !== 'string') return { retiradas: [], adicionais: [], outros: [] };
@@ -1941,16 +1950,22 @@
       const adic = [];
       const outros = [];
 
-      const partes = obsStr.split(/\s*\|\s*|\s*,\s*/).map(s => s.trim()).filter(Boolean);
+      const partes = obsStr.split(/\s*\|\s*|\n+/).map(s => s.trim()).filter(Boolean);
       const regexNum = new RegExp('\\b' + num + 'º\\s*dog', 'i');
 
       partes.forEach(p => {
         if (regexNum.test(p)) {
-          const pLimpo = p.replace(/\[\d+º\s*dog[^\]]*\]/i, '').replace(/^[❌➕\+\s]+/, '').trim();
+          const pLimpo = p.replace(/\[\d+º\s*dog[^\]]*\]/i, '').replace(/👉\s*\d+º\s*dog:?\s*/i, '').replace(/^[❌➕\+\s]+/, '').trim();
           const pUpper = p.toUpperCase();
+
+          // NUNCA coloca menção a pão ou prato como adicional ou retirada!
+          if (/p[aã]o|prato|marmita/i.test(pLimpo)) {
+            return;
+          }
+
           if (pUpper.includes('SEM ') || pUpper.includes('RETIRAR') || p.includes('❌')) {
             ret.push(pLimpo.startsWith('Sem ') ? pLimpo : 'Sem ' + pLimpo);
-          } else if (pUpper.includes('ADICION') || p.includes('➕') || p.includes('+')) {
+          } else if (pUpper.includes('ADICION') || pUpper.includes('ACRÉSC') || pUpper.includes('ACRESC') || pUpper.includes('EXTRA') || pUpper.includes('TURBINAR') || p.includes('➕') || p.includes('+') || isIngredienteAdicional(pLimpo)) {
             adic.push(pLimpo.startsWith('+ ') ? pLimpo : '+ ' + pLimpo);
           } else {
             outros.push(pLimpo);
@@ -1989,8 +2004,8 @@
           nomeDog = textoBase.replace(/\([^)]+\)\s*$/, '').trim();
         }
 
-        const isPrato = /prato|marmita/i.test(formatoNome || parte);
-        const isPao = /pão|pao|tradicional/i.test(formatoNome || parte);
+        const isPrato = /prato|marmita|sem\s+p[aã]o/i.test(formatoNome || parte);
+        const isPao = !isPrato && /pão|pao|tradicional/i.test(formatoNome || parte);
 
         if (!nomeDog) nomeDog = `${idx + 1}º Dog`;
 
@@ -2007,12 +2022,17 @@
         const adicionais = [];
         const outros = [];
         customizacoes.forEach(c => {
-          if (/^sem\s/i.test(c)) {
-            retiradas.push(c);
-          } else if (/^\+\s*/.test(c) || /adicional/i.test(c)) {
-            adicionais.push(c);
+          const cTrim = c.trim();
+          // NUNCA coloca pão ou prato como adicional ou retirada!
+          if (/p[aã]o|prato|marmita/i.test(cTrim)) {
+            return;
+          }
+          if (/^sem\s/i.test(cTrim) || cTrim.includes('❌') || /retirar/i.test(cTrim)) {
+            retiradas.push(cTrim);
+          } else if (/^\+\s*/.test(cTrim) || /adicional/i.test(cTrim) || /acrésc/i.test(cTrim) || /extra/i.test(cTrim) || /turbinar/i.test(cTrim) || isIngredienteAdicional(cTrim)) {
+            adicionais.push(cTrim.startsWith('+ ') ? cTrim : '+ ' + cTrim);
           } else {
-            outros.push(c);
+            outros.push(cTrim);
           }
         });
 
@@ -2071,14 +2091,14 @@
 
                   ${(d.retiradas.length > 0 || d.adicionais.length > 0 || d.outros.length > 0) ? `
                     <div style="margin-top: 5px; display: flex; flex-direction: column; gap: 3px; padding-left: 2px;">
+                      ${d.adicionais.map(a => `
+                        <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 900; color: #15803d; background: #dcfce7; border-left: 3px solid #22c55e; padding: 2px 7px; border-radius: 4px; width: fit-content;">
+                          <span>🔥 ➕</span> <span>${a}</span>
+                        </div>
+                      `).join('')}
                       ${d.retiradas.map(r => `
                         <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 900; color: #991b1b; background: #fee2e2; border-left: 3px solid #ef4444; padding: 2px 7px; border-radius: 4px; width: fit-content;">
                           <span>❌</span> <span>${r}</span>
-                        </div>
-                      `).join('')}
-                      ${d.adicionais.map(a => `
-                        <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 900; color: #15803d; background: #dcfce7; border-left: 3px solid #22c55e; padding: 2px 7px; border-radius: 4px; width: fit-content;">
-                          <span>➕</span> <span>${a}</span>
                         </div>
                       `).join('')}
                       ${d.outros.map(o => `
@@ -2096,7 +2116,7 @@
       }
 
       // Hot dog individual
-      const isPrato = /prato|marmita/i.test(formato);
+      const isPrato = /prato|marmita|sem\s+p[aã]o/i.test(formato);
       return `
         <div style="margin: 4px 0 2px 32px; display: inline-flex; align-items: center; gap: 6px;">
           ${isPrato ? `
@@ -2115,23 +2135,35 @@
     // Helpers para separar adicionais e retiradas item por item linha a linha
     function sanitizarListaAdicionais(str) {
       if (!str || typeof str !== 'string') return [];
-      let limpo = str.replace(/^[➕\s]*adicionais:\s*/i, '').replace(/^[➕\s]*adicional:\s*/i, '').trim();
-      return limpo.split(/\s*,\s*|\s*\|\s*/).map(item => {
+      let limpo = str.replace(/^[➕\s]*adicionais:\s*/i, '').replace(/^[➕\s]*adicional:\s*/i, '').replace(/^[➕\s]*acréscimos:\s*/i, '').replace(/^[➕\s]*acréscimo:\s*/i, '').trim();
+      return limpo.split(/\s*,\s*|\s*\|\s*|\n+/).map(item => {
         let t = item.trim().replace(/^[➕\+\s]+/, '').trim();
         return t;
-      }).filter(Boolean);
+      }).filter(t => {
+        if (!t) return false;
+        // Filtra qualquer menção de pão, no pão, sem pão, no prato, marmita
+        const tu = t.toLowerCase();
+        if (tu.includes('pão') || tu.includes('pao') || tu.includes('prato') || tu.includes('marmita')) return false;
+        return true;
+      });
     }
 
     function sanitizarListaRetiradas(str) {
       if (!str || typeof str !== 'string') return [];
       let limpo = str.replace(/^[❌\s]*retiradas:\s*/i, '').replace(/^[❌\s]*retirar:\s*/i, '').trim();
-      return limpo.split(/\s*,\s*|\s*\|\s*/).map(item => {
+      return limpo.split(/\s*,\s*|\s*\|\s*|\n+/).map(item => {
         let t = item.trim().replace(/^[❌\-\s]+/, '').trim();
         if (!/^sem\s/i.test(t)) t = 'Sem ' + t;
         // Simplifica "Sem Maionese Hellmann's" ou "Sem Maionese Hellmans" para "Sem Maionese"
         t = t.replace(/sem\s+maionese\s+hellmann'?s?/i, 'Sem Maionese');
         return t;
-      }).filter(Boolean);
+      }).filter(t => {
+        if (!t) return false;
+        // Filtra qualquer menção de pão, no pão, sem pão, no prato, marmita
+        const tu = t.toLowerCase();
+        if (tu.includes('pão') || tu.includes('pao') || tu.includes('prato') || tu.includes('marmita')) return false;
+        return true;
+      });
     }
 
     // Quebra de observações com delimitador | e badges de alto contraste para cozinha
@@ -3173,18 +3205,26 @@
           // Combina formato e observações para extrair tudo cirurgicamente (inclusive do iFood/99Food)
           const textoCompletoObs = [i.observacoes, i.formato].filter(Boolean).join(' | ');
           if (textoCompletoObs) {
-            const partesObs = textoCompletoObs.split(/\s*\|\s*|\s*\+\s*/).map(s => s.trim()).filter(Boolean);
+            // Divide estritamente por | ou quebra de linha para NÃO remover o '+' de '+ Bacon'
+            const partesObs = textoCompletoObs.split(/\s*\|\s*|\n+/).map(s => s.trim()).filter(Boolean);
             partesObs.forEach(o => {
               const oUpper = o.toUpperCase();
+              const oTrim = o.trim();
+
+              // NUNCA coloca menção a pão ou prato como adicional ou retirada!
+              if (/^(sem\s+)?(no\s+)?p[aã]o$/i.test(oTrim) || /^(no\s+)?prato$/i.test(oTrim) || /marmita/i.test(oTrim)) {
+                return;
+              }
+
               if (oUpper.includes('SEM ') || oUpper.includes('RETIRAR') || oUpper.includes('❌')) {
                 retiradasObs.push(...sanitizarListaRetiradas(o));
-              } else if (oUpper.includes('ADICION') || oUpper.includes('➕') || (oUpper.includes('+') && !oUpper.includes('MOLHO') && !oUpper.includes('MAIONESE')) || oUpper.includes('TURBINAR')) {
+              } else if (oUpper.includes('ADICION') || oUpper.includes('ACRÉSC') || oUpper.includes('ACRESC') || oUpper.includes('EXTRA') || oUpper.includes('TURBINAR') || oUpper.includes('➕') || o.includes('+') || isIngredienteAdicional(o)) {
                 adicionaisObs.push(...sanitizarListaAdicionais(o));
               } else if (oUpper.includes('MOLHO') || oUpper.includes('MAIONESE') || oUpper.includes('POTE')) {
                 molhosObs.push(o.replace(/^🌿\s*/, ''));
               } else if (oUpper.includes('SOBREMESA') || oUpper.includes('TORTINHA') || oUpper.includes('ESCONDIDINHO')) {
                 sobremesasObs.push(o.replace(/^🍰\s*/, ''));
-              } else if (oUpper.includes('BEBIDA') || oUpper.includes('REFRI') || oUpper.includes('COCA') || oUpper.includes('VALLE') || oUpper.includes('CERVEJA') || oUpper.includes('ÁGUA')) {
+              } else if (oUpper.includes('BEBIDA') || oUpper.includes('REFRI') || oUpper.includes('COCA') || oUpper.includes('VALLE') || oUpper.includes('CERVEJA') || oUpper.includes('ÁGUA') || oUpper.includes('AGUA')) {
                 bebidasObs.push(o.replace(/^🥤\s*/, ''));
               } else if (!oUpper.includes('FORMATO') && !oUpper.includes('DOG:') && !oUpper.includes('TRADICIONAL') && !oUpper.includes('PÃO') && !oUpper.includes('PAO')) {
                 outrosObs.push(o);
@@ -3210,35 +3250,43 @@
                 ? `<div style="font-size: 11pt; font-weight: 950; color: #000; background: #eee; border: 1.5px solid #000; padding: 2px 4px; margin: 2px 0; text-align: center;">🍲 FORMATO: NO PRATO (Marmita c/ Talheres)</div>`
                 : `<div style="font-size: 10pt; font-weight: bold; color: #333; margin: 1px 0;">🥖 Formato: No Pão Bambini (18cm)</div>`;
 
+              // 1. ACRÉSCIMO DE PRODUTO FICA NO TOPO (EM CIMA)
               let adicHtml = '';
               if (adicList.length > 0) {
                 const adicSanit = [];
                 adicList.forEach(a => adicSanit.push(...sanitizarListaAdicionais(a)));
-                adicHtml = `
-                  <div style="font-size: 11pt; font-weight: 950; color: #000; margin: 2px 0; padding-left: 2mm; border-left: 2.5px solid #000;">
-                    ➕ ADICIONAIS:<br>
-                    ${adicSanit.map(a => `   + ${a.toUpperCase()}`).join('<br>')}
-                  </div>
-                `;
+                if (adicSanit.length > 0) {
+                  adicHtml = `
+                    <div style="font-size: 11.5pt; font-weight: 950; color: #000000; background: #ffffff; border: 2px solid #000000; padding: 3px 6px; margin: 3px 0; line-height: 1.35;">
+                      🔥 ➕ ACRÉSCIMO DE PRODUTO (COLOCAR NO LANCHE):<br>
+                      ${adicSanit.map(a => `   👉 + ${a.toUpperCase()}`).join('<br>')}
+                    </div>
+                  `;
+                }
               }
 
+              // 2. RETIRADAS EM SEGUIDA
               let retHtml = '';
               if (retList.length > 0) {
                 const retSanit = [];
                 retList.forEach(r => retSanit.push(...sanitizarListaRetiradas(r)));
-                retHtml = `
-                  <div style="font-size: 12pt; font-weight: 950; color: #000; margin: 3px 0; border: 2.5px solid #000; padding: 3px 5px; line-height: 1.3;">
-                    🚨 RETIRAR:<br>
-                    ${retSanit.map(r => `   ❌ ${r.toUpperCase()}`).join('<br>')}
-                  </div>
-                `;
+                if (retSanit.length > 0) {
+                  retHtml = `
+                    <div style="font-size: 12pt; font-weight: 950; color: #000; margin: 3px 0; border: 2.5px solid #000; padding: 3px 5px; line-height: 1.3;">
+                      🚨 RETIRAR:<br>
+                      ${retSanit.map(r => `   ❌ ${r.toUpperCase()}`).join('<br>')}
+                    </div>
+                  `;
+                }
               }
 
+              // 3. OBSERVAÇÕES REAIS POR ÚLTIMO
               let obsHtml = '';
-              if (obsList.length > 0) {
+              const obsFiltradas = obsList.filter(o => !/p[aã]o|prato|marmita/i.test(o));
+              if (obsFiltradas.length > 0) {
                 obsHtml = `
                   <div style="font-size: 10pt; font-weight: 900; font-style: italic; color: #000; margin: 2px 0;">
-                    📝 Obs: ${obsList.join(' | ')}
+                    📝 Obs: ${obsFiltradas.join(' | ')}
                   </div>
                 `;
               }
@@ -3263,21 +3311,23 @@
 
             formatoTicketHtml = comboDogsHtml;
           } else {
-            const isPrato = /prato|marmita/i.test(i.formato || '');
+            const isPrato = /prato|marmita|sem\s+p[aã]o/i.test(i.formato || '');
             const formatoStr = isPrato
               ? `<div style="font-size: 11pt; font-weight: 950; color: #000; background: #eee; border: 1.5px solid #000; padding: 2px 4px; margin: 2px 0; text-align: center;">🍲 FORMATO: NO PRATO (Marmita c/ Talheres)</div>`
               : `<div style="font-size: 10pt; font-weight: bold; color: #333; margin: 1px 0;">🥖 Formato: No Pão Bambini (18cm)</div>`;
 
+            // 1. ACRÉSCIMO DE PRODUTO FICA NO TOPO (EM CIMA)
             let adicHtml = '';
             if (adicionaisObs.length > 0) {
               adicHtml = `
-                <div style="font-size: 11pt; font-weight: 950; color: #000; margin: 2px 0; padding-left: 2mm; border-left: 2.5px solid #000;">
-                  ➕ ADICIONAIS:<br>
-                  ${adicionaisObs.map(a => `   + ${a.toUpperCase()}`).join('<br>')}
+                <div style="font-size: 11.5pt; font-weight: 950; color: #000000; background: #ffffff; border: 2px solid #000000; padding: 3px 6px; margin: 3px 0; line-height: 1.35;">
+                  🔥 ➕ ACRÉSCIMO DE PRODUTO (COLOCAR NO LANCHE):<br>
+                  ${adicionaisObs.map(a => `   👉 + ${a.toUpperCase()}`).join('<br>')}
                 </div>
               `;
             }
 
+            // 2. RETIRADAS EM SEGUIDA
             let retHtml = '';
             if (retiradasObs.length > 0) {
               retHtml = `
@@ -3288,11 +3338,13 @@
               `;
             }
 
+            // 3. OBSERVAÇÕES REAIS POR ÚLTIMO
             let obsHtml = '';
-            if (outrosObs.length > 0) {
+            const outrosFiltrados = outrosObs.filter(o => !/p[aã]o|prato|marmita/i.test(o));
+            if (outrosFiltrados.length > 0) {
               obsHtml = `
                 <div style="font-size: 10pt; font-weight: 900; font-style: italic; color: #000; margin: 2px 0;">
-                  📝 Obs: ${outrosObs.join(' | ')}
+                  📝 Obs: ${outrosFiltrados.join(' | ')}
                 </div>
               `;
             }
@@ -3421,19 +3473,23 @@
             });
             detalheItensHtml = comboItensList;
           } else {
-            const isPrato = /prato|marmita/i.test(i.formato || '');
+            const isPrato = /prato|marmita|sem\s+p[aã]o/i.test(i.formato || '');
             const fmtTexto = isPrato ? 'No Prato (Marmita térmica c/ Talheres)' : 'No Pão Bambini (18cm)';
 
             let retiradasObs = [];
             let adicionaisObs = [];
             const textoCompletoObs = [i.observacoes, i.formato].filter(Boolean).join(' | ');
             if (textoCompletoObs) {
-              const partesObs = textoCompletoObs.split(/\s*\|\s*|\s*\+\s*/).map(s => s.trim()).filter(Boolean);
+              const partesObs = textoCompletoObs.split(/\s*\|\s*|\n+/).map(s => s.trim()).filter(Boolean);
               partesObs.forEach(o => {
                 const oUpper = o.toUpperCase();
+                const oTrim = o.trim();
+                if (/^(sem\s+)?(no\s+)?p[aã]o$/i.test(oTrim) || /^(no\s+)?prato$/i.test(oTrim) || /marmita/i.test(oTrim)) {
+                  return;
+                }
                 if (oUpper.includes('SEM ') || oUpper.includes('RETIRAR') || oUpper.includes('❌')) {
                   retiradasObs.push(...sanitizarListaRetiradas(o));
-                } else if (oUpper.includes('ADICION') || oUpper.includes('➕') || (oUpper.includes('+') && !oUpper.includes('MOLHO') && !oUpper.includes('MAIONESE')) || oUpper.includes('TURBINAR')) {
+                } else if (oUpper.includes('ADICION') || oUpper.includes('ACRÉSC') || oUpper.includes('ACRESC') || oUpper.includes('EXTRA') || oUpper.includes('TURBINAR') || oUpper.includes('➕') || o.includes('+') || isIngredienteAdicional(o)) {
                   adicionaisObs.push(...sanitizarListaAdicionais(o));
                 }
               });
