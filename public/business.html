@@ -2653,7 +2653,8 @@
       }
 
       pedidosParaExibir.forEach(p => {
-        const isCancelado = p.status === 'CANCELADO' || (p.repasse === 0 && p.bruto > 0);
+        const isCancelado = p.status === 'CANCELADO' || p.status === 'CANCELADO_REFEITO' || (p.repasse === 0 && p.bruto > 0);
+        const isRefeito = p.status === 'CANCELADO_REFEITO' || Boolean(p.refeitoNoPedido);
         const tr = document.createElement('tr');
         tr.style.background = isCancelado ? '#fff5f5' : '#ffffff';
         tr.innerHTML = `
@@ -2674,9 +2675,15 @@
           </td>
           <td style="text-align: center; font-weight: 850; color: #0f172a;">${isCancelado ? '-' : p.margemLiquida.toFixed(1).replace('.', ',') + '%'}</td>
           <td style="text-align: center;">
-            <span style="background: ${isCancelado ? '#fee2e2' : '#dcfce7'}; color: ${isCancelado ? '#b91c1c' : '#15803d'}; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">
-              ${isCancelado ? '❌ CANCELADO' : '✅ CONCLUÍDO'}
-            </span>
+            ${isRefeito ? `
+              <span style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-size: 10px; font-weight: 850; padding: 2px 6px; border-radius: 6px; display: inline-block; line-height: 1.2;" title="Tentativa cancelada pelo cliente e refeita logo em seguida no #${p.refeitoNoPedido}">
+                ❌ CANCELADO<br><small style="color:#7f1d1d; font-weight:900;">(Refeito no #${p.refeitoNoPedido})</small>
+              </span>
+            ` : (isCancelado ? `
+              <span style="background: #fee2e2; color: #b91c1c; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">❌ CANCELADO</span>
+            ` : `
+              <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">✅ CONCLUÍDO</span>
+            `)}
           </td>
         `;
         tbody.appendChild(tr);

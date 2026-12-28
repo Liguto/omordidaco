@@ -944,7 +944,7 @@
       "data_iso": "2026-12-19",
       "label_dia": "19/12 (Sábado)",
       "id": "5764712338393468761",
-      "status": "CANCELADO",
+      "status": "CANCELADO_REFEITO",
       "bruto": 41.8,
       "repasse": 0.0,
       "marketing": 0.0,
@@ -957,14 +957,15 @@
       "cmv": 0.0,
       "lucroLiquido": 0.0,
       "margemLiquida": 0.0,
-      "itensQtd": 2
+      "itensQtd": 2,
+      "refeitoNoPedido": "51810897"
     },
     {
       "data": "19/12",
       "data_iso": "2026-12-19",
       "label_dia": "19/12 (Sábado)",
       "id": "5764712438545059591",
-      "status": "CANCELADO",
+      "status": "CANCELADO_REFEITO",
       "bruto": 85.8,
       "repasse": 0.0,
       "marketing": 0.0,
@@ -977,7 +978,8 @@
       "cmv": 0.0,
       "lucroLiquido": 0.0,
       "margemLiquida": 0.0,
-      "itensQtd": 1
+      "itensQtd": 1,
+      "refeitoNoPedido": "11038203"
     },
     {
       "data": "18/12",
@@ -1504,7 +1506,7 @@
       "data_iso": "2026-12-06",
       "label_dia": "06/12 (Domingo)",
       "id": "5764706305268845874",
-      "status": "CANCELADO",
+      "status": "CANCELADO_REFEITO",
       "bruto": 21.9,
       "repasse": 0.0,
       "marketing": 0.0,
@@ -1517,7 +1519,8 @@
       "cmv": 0.0,
       "lucroLiquido": 0.0,
       "margemLiquida": 0.0,
-      "itensQtd": 1
+      "itensQtd": 1,
+      "refeitoNoPedido": "73233925"
     },
     {
       "data": "06/12",
@@ -1564,7 +1567,7 @@
       "data_iso": "2026-12-05",
       "label_dia": "05/12 (Sábado)",
       "id": "5764706007674587971",
-      "status": "CANCELADO",
+      "status": "CANCELADO_REFEITO",
       "bruto": 74.9,
       "repasse": 0.0,
       "marketing": 0.0,
@@ -1577,14 +1580,15 @@
       "cmv": 0.0,
       "lucroLiquido": 0.0,
       "margemLiquida": 0.0,
-      "itensQtd": 1
+      "itensQtd": 1,
+      "refeitoNoPedido": "48085111"
     },
     {
       "data": "05/12",
       "data_iso": "2026-12-05",
       "label_dia": "05/12 (Sábado)",
       "id": "5764705985641909032",
-      "status": "CANCELADO",
+      "status": "CANCELADO_REFEITO",
       "bruto": 74.9,
       "repasse": 0.0,
       "marketing": 0.0,
@@ -1597,7 +1601,8 @@
       "cmv": 0.0,
       "lucroLiquido": 0.0,
       "margemLiquida": 0.0,
-      "itensQtd": 1
+      "itensQtd": 1,
+      "refeitoNoPedido": "48085111"
     },
     {
       "data": "05/12",
