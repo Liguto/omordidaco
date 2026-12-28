@@ -1443,10 +1443,11 @@
                 <th style="text-align: right;">CMV Insumos</th>
                 <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
                 <th style="text-align: center;">Margem %</th>
+                <th style="text-align: center;">Status</th>
               </tr>
             </thead>
             <tbody id="tabela99PedidosBody">
-              <tr><td colspan="11" style="text-align:center; padding: 20px;">Carregando pedidos da 99Food...</td></tr>
+              <tr><td colspan="12" style="text-align:center; padding: 20px;">Carregando pedidos da 99Food...</td></tr>
             </tbody>
           </table>
         </div>
@@ -2530,29 +2531,36 @@
       tbody.innerHTML = '';
 
       if (!pedidosParaExibir || pedidosParaExibir.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding: 20px;">Nenhum pedido encontrado para o dia selecionado.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding: 20px;">Nenhum pedido encontrado para o dia selecionado.</td></tr>';
         return;
       }
 
       pedidosParaExibir.forEach(p => {
+        const isCancelado = p.status === 'CANCELADO' || (p.repasse === 0 && p.bruto > 0);
         const tr = document.createElement('tr');
+        tr.style.background = isCancelado ? '#fff5f5' : '#ffffff';
         tr.innerHTML = `
           <td style="font-weight: 800; color: #0f172a;">
             <div>${p.data}</div>
             <span style="font-size: 11px; color: #64748b; font-weight: 700;">${p.label_dia.replace(/^.*\(/, '(')}</span>
           </td>
           <td style="font-family: monospace; font-size: 12px; color: #475569;">#${p.id.slice(-8)}</td>
-          <td style="text-align: right; font-weight: 800;">R$ ${p.bruto.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; color: #dc2626;">- R$ ${p.marketing.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; font-weight: 800; text-decoration: ${isCancelado ? 'line-through' : 'none'}; color: ${isCancelado ? '#94a3b8' : '#0f172a'};">R$ ${p.bruto.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; color: #dc2626;">${p.marketing > 0 ? '- R$ ' + p.marketing.toFixed(2).replace('.', ',') : 'R$ 0,00'}</td>
           <td style="text-align: right; color: #b91c1c; font-weight: 700;">${p.freteLoja > 0 ? '- R$ ' + p.freteLoja.toFixed(2).replace('.', ',') : 'R$ 0,00'}</td>
-          <td style="text-align: right; color: #d97706;">- R$ ${p.comissao.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; color: #64748b;">- R$ ${p.taxa.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; font-weight: 900; color: #1e293b;">R$ ${p.repasse.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; color: #475569;">R$ ${p.cmv.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: #15803d; background: #f0fdf4;">
-            + R$ ${p.lucroLiquido.toFixed(2).replace('.', ',')}
+          <td style="text-align: right; color: #d97706;">${p.comissao > 0 ? '- R$ ' + p.comissao.toFixed(2).replace('.', ',') : 'R$ 0,00'}</td>
+          <td style="text-align: right; color: #64748b;">${p.taxa > 0 ? '- R$ ' + p.taxa.toFixed(2).replace('.', ',') : 'R$ 0,00'}</td>
+          <td style="text-align: right; font-weight: 900; color: ${isCancelado ? '#94a3b8' : '#1e293b'};">R$ ${p.repasse.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; color: #475569;">${isCancelado ? 'R$ 0,00' : 'R$ ' + p.cmv.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: ${isCancelado ? '#94a3b8' : (p.lucroLiquido > 0 ? '#15803d' : '#dc2626')}; background: ${isCancelado ? 'transparent' : '#f0fdf4'};">
+            ${isCancelado ? 'R$ 0,00' : '+ R$ ' + p.lucroLiquido.toFixed(2).replace('.', ',')}
           </td>
-          <td style="text-align: center; font-weight: 850; color: #0f172a;">${p.margemLiquida.toFixed(1).replace('.', ',')}%</td>
+          <td style="text-align: center; font-weight: 850; color: #0f172a;">${isCancelado ? '-' : p.margemLiquida.toFixed(1).replace('.', ',') + '%'}</td>
+          <td style="text-align: center;">
+            <span style="background: ${isCancelado ? '#fee2e2' : '#dcfce7'}; color: ${isCancelado ? '#b91c1c' : '#15803d'}; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">
+              ${isCancelado ? '❌ CANCELADO' : '✅ CONCLUÍDO'}
+            </span>
+          </td>
         `;
         tbody.appendChild(tr);
       });
