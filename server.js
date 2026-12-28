@@ -2004,6 +2004,16 @@ app.get(['/api/business/relatorio-99food', '/business/relatorio-99food'], (req, 
   }
 });
 
+// Relatório Financeiro e Auditoria Oficial do iFood (Consolidado)
+app.get(['/api/business/relatorio-ifood', '/business/relatorio-ifood'], (req, res) => {
+  const filePath = path.join(__dirname, 'dados_ifood_consolidado.json');
+  if (fs.existsSync(filePath)) {
+    res.sendFile(filePath);
+  } else {
+    res.status(404).json({ error: 'Relatório iFood não encontrado' });
+  }
+});
+
 // Entrada de Estoque / Compra Rápida (+X unidades)
 app.post(['/api/business/estoque/entrada', '/business/estoque/entrada'], (req, res) => {
   const { id, quantidade } = req.body || {};

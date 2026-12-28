@@ -846,7 +846,11 @@
 
       <button class="section-nav-btn" id="btnModulo99Food" onclick="alternarModuloPrincipal('99food')" style="background: #ffffff; color: #b45309; border: 2px solid #f59e0b; padding: 11px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2); transition: all 0.2s;">
         <span>🟡</span> <span>Raio-X Financeiro 99Food (Últimos 7 Dias)</span>
-        <span style="background: #16a34a; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 900;">NOVO</span>
+      </button>
+
+      <button class="section-nav-btn" id="btnModuloIFood" onclick="alternarModuloPrincipal('ifood')" style="background: #ffffff; color: #dc2626; border: 2px solid #ea1d2c; padding: 11px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(234, 29, 44, 0.2); transition: all 0.2s;">
+        <span>🔴</span> <span>Raio-X Oficial iFood (28/11 a 27/12)</span>
+        <span style="background: #ea1d2c; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 900;">NOVO</span>
       </button>
     </div>
 
@@ -1483,6 +1487,170 @@
 
     </div>
 
+    <!-- SEÇÃO DEDICADA: RAIO-X & AUDITORIA IFOOD (OFICIAL) -->
+    <div id="secaoDedicadaiFood" style="display: none;">
+
+      <!-- CARD DE PREVISÃO DE REPASSE BANCÁRIO (NUBANK PJ) -->
+      <div style="background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%); border: 2px solid #ef4444; border-radius: 16px; padding: 18px 20px; color: #ffffff; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; box-shadow: 0 8px 20px rgba(127, 29, 29, 0.25);">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="background: #ffffff; border-radius: 12px; padding: 10px; font-size: 28px; line-height: 1;">🏦</div>
+          <div>
+            <span style="font-size: 11px; font-weight: 800; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.5px;">CONCILIAÇÃO BANCÁRIA OFICIAL (IFOOD PAGO)</span>
+            <div style="font-size: 21px; font-weight: 950; color: #fef08a; margin: 2px 0;">
+              Repasse Nov/26 PAGO: R$ 204,51 ✅ • Repasse Dez/26 em Liquidação: R$ 249,76 ⏳
+            </div>
+            <span style="font-size: 12px; color: #fee2e2;">
+              Conta Destino: <strong>Nubank PJ (Banco 260)</strong> • Primeiro crédito conferido no extrato em <strong>23/12/2026</strong>
+            </span>
+          </div>
+        </div>
+        <div style="text-align: right; background: rgba(0,0,0,0.3); padding: 10px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
+          <span style="font-size: 11px; color: #fca5a5; font-weight: 800; text-transform: uppercase;">LÍQUIDO CONSOLIDADO IFOOD</span>
+          <div style="font-size: 26px; font-weight: 950; color: #4ade80;">R$ 454,27</div>
+          <span style="font-size: 11px; color: #fef08a; font-weight: 800;">🔴 17 Pedidos Concluídos</span>
+        </div>
+      </div>
+
+      <!-- HERO BANNER: DIAGNÓSTICO IFOOD -->
+      <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 2px solid #ea1d2c; border-radius: 16px; padding: 18px 20px; color: #ffffff; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(234, 29, 44, 0.15);">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+          <span style="font-size: 28px;">🔴</span>
+          <div>
+            <h2 style="font-size: 19px; font-weight: 900; letter-spacing: -0.3px; margin: 0; color: #ffffff;">
+              RAIO-X OFICIAL DO IFOOD: TICKET MÉDIO DE R$ 58,62 E ZERO PREJUÍZO!
+            </h2>
+            <span style="font-size: 12.5px; font-weight: 700; color: #f87171;">
+              Auditoria dos Relatórios de Vendas, Pedidos e Conciliação • Período: 28/11/2026 a 27/12/2026
+            </span>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: #e2e8f0; line-height: 1.5; margin-top: 8px; background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 10px; border-left: 4px solid #ea1d2c;">
+          <strong>Resumo Executivo:</strong> No iFood, a loja alcançou <strong>R$ 954,98 em vendas brutas</strong> (R$ 806,09 em itens + R$ 148,89 de cupons subsidiados pelo iFood). A retenção líquida da família foi de <strong>R$ 454,27 (56,3% do valor dos itens)</strong>, com uma performance invejável de <strong>8,8 minutos de preparo médio</strong> e <strong>Ticket Médio de R$ 58,62</strong>. Todos os 17 pedidos geraram lucro positivo acima do CMV!
+        </p>
+      </div>
+
+      <!-- BARRA DE FILTRO POR STATUS / PERÍODO -->
+      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">📅</span>
+          <div>
+            <strong style="font-size: 13.5px; color: #0f172a; display: block;">Filtrar Pedidos do iFood:</strong>
+            <span style="font-size: 11.5px; color: #64748b;" id="filtroIFoodLabel">Exibindo 17 pedidos concluídos</span>
+          </div>
+        </div>
+        <select id="filtroStatusIFood" onchange="filtrarPedidosIFood(this.value)" style="padding: 10px 14px; border-radius: 8px; border: 2px solid #ea1d2c; font-size: 13px; font-weight: 800; color: #0f172a; background: #fff5f5; cursor: pointer;">
+          <option value="concluidos">✅ Somente Concluídos (17 Pedidos - R$ 806,09 bruto / R$ 454,27 líquido)</option>
+          <option value="todos">📋 Todos os Pedidos (25 Pedidos - Inclui cancelados)</option>
+          <option value="cancelados">❌ Cancelados (8 Pedidos - Véspera de Natal)</option>
+        </select>
+      </div>
+
+      <!-- GRID DE KPIS IFOOD (8 MÉTRICAS PRINCIPAIS) -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">📦 PEDIDOS CONCLUÍDOS</span>
+          <div style="font-size: 26px; font-weight: 950; color: #0f172a; margin: 4px 0;" id="kpiIFoodPedidos">17</div>
+          <span style="font-size: 11px; color: #16a34a; font-weight: 800;">100% entregues com sucesso</span>
+        </div>
+
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">💰 VALOR TOTAL DE VENDAS</span>
+          <div style="font-size: 26px; font-weight: 950; color: #dc2626; margin: 4px 0;" id="kpiIFoodBruto">R$ 954,98</div>
+          <span style="font-size: 11px; color: #64748b; font-weight: 700;">Itens + Subsídios de Entrega</span>
+        </div>
+
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">💵 REPASSE LÍQUIDO TOTAL</span>
+          <div style="font-size: 26px; font-weight: 950; color: #15803d; margin: 4px 0;" id="kpiIFoodLiquido">R$ 454,27</div>
+          <span style="font-size: 11px; color: #15803d; font-weight: 800;">56,3% retido no bolso</span>
+        </div>
+
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">🎯 TICKET MÉDIO GERAL</span>
+          <div style="font-size: 26px; font-weight: 950; color: #0284c7; margin: 4px 0;" id="kpiIFoodTicket">R$ 58,62</div>
+          <span style="font-size: 11px; color: #0369a1; font-weight: 700;">Foco em Combos de Alto Valor</span>
+        </div>
+
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">⚡ TEMPO MÉDIO DE PREPARO</span>
+          <div style="font-size: 26px; font-weight: 950; color: #7c3aed; margin: 4px 0;" id="kpiIFoodTempo">8,8 min</div>
+          <span style="font-size: 11px; color: #16a34a; font-weight: 800;">Agilidade recorde na montagem</span>
+        </div>
+
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">📍 DISTÂNCIA MÉDIA</span>
+          <div style="font-size: 26px; font-weight: 950; color: #0f172a; margin: 4px 0;" id="kpiIFoodDistancia">4,4 km</div>
+          <span style="font-size: 11px; color: #64748b; font-weight: 700;">Atendidos via Entrega Parceira</span>
+        </div>
+
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">🎁 SUBSÍDIOS PAGOS PELO IFOOD</span>
+          <div style="font-size: 26px; font-weight: 950; color: #ea580c; margin: 4px 0;" id="kpiIFoodSubsidios">R$ 148,89</div>
+          <span style="font-size: 11px; color: #15803d; font-weight: 800;">Incentivo pago pelo app à loja</span>
+        </div>
+
+        <div class="kpi-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">👥 NOVOS CLIENTES IFOOD</span>
+          <div style="font-size: 26px; font-weight: 950; color: #0284c7; margin: 4px 0;" id="kpiIFoodNovosClientes">14</div>
+          <span style="font-size: 11px; color: #0284c7; font-weight: 800;">Prontos para fidelizar no WhatsApp</span>
+        </div>
+      </div>
+
+      <!-- NAVEGAÇÃO DE SUB-ABAS DO IFOOD -->
+      <div style="display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; flex-wrap: wrap;">
+        <button class="subtab-ifood-btn" id="btnSubtabIFoodPedidos" onclick="trocarSubAbaIFood('pedidos')" style="background: #ea1d2c; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 850; cursor: pointer;">
+          📋 Tabela de Pedidos (<span id="countSubtabIFoodPedidos">17</span>)
+        </button>
+        <button class="subtab-ifood-btn" id="btnSubtabIFoodGraficos" onclick="trocarSubAbaIFood('graficos')" style="background: #f1f5f9; color: #475569; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer;">
+          📊 Gráficos de Vendas & Pagamento
+        </button>
+      </div>
+
+      <!-- SUB-VIEW 1: TABELA COMPLETA DE PEDIDOS -->
+      <div id="subViewIFoodPedidos">
+        <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); overflow-x: auto;">
+          <table class="inventory-table" style="width: 100%; min-width: 850px;">
+            <thead>
+              <tr style="background: #f8fafc;">
+                <th>ID Pedido</th>
+                <th>Data & Hora</th>
+                <th style="text-align: right;">Valor Itens</th>
+                <th style="text-align: right;">Pago Cliente</th>
+                <th style="text-align: right;">Taxa Entrega</th>
+                <th style="text-align: right;">LÍQUIDO NUBANK</th>
+                <th style="text-align: center;">Distância</th>
+                <th style="text-align: center;">Preparo</th>
+                <th>Pagamento</th>
+                <th style="text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaIFoodPedidosBody">
+              <tr><td colspan="10" style="text-align:center; padding: 20px;">Carregando dados do iFood...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 2: GRÁFICOS INTERATIVOS -->
+      <div id="subViewIFoodGraficos" style="display: none;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px;">
+          <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <h4 style="font-size: 14px; font-weight: 900; color: #0f172a; margin-bottom: 12px;">💳 Formas de Pagamento no iFood</h4>
+            <div style="height: 260px; position: relative;">
+              <canvas id="chartIFoodPagamento"></canvas>
+            </div>
+          </div>
+          <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <h4 style="font-size: 14px; font-weight: 900; color: #0f172a; margin-bottom: 12px;">📅 Vendas por Dia da Semana (iFood)</h4>
+            <div style="height: 260px; position: relative;">
+              <canvas id="chartIFoodDiasSemana"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
   </main>
 
   <!-- MODAL: AJUSTE MANUAL DE ESTOQUE -->
@@ -1823,23 +1991,44 @@
     function alternarModuloPrincipal(modulo) {
       const btnOp = document.getElementById('btnModuloOperacao');
       const btn99 = document.getElementById('btnModulo99Food');
+      const btnIFood = document.getElementById('btnModuloIFood');
       const containerOp = document.getElementById('containerModuloOperacional');
       const secao99 = document.getElementById('secaoDedicada99Food');
+      const secaoIFood = document.getElementById('secaoDedicadaiFood');
 
-      if (modulo === '99food') {
-        if (btnOp) {
-          btnOp.style.background = '#ffffff';
-          btnOp.style.color = '#0f172a';
-          btnOp.style.borderColor = '#cbd5e1';
-          btnOp.style.boxShadow = 'none';
+      // Reseta todos os botões
+      [btnOp, btn99, btnIFood].forEach(b => {
+        if (b) {
+          b.style.background = '#ffffff';
+          b.style.color = '#0f172a';
+          b.style.borderColor = '#cbd5e1';
+          b.style.boxShadow = 'none';
         }
+      });
+      if (btn99) btn99.style.color = '#b45309';
+      if (btnIFood) btnIFood.style.color = '#dc2626';
+
+      // Oculta todas as seções
+      if (containerOp) containerOp.style.display = 'none';
+      if (secao99) secao99.style.display = 'none';
+      if (secaoIFood) secaoIFood.style.display = 'none';
+
+      if (modulo === 'ifood') {
+        if (btnIFood) {
+          btnIFood.style.background = '#ea1d2c';
+          btnIFood.style.color = '#ffffff';
+          btnIFood.style.borderColor = '#ea1d2c';
+          btnIFood.style.boxShadow = '0 4px 14px rgba(234, 29, 44, 0.3)';
+        }
+        if (secaoIFood) secaoIFood.style.display = 'block';
+        carregarERenderizarRelatorioIFood();
+      } else if (modulo === '99food') {
         if (btn99) {
-          btn99.style.background = '#0f172a';
+          btn99.style.background = '#f59e0b';
           btn99.style.color = '#ffffff';
-          btn99.style.borderColor = '#0f172a';
-          btn99.style.boxShadow = '0 4px 14px rgba(15, 23, 42, 0.25)';
+          btn99.style.borderColor = '#f59e0b';
+          btn99.style.boxShadow = '0 4px 14px rgba(245, 158, 11, 0.3)';
         }
-        if (containerOp) containerOp.style.display = 'none';
         if (secao99) secao99.style.display = 'block';
         carregarERenderizarRelatorio99();
       } else {
@@ -1849,14 +2038,174 @@
           btnOp.style.borderColor = '#0f172a';
           btnOp.style.boxShadow = '0 4px 12px rgba(15, 23, 42, 0.2)';
         }
-        if (btn99) {
-          btn99.style.background = '#ffffff';
-          btn99.style.color = '#b45309';
-          btn99.style.borderColor = '#f59e0b';
-          btn99.style.boxShadow = '0 4px 14px rgba(245, 158, 11, 0.2)';
-        }
         if (containerOp) containerOp.style.display = 'block';
-        if (secao99) secao99.style.display = 'none';
+      }
+    }
+
+    // ====================================================
+    // LÓGICA DO RELATÓRIO OFICIAL IFOOD (CONSOLIDADO)
+    // ====================================================
+    let dadosIFoodCache = null;
+    let chartIFoodPagInst = null;
+    let chartIFoodDiasInst = null;
+
+    async function carregarERenderizarRelatorioIFood() {
+      if (!dadosIFoodCache) {
+        try {
+          const res = await fetch('/api/business/relatorio-ifood');
+          if (res.ok) {
+            dadosIFoodCache = await res.json();
+          }
+        } catch(e) {
+          console.error('Erro ao carregar dados iFood:', e);
+        }
+      }
+
+      if (!dadosIFoodCache) return;
+
+      const { resumo, pedidos } = dadosIFoodCache;
+
+      // Atualiza KPIs
+      const elPed = document.getElementById('kpiIFoodPedidos');
+      const elBruto = document.getElementById('kpiIFoodBruto');
+      const elLiq = document.getElementById('kpiIFoodLiquido');
+      const elTicket = document.getElementById('kpiIFoodTicket');
+      const elTempo = document.getElementById('kpiIFoodTempo');
+      const elDist = document.getElementById('kpiIFoodDistancia');
+      const elSub = document.getElementById('kpiIFoodSubsidios');
+      const elCli = document.getElementById('kpiIFoodNovosClientes');
+
+      if (elPed) elPed.innerText = resumo.pedidos_concluidos;
+      if (elBruto) elBruto.innerText = 'R$ ' + resumo.total_pago_clientes.toFixed(2).replace('.', ',');
+      if (elLiq) elLiq.innerText = 'R$ ' + resumo.repasse_liquido_total.toFixed(2).replace('.', ',');
+      if (elTicket) elTicket.innerText = 'R$ ' + resumo.ticket_medio.toFixed(2).replace('.', ',');
+      if (elTempo) elTempo.innerText = resumo.tempo_medio_preparo_min + ' min';
+      if (elDist) elDist.innerText = resumo.distancia_media_km + ' km';
+      if (elSub) elSub.innerText = 'R$ 148,89';
+      if (elCli) elCli.innerText = resumo.novos_clientes;
+
+      filtrarPedidosIFood('concluidos');
+
+      // Gráficos Chart.js
+      setTimeout(() => {
+        // Gráfico 1: Formas de Pagamento
+        const ctxPag = document.getElementById('chartIFoodPagamento');
+        if (ctxPag && typeof Chart !== 'undefined') {
+          if (chartIFoodPagInst) chartIFoodPagInst.destroy();
+          chartIFoodPagInst = new Chart(ctxPag, {
+            type: 'doughnut',
+            data: {
+              labels: ['Cartão de Crédito', 'Pix', 'Saldo Livre', 'NuPay', 'Débito', 'Vale-Refeição'],
+              datasets: [{
+                data: [6, 6, 2, 1, 1, 1],
+                backgroundColor: ['#ea1d2c', '#059669', '#0284c7', '#7c3aed', '#f59e0b', '#ec4899']
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom' } }
+            }
+          });
+        }
+
+        // Gráfico 2: Dias da Semana
+        const ctxDias = document.getElementById('chartIFoodDiasSemana');
+        if (ctxDias && typeof Chart !== 'undefined') {
+          if (chartIFoodDiasInst) chartIFoodDiasInst.destroy();
+          chartIFoodDiasInst = new Chart(ctxDias, {
+            type: 'bar',
+            data: {
+              labels: ['Domingo', 'Sábado', 'Segunda', 'Quinta', 'Sexta'],
+              datasets: [{
+                label: 'Pedidos Concluídos',
+                data: [8, 4, 2, 2, 1],
+                backgroundColor: '#ea1d2c',
+                borderRadius: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+              plugins: { legend: { display: false } }
+            }
+          });
+        }
+      }, 100);
+    }
+
+    function filtrarPedidosIFood(filtro) {
+      if (!dadosIFoodCache || !dadosIFoodCache.pedidos) return;
+      let lista = dadosIFoodCache.pedidos;
+      const lbl = document.getElementById('filtroIFoodLabel');
+
+      if (filtro === 'concluidos') {
+        lista = lista.filter(p => p.status === 'CONCLUIDO');
+        if (lbl) lbl.innerText = `Exibindo ${lista.length} pedidos concluídos no iFood`;
+      } else if (filtro === 'cancelados') {
+        lista = lista.filter(p => p.status !== 'CONCLUIDO');
+        if (lbl) lbl.innerText = `Exibindo ${lista.length} pedidos cancelados na véspera de Natal`;
+      } else {
+        if (lbl) lbl.innerText = `Exibindo todos os ${lista.length} pedidos do período`;
+      }
+
+      const countEl = document.getElementById('countSubtabIFoodPedidos');
+      if (countEl) countEl.innerText = lista.length;
+
+      const tbody = document.getElementById('tabelaIFoodPedidosBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      lista.forEach(p => {
+        const isConcluido = p.status === 'CONCLUIDO';
+        const tr = document.createElement('tr');
+        tr.style.background = isConcluido ? '#ffffff' : '#fff5f5';
+        tr.innerHTML = `
+          <td style="font-weight: 900; color: #0f172a;">#${p.id_curto}</td>
+          <td style="font-size: 12.5px; color: #475569;">${p.data_hora}</td>
+          <td style="text-align: right; font-weight: 800;">R$ ${p.valor_itens.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; font-weight: 800; color: #0f172a;">R$ ${p.total_pago.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; font-size: 12px; color: #64748b;">R$ ${p.taxa_entrega.toFixed(2).replace('.', ',')}</td>
+          <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: ${p.valor_liquido > 0 ? '#15803d' : '#94a3b8'};">
+            ${p.valor_liquido > 0 ? '+ R$ ' + p.valor_liquido.toFixed(2).replace('.', ',') : 'R$ 0,00'}
+          </td>
+          <td style="text-align: center; font-size: 12.5px; color: #475569;">${p.distancia_km > 0 ? p.distancia_km.toFixed(1) + ' km' : '-'}</td>
+          <td style="text-align: center; font-size: 12.5px; font-weight: 800; color: #15803d;">${p.tempo_preparo_min > 0 ? p.tempo_preparo_min.toFixed(0) + ' min' : '-'}</td>
+          <td style="font-size: 12px; color: #334155;"><span style="background:#f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">${p.forma_pagamento}</span></td>
+          <td style="text-align: center;">
+            <span style="background: ${isConcluido ? '#dcfce7' : '#fee2e2'}; color: ${isConcluido ? '#15803d' : '#b91c1c'}; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">
+              ${p.status}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function trocarSubAbaIFood(subaba) {
+      document.querySelectorAll('.subtab-ifood-btn').forEach(b => {
+        b.style.background = '#f1f5f9';
+        b.style.color = '#475569';
+      });
+
+      const btnPedidos = document.getElementById('btnSubtabIFoodPedidos');
+      const btnGraficos = document.getElementById('btnSubtabIFoodGraficos');
+
+      if (subaba === 'pedidos') {
+        if (btnPedidos) {
+          btnPedidos.style.background = '#ea1d2c';
+          btnPedidos.style.color = '#ffffff';
+        }
+        document.getElementById('subViewIFoodPedidos').style.display = 'block';
+        document.getElementById('subViewIFoodGraficos').style.display = 'none';
+      } else {
+        if (btnGraficos) {
+          btnGraficos.style.background = '#ea1d2c';
+          btnGraficos.style.color = '#ffffff';
+        }
+        document.getElementById('subViewIFoodPedidos').style.display = 'none';
+        document.getElementById('subViewIFoodGraficos').style.display = 'block';
       }
     }
 
