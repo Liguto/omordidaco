@@ -1934,13 +1934,15 @@
       return '';
     }
 
-    // Helper para identificar ingredientes que são acréscimos/adicionais
+    // Helper para identificar ingredientes que são acréscimos/adicionais QUE VÃO DENTRO DO LANCHE
     function isIngredienteAdicional(str) {
       if (!str || typeof str !== 'string') return false;
       const s = str.toLowerCase();
       if (s.includes('sem ') || s.includes('retirar') || s.includes('❌')) return false;
       if (/^(sem\s+)?(no\s+)?p[aã]o$/i.test(s.trim()) || /^(no\s+)?prato$/i.test(s.trim()) || s.includes('marmita')) return false;
-      return /salsicha|catupiry|bacon|calabresa|pur[eê]|parmes[aã]o|milho|ervilha|batata\s*palha|mu[cç]arela|queijo|acrésc|acresc|adicion|turbinar|extra/i.test(s);
+      // NUNCA incluir potes de molho/maionese nos adicionais do lanche (eles vão na sacola, não no lanche!)
+      if (s.includes('pote') || s.includes('molho') || s.includes('maionese') || s.includes('30ml')) return false;
+      return /salsicha|catupiry|bacon|calabresa|pur[eê]|parmes[aã]o|milho|ervilha|batata\s*palha|mu[cç]arela|queijo/i.test(s);
     }
 
     // Extrai adicionais e retiradas específicos de um número de dog a partir das observações (iFood/99)
@@ -3250,16 +3252,16 @@
                 ? `<div style="font-size: 11pt; font-weight: 950; color: #000; background: #eee; border: 1.5px solid #000; padding: 2px 4px; margin: 2px 0; text-align: center;">🍲 FORMATO: NO PRATO (Marmita c/ Talheres)</div>`
                 : `<div style="font-size: 10pt; font-weight: bold; color: #333; margin: 1px 0;">🥖 Formato: No Pão Bambini (18cm)</div>`;
 
-              // 1. ACRÉSCIMO DE PRODUTO FICA NO TOPO (EM CIMA)
+              // 1. ADICIONAL FICA NO TOPO (EM CIMA)
               let adicHtml = '';
               if (adicList.length > 0) {
                 const adicSanit = [];
                 adicList.forEach(a => adicSanit.push(...sanitizarListaAdicionais(a)));
                 if (adicSanit.length > 0) {
                   adicHtml = `
-                    <div style="font-size: 11.5pt; font-weight: 950; color: #000000; background: #ffffff; border: 2px solid #000000; padding: 3px 6px; margin: 3px 0; line-height: 1.35;">
-                      🔥 ➕ ACRÉSCIMO DE PRODUTO (COLOCAR NO LANCHE):<br>
-                      ${adicSanit.map(a => `   👉 + ${a.toUpperCase()}`).join('<br>')}
+                    <div style="font-size: 11pt; font-weight: 950; color: #000; margin: 2px 0; padding-left: 2mm; border-left: 3px solid #000;">
+                      ➕ ADICIONAL:<br>
+                      ${adicSanit.map(a => `   + ${a.toUpperCase()}`).join('<br>')}
                     </div>
                   `;
                 }
@@ -3316,13 +3318,13 @@
               ? `<div style="font-size: 11pt; font-weight: 950; color: #000; background: #eee; border: 1.5px solid #000; padding: 2px 4px; margin: 2px 0; text-align: center;">🍲 FORMATO: NO PRATO (Marmita c/ Talheres)</div>`
               : `<div style="font-size: 10pt; font-weight: bold; color: #333; margin: 1px 0;">🥖 Formato: No Pão Bambini (18cm)</div>`;
 
-            // 1. ACRÉSCIMO DE PRODUTO FICA NO TOPO (EM CIMA)
+            // 1. ADICIONAL FICA NO TOPO (EM CIMA)
             let adicHtml = '';
             if (adicionaisObs.length > 0) {
               adicHtml = `
-                <div style="font-size: 11.5pt; font-weight: 950; color: #000000; background: #ffffff; border: 2px solid #000000; padding: 3px 6px; margin: 3px 0; line-height: 1.35;">
-                  🔥 ➕ ACRÉSCIMO DE PRODUTO (COLOCAR NO LANCHE):<br>
-                  ${adicionaisObs.map(a => `   👉 + ${a.toUpperCase()}`).join('<br>')}
+                <div style="font-size: 11pt; font-weight: 950; color: #000; margin: 2px 0; padding-left: 2mm; border-left: 3px solid #000;">
+                  ➕ ADICIONAL:<br>
+                  ${adicionaisObs.map(a => `   + ${a.toUpperCase()}`).join('<br>')}
                 </div>
               `;
             }
