@@ -1591,36 +1591,53 @@
         </div>
       </div>
 
-      <!-- NAVEGAÇÃO DE SUB-ABAS DO IFOOD -->
-      <div style="display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; flex-wrap: wrap;">
-        <button class="subtab-ifood-btn" id="btnSubtabIFoodPedidos" onclick="trocarSubAbaIFood('pedidos')" style="background: #ea1d2c; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 850; cursor: pointer;">
-          📋 Tabela de Pedidos (<span id="countSubtabIFoodPedidos">17</span>)
+      <!-- NAVEGAÇÃO DE SUB-ABAS DO IFOOD (EXATAMENTE IGUAL À 99FOOD) -->
+      <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; flex-wrap: wrap;">
+        <button class="subtab-ifood-btn active" id="btnSubtabIFoodPedidos" onclick="trocarSubAbaIFood('pedidos')" style="background: #ea1d2c; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+          <span>📋</span> <span>Tabela de Pedidos (<span id="countSubtabIFoodPedidos">25</span>)</span>
         </button>
-        <button class="subtab-ifood-btn" id="btnSubtabIFoodGraficos" onclick="trocarSubAbaIFood('graficos')" style="background: #f1f5f9; color: #475569; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer;">
-          📊 Gráficos de Vendas & Pagamento
+        <button class="subtab-ifood-btn" id="btnSubtabIFoodGraficos" onclick="trocarSubAbaIFood('graficos')" style="background: #f1f5f9; color: #475569; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+          <span>📊</span> <span>Indicadores & Gráficos</span>
+        </button>
+        <button class="subtab-ifood-btn" id="btnSubtabIFoodDia" onclick="trocarSubAbaIFood('dia')" style="background: #f1f5f9; color: #475569; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 850; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+          <span>🗓️</span> <span>Fechamento Dia a Dia</span>
         </button>
       </div>
 
-      <!-- SUB-VIEW 1: TABELA COMPLETA DE PEDIDOS -->
+      <!-- SUB-VIEW 1: TABELA COMPLETA DE PEDIDOS COM ALERTAS DE MARGEM BAIXA -->
       <div id="subViewIFoodPedidos">
-        <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); overflow-x: auto;">
-          <table class="inventory-table" style="width: 100%; min-width: 850px;">
+        <div class="data-table-card" style="margin-bottom: 20px; overflow-x: auto;">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
+                📋 Auditoria Pedido a Pedido (Mais Recentes no Topo)
+              </h3>
+              <span style="font-size: 12px; color: #64748b;" id="tabelaIFoodPedidosSubtitulo">
+                Exibindo todos os pedidos auditados com alerta automático de margem baixa e lucro real no bolso.
+              </span>
+            </div>
+            <span style="background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;" id="tabelaIFoodPedidosBadge">
+              🔴 17 Concluídos • 8 Cancelados (Natal)
+            </span>
+          </div>
+          <table class="data-table" style="width: 100%; min-width: 950px;">
             <thead>
               <tr style="background: #f8fafc;">
-                <th>ID Pedido</th>
                 <th>Data & Hora</th>
-                <th style="text-align: right;">Valor Itens</th>
-                <th style="text-align: right;">Pago Cliente</th>
-                <th style="text-align: right;">Taxa Entrega</th>
-                <th style="text-align: right;">LÍQUIDO NUBANK</th>
-                <th style="text-align: center;">Distância</th>
-                <th style="text-align: center;">Preparo</th>
-                <th>Pagamento</th>
-                <th style="text-align: center;">Status</th>
+                <th>ID Pedido</th>
+                <th style="text-align: right;">Preço Bruto</th>
+                <th style="text-align: right;">Frete Loja</th>
+                <th style="text-align: right;">Comissões iFood</th>
+                <th style="text-align: right;">Taxas Pagto</th>
+                <th style="text-align: right;">Repasse Nubank</th>
+                <th style="text-align: right;">CMV Insumos</th>
+                <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
+                <th style="text-align: center;">Margem %</th>
+                <th style="text-align: center;">Status & Alerta</th>
               </tr>
             </thead>
             <tbody id="tabelaIFoodPedidosBody">
-              <tr><td colspan="10" style="text-align:center; padding: 20px;">Carregando dados do iFood...</td></tr>
+              <tr><td colspan="11" style="text-align:center; padding: 20px;">Carregando dados do iFood...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1638,6 +1655,49 @@
           <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
             <h4 style="font-size: 14px; font-weight: 900; color: #0f172a; margin-bottom: 12px;">📅 Vendas por Dia da Semana (iFood)</h4>
             <div style="height: 260px; position: relative;">
+              <canvas id="chartIFoodDiasSemana"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 3: FECHAMENTO DIA A DIA IFOOD -->
+      <div id="subViewIFoodDia" style="display: none;">
+        <div class="data-table-card" style="margin-bottom: 20px; overflow-x: auto;">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">
+                🗓️ Fechamento Dia a Dia no iFood
+              </h3>
+              <span style="font-size: 12px; color: #64748b;">
+                Histórico consolidado dia a dia com repasse líquido real e lucro da família.
+              </span>
+            </div>
+            <span style="background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;">
+              🔴 11 Dias com Vendas no iFood
+            </span>
+          </div>
+          <table class="data-table" style="width: 100%; min-width: 900px;">
+            <thead>
+              <tr style="background: #f8fafc;">
+                <th>Data</th>
+                <th style="text-align: center;">Pedidos</th>
+                <th style="text-align: right;">Preço Bruto</th>
+                <th style="text-align: right;">Descontos Loja</th>
+                <th style="text-align: right;">Comissão iFood</th>
+                <th style="text-align: right;">Taxas Pagto</th>
+                <th style="text-align: right;">Repasse Nubank PJ</th>
+                <th style="text-align: right;">CMV Insumos</th>
+                <th style="text-align: right;">LUCRO LÍQUIDO REAL</th>
+                <th style="text-align: center;">Margem %</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaIFoodDiasBody">
+              <tr><td colspan="10" style="text-align:center; padding: 20px;">Carregando fechamento diário do iFood...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
               <canvas id="chartIFoodDiasSemana"></canvas>
             </div>
           </div>
@@ -2181,6 +2241,34 @@
 
       filtrarPedidosIFood('concluidos');
 
+      // Renderiza Tabela 2: Fechamento Dia a Dia iFood
+      const tbodyDias = document.getElementById('tabelaIFoodDiasBody');
+      if (tbodyDias && Array.isArray(dadosIFoodCache.dias)) {
+        tbodyDias.innerHTML = '';
+        dadosIFoodCache.dias.forEach(d => {
+          const tr = document.createElement('tr');
+          const isZero = d.pedidos === 0;
+          tr.style.background = isZero ? '#f8fafc' : '#ffffff';
+          tr.innerHTML = `
+            <td style="font-weight: 850; color: #0f172a;">${d.label}</td>
+            <td style="text-align: center; font-weight: 900; color: ${isZero ? '#94a3b8' : '#dc2626'};">${d.pedidos}</td>
+            <td style="text-align: right; font-weight: 800;">R$ ${d.bruto.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; color: #dc2626;">${d.marketing > 0 ? '- R$ ' + d.marketing.toFixed(2).replace('.', ',') : 'R$ 0,00'}</td>
+            <td style="text-align: right; color: #d97706;">${d.comissao > 0 ? '- R$ ' + d.comissao.toFixed(2).replace('.', ',') : 'R$ 0,00'}</td>
+            <td style="text-align: right; color: #64748b;">${d.taxa > 0 ? '- R$ ' + d.taxa.toFixed(2).replace('.', ',') : 'R$ 0,00'}</td>
+            <td style="text-align: right; font-weight: 900; color: #1e293b;">R$ ${d.repasse.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; color: #475569;">R$ ${d.cmv.toFixed(2).replace('.', ',')}</td>
+            <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: ${d.lucroLiquido > 0 ? '#15803d' : (d.lucroLiquido < 0 ? '#dc2626' : '#94a3b8')};">
+              ${d.lucroLiquido > 0 ? '+ R$ ' + d.lucroLiquido.toFixed(2).replace('.', ',') : (d.lucroLiquido < 0 ? '- R$ ' + Math.abs(d.lucroLiquido).toFixed(2).replace('.', ',') : 'R$ 0,00')}
+            </td>
+            <td style="text-align: center; font-weight: 850; color: #0f172a;">
+              ${d.margemLiquida > 0 ? d.margemLiquida.toFixed(1).replace('.', ',') + '%' : (d.margemLiquida < 0 ? d.margemLiquida.toFixed(1).replace('.', ',') + '%' : '-')}
+            </td>
+          `;
+          tbodyDias.appendChild(tr);
+        });
+      }
+
       // Gráficos Chart.js
       setTimeout(() => {
         // Gráfico 1: Formas de Pagamento
@@ -2266,24 +2354,49 @@
 
       lista.forEach(p => {
         const isConcluido = p.status === 'CONCLUIDO';
+        const isCancelado = !isConcluido;
+        const isAlerta = isConcluido && (p.alertaMargemBaixa || p.lucroLiquido < 5.0 || p.margemLiquida < 20.0);
+        const isPrejuizo = isConcluido && (p.lucroLiquido < 0 || p.valor_liquido < 0);
+
         const tr = document.createElement('tr');
-        tr.style.background = isConcluido ? '#ffffff' : '#fff5f5';
+        tr.style.background = isPrejuizo ? '#fef2f2' : (isAlerta ? '#fffbeb' : (isConcluido ? '#ffffff' : '#f8fafc'));
         tr.innerHTML = `
+          <td style="font-size: 12px; color: #475569;">${p.data_hora}</td>
           <td style="font-weight: 900; color: #0f172a;">#${p.id_curto}</td>
-          <td style="font-size: 12.5px; color: #475569;">${p.data_hora}</td>
-          <td style="text-align: right; font-weight: 800;">R$ ${p.valor_itens.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; font-weight: 800; color: #0f172a;">R$ ${p.total_pago.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; font-size: 12px; color: #64748b;">R$ ${p.taxa_entrega.toFixed(2).replace('.', ',')}</td>
-          <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: ${p.valor_liquido > 0 ? '#15803d' : '#94a3b8'};">
-            ${p.valor_liquido > 0 ? '+ R$ ' + p.valor_liquido.toFixed(2).replace('.', ',') : 'R$ 0,00'}
+          <td style="text-align: right; font-weight: 800; text-decoration: ${isCancelado ? 'line-through' : 'none'}; color: ${isCancelado ? '#94a3b8' : '#0f172a'};">
+            R$ ${p.valor_itens.toFixed(2).replace('.', ',')}
           </td>
-          <td style="text-align: center; font-size: 12.5px; color: #475569;">${p.distancia_km > 0 ? p.distancia_km.toFixed(1) + ' km' : '-'}</td>
-          <td style="text-align: center; font-size: 12.5px; font-weight: 800; color: #15803d;">${p.tempo_preparo_min > 0 ? p.tempo_preparo_min.toFixed(0) + ' min' : '-'}</td>
-          <td style="font-size: 12px; color: #334155;"><span style="background:#f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">${p.forma_pagamento}</span></td>
+          <td style="text-align: right; color: #dc2626;">
+            ${(p.incentivo_loja || 0) > 0 ? '- R$ ' + p.incentivo_loja.toFixed(2).replace('.', ',') : 'R$ 0,00'}
+          </td>
+          <td style="text-align: right; color: #d97706;">
+            ${(p.taxas_comissoes || 0) > 0 ? '- R$ ' + p.taxas_comissoes.toFixed(2).replace('.', ',') : 'R$ 0,00'}
+          </td>
+          <td style="text-align: right; color: #64748b;">
+            ${(p.taxa_servico || 0) > 0 ? '- R$ ' + p.taxa_servico.toFixed(2).replace('.', ',') : 'R$ 0,00'}
+          </td>
+          <td style="text-align: right; font-weight: 900; color: ${isCancelado ? '#94a3b8' : '#1e293b'};">
+            R$ ${p.valor_liquido.toFixed(2).replace('.', ',')}
+          </td>
+          <td style="text-align: right; color: #475569;">
+            ${isCancelado ? 'R$ 0,00' : 'R$ ' + (p.cmv || 0).toFixed(2).replace('.', ',')}
+          </td>
+          <td style="text-align: right; font-weight: 950; font-size: 13.5px; color: ${isCancelado ? '#94a3b8' : (p.lucroLiquido > 0 ? '#15803d' : '#dc2626')}; background: ${isCancelado ? 'transparent' : (p.lucroLiquido > 0 ? '#f0fdf4' : '#fee2e2')};">
+            ${isCancelado ? 'R$ 0,00' : (p.lucroLiquido > 0 ? '+ R$ ' + p.lucroLiquido.toFixed(2).replace('.', ',') : '- R$ ' + Math.abs(p.lucroLiquido).toFixed(2).replace('.', ','))}
+          </td>
+          <td style="text-align: center; font-weight: 850; color: ${isPrejuizo ? '#b91c1c' : '#0f172a'};">
+            ${isCancelado ? '-' : p.margemLiquida.toFixed(1).replace('.', ',') + '%'}
+          </td>
           <td style="text-align: center;">
-            <span style="background: ${isConcluido ? '#dcfce7' : '#fee2e2'}; color: ${isConcluido ? '#15803d' : '#b91c1c'}; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">
-              ${p.status}
-            </span>
+            ${isCancelado ? `
+              <span style="background: #fee2e2; color: #b91c1c; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">❌ CANCELADO</span>
+            ` : (isPrejuizo ? `
+              <span style="background: #fee2e2; color: #b91c1c; border: 1.5px solid #ef4444; font-size: 10px; font-weight: 950; padding: 2px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px;" title="Custo de frete/desconto da loja superou o lucro!">🚨 PREJUÍZO</span>
+            ` : (isAlerta ? `
+              <span style="background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; font-size: 10px; font-weight: 950; padding: 2px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px;" title="Margem abaixo de 20%!">⚠️ MARGEM BAIXA</span>
+            ` : `
+              <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px;">✅ CONCLUÍDO</span>
+            `))}
           </td>
         `;
         tbody.appendChild(tr);
@@ -2298,21 +2411,25 @@
 
       const btnPedidos = document.getElementById('btnSubtabIFoodPedidos');
       const btnGraficos = document.getElementById('btnSubtabIFoodGraficos');
+      const btnDia = document.getElementById('btnSubtabIFoodDia');
 
-      if (subaba === 'pedidos') {
-        if (btnPedidos) {
-          btnPedidos.style.background = '#ea1d2c';
-          btnPedidos.style.color = '#ffffff';
-        }
-        document.getElementById('subViewIFoodPedidos').style.display = 'block';
-        document.getElementById('subViewIFoodGraficos').style.display = 'none';
-      } else {
-        if (btnGraficos) {
-          btnGraficos.style.background = '#ea1d2c';
-          btnGraficos.style.color = '#ffffff';
-        }
-        document.getElementById('subViewIFoodPedidos').style.display = 'none';
-        document.getElementById('subViewIFoodGraficos').style.display = 'block';
+      const viewPedidos = document.getElementById('subViewIFoodPedidos');
+      const viewGraficos = document.getElementById('subViewIFoodGraficos');
+      const viewDia = document.getElementById('subViewIFoodDia');
+
+      if (viewPedidos) viewPedidos.style.display = subaba === 'pedidos' ? 'block' : 'none';
+      if (viewGraficos) viewGraficos.style.display = subaba === 'graficos' ? 'block' : 'none';
+      if (viewDia) viewDia.style.display = subaba === 'dia' ? 'block' : 'none';
+
+      if (subaba === 'pedidos' && btnPedidos) {
+        btnPedidos.style.background = '#ea1d2c';
+        btnPedidos.style.color = '#ffffff';
+      } else if (subaba === 'graficos' && btnGraficos) {
+        btnGraficos.style.background = '#ea1d2c';
+        btnGraficos.style.color = '#ffffff';
+      } else if (subaba === 'dia' && btnDia) {
+        btnDia.style.background = '#ea1d2c';
+        btnDia.style.color = '#ffffff';
       }
     }
 

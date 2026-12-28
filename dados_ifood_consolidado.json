@@ -29,7 +29,11 @@
       "valor_liquido": 0.53,
       "distancia_km": 8.749,
       "tempo_preparo_min": 10.18,
-      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)"
+      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)",
+      "cmv": 10.3,
+      "lucroLiquido": -9.77,
+      "margemLiquida": -17.0,
+      "alertaMargemBaixa": true
     },
     {
       "id_curto": "0826",
@@ -45,7 +49,11 @@
       "valor_liquido": 13.99,
       "distancia_km": 1.019,
       "tempo_preparo_min": 5.23,
-      "forma_pagamento": "Pgto via APP - Crédito (Visa), Pgto via APP - Crédito (Elo)"
+      "forma_pagamento": "Pgto via APP - Crédito (Visa), Pgto via APP - Crédito (Elo)",
+      "cmv": 6.78,
+      "lucroLiquido": 7.21,
+      "margemLiquida": 19.0,
+      "alertaMargemBaixa": true
     },
     {
       "id_curto": "7451",
@@ -61,7 +69,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 0.0,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "3703",
@@ -77,7 +89,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 0.0,
-      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)"
+      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "3497",
@@ -93,7 +109,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 0.0,
-      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)"
+      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "7522",
@@ -109,7 +129,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 45.82,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "7073",
@@ -125,7 +149,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 47.32,
-      "forma_pagamento": "Pgto via APP - Crédito (Visa)"
+      "forma_pagamento": "Pgto via APP - Crédito (Visa)",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "6127",
@@ -141,7 +169,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 0.0,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "0031",
@@ -157,7 +189,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 0.0,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "6907",
@@ -173,7 +209,11 @@
       "valor_liquido": 0.0,
       "distancia_km": 0.0,
       "tempo_preparo_min": 0.0,
-      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)"
+      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)",
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "0213",
@@ -189,7 +229,11 @@
       "valor_liquido": 35.28,
       "distancia_km": 6.518,
       "tempo_preparo_min": 10.3,
-      "forma_pagamento": "Pgto via APP - Crédito (Visa)"
+      "forma_pagamento": "Pgto via APP - Crédito (Visa)",
+      "cmv": 8.55,
+      "lucroLiquido": 26.73,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "8463",
@@ -205,7 +249,11 @@
       "valor_liquido": 21.33,
       "distancia_km": 6.863,
       "tempo_preparo_min": 7.17,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 5.17,
+      "lucroLiquido": 16.16,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "8051",
@@ -221,7 +269,11 @@
       "valor_liquido": 35.28,
       "distancia_km": 5.27,
       "tempo_preparo_min": 13.75,
-      "forma_pagamento": "Pgto via APP - App do Banco"
+      "forma_pagamento": "Pgto via APP - App do Banco",
+      "cmv": 8.55,
+      "lucroLiquido": 26.73,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "4055",
@@ -237,7 +289,11 @@
       "valor_liquido": 2.18,
       "distancia_km": 1.051,
       "tempo_preparo_min": 7.77,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 3.92,
+      "lucroLiquido": -1.74,
+      "margemLiquida": -7.9,
+      "alertaMargemBaixa": true
     },
     {
       "id_curto": "5534",
@@ -253,7 +309,11 @@
       "valor_liquido": 43.67,
       "distancia_km": 0.826,
       "tempo_preparo_min": 14.52,
-      "forma_pagamento": "Pgto via APP  - Débito (Mastercard Maestro)"
+      "forma_pagamento": "Pgto via APP  - Débito (Mastercard Maestro)",
+      "cmv": 13.01,
+      "lucroLiquido": 30.66,
+      "margemLiquida": 42.2,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "8363",
@@ -269,7 +329,11 @@
       "valor_liquido": 20.59,
       "distancia_km": 9.697,
       "tempo_preparo_min": 6.15,
-      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)"
+      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)",
+      "cmv": 4.99,
+      "lucroLiquido": 15.6,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "3801",
@@ -285,7 +349,11 @@
       "valor_liquido": 49.3,
       "distancia_km": 6.863,
       "tempo_preparo_min": 8.58,
-      "forma_pagamento": "Outros vales, Pgto via APP - PIX"
+      "forma_pagamento": "Outros vales, Pgto via APP - PIX",
+      "cmv": 11.95,
+      "lucroLiquido": 37.35,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "6405",
@@ -301,7 +369,11 @@
       "valor_liquido": -9.44,
       "distancia_km": 1.534,
       "tempo_preparo_min": 8.85,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 4.83,
+      "lucroLiquido": -14.27,
+      "margemLiquida": -52.9,
+      "alertaMargemBaixa": true
     },
     {
       "id_curto": "1450",
@@ -317,7 +389,11 @@
       "valor_liquido": -12.25,
       "distancia_km": 2.981,
       "tempo_preparo_min": 9.65,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 4.63,
+      "lucroLiquido": -16.88,
+      "margemLiquida": -65.2,
+      "alertaMargemBaixa": true
     },
     {
       "id_curto": "8434",
@@ -333,7 +409,11 @@
       "valor_liquido": 49.3,
       "distancia_km": 6.863,
       "tempo_preparo_min": 5.83,
-      "forma_pagamento": "Outros vales"
+      "forma_pagamento": "Outros vales",
+      "cmv": 11.95,
+      "lucroLiquido": 37.35,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "7184",
@@ -349,7 +429,11 @@
       "valor_liquido": 50.85,
       "distancia_km": 16.578,
       "tempo_preparo_min": 8.35,
-      "forma_pagamento": "Pgto via APP - Vale Refeição (IFOOD MEAL VOUCHER)"
+      "forma_pagamento": "Pgto via APP - Vale Refeição (IFOOD MEAL VOUCHER)",
+      "cmv": 12.33,
+      "lucroLiquido": 38.52,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "9462",
@@ -365,7 +449,11 @@
       "valor_liquido": 44.87,
       "distancia_km": 6.863,
       "tempo_preparo_min": 6.92,
-      "forma_pagamento": "Pgto via APP - PIX"
+      "forma_pagamento": "Pgto via APP - PIX",
+      "cmv": 10.88,
+      "lucroLiquido": 33.99,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "0931",
@@ -381,7 +469,11 @@
       "valor_liquido": 30.11,
       "distancia_km": 6.459,
       "tempo_preparo_min": 9.78,
-      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)"
+      "forma_pagamento": "Pgto via APP - Crédito (Mastercard)",
+      "cmv": 7.3,
+      "lucroLiquido": 22.81,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "8225",
@@ -397,7 +489,11 @@
       "valor_liquido": 46.35,
       "distancia_km": 13.691,
       "tempo_preparo_min": 8.25,
-      "forma_pagamento": "Pgto via APP - Crédito (Elo)"
+      "forma_pagamento": "Pgto via APP - Crédito (Elo)",
+      "cmv": 11.23,
+      "lucroLiquido": 35.12,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
     },
     {
       "id_curto": "3895",
@@ -413,7 +509,167 @@
       "valor_liquido": 32.33,
       "distancia_km": 1.931,
       "tempo_preparo_min": 5.58,
-      "forma_pagamento": "Pgto via APP - Carteira Digital (Visa Electron)"
+      "forma_pagamento": "Pgto via APP - Carteira Digital (Visa Electron)",
+      "cmv": 7.84,
+      "lucroLiquido": 24.49,
+      "margemLiquida": 55.9,
+      "alertaMargemBaixa": false
+    }
+  ],
+  "dias": [
+    {
+      "data": "2026-12-27",
+      "label": "27/12 (Domingo)",
+      "pedidos": 1,
+      "pedidosCancelados": 0,
+      "bruto": 57.6,
+      "repasse": 0.53,
+      "marketing": 20.99,
+      "comissao": 0.0,
+      "taxa": 1.44,
+      "cmv": 10.3,
+      "lucroLiquido": -9.77,
+      "margemLiquida": -17.0
+    },
+    {
+      "data": "2026-12-26",
+      "label": "26/12 (Sábado)",
+      "pedidos": 1,
+      "pedidosCancelados": 0,
+      "bruto": 37.9,
+      "repasse": 13.99,
+      "marketing": 6.99,
+      "comissao": 0.0,
+      "taxa": 0.99,
+      "cmv": 6.78,
+      "lucroLiquido": 7.21,
+      "margemLiquida": 19.0
+    },
+    {
+      "data": "2026-12-24",
+      "label": "24/12 (Quinta)",
+      "pedidos": 0,
+      "pedidosCancelados": 8,
+      "bruto": 0.0,
+      "repasse": 0.0,
+      "marketing": 0.0,
+      "comissao": 0.0,
+      "taxa": 0.0,
+      "cmv": 0.0,
+      "lucroLiquido": 0.0,
+      "margemLiquida": 0.0
+    },
+    {
+      "data": "2026-12-21",
+      "label": "21/12 (Segunda)",
+      "pedidos": 2,
+      "pedidosCancelados": 0,
+      "bruto": 76.7,
+      "repasse": 56.61,
+      "marketing": 0.0,
+      "comissao": 0.0,
+      "taxa": 2.19,
+      "cmv": 13.72,
+      "lucroLiquido": 42.89,
+      "margemLiquida": 55.9
+    },
+    {
+      "data": "2026-12-19",
+      "label": "19/12 (Sábado)",
+      "pedidos": 1,
+      "pedidosCancelados": 0,
+      "bruto": 47.8,
+      "repasse": 35.28,
+      "marketing": 0.0,
+      "comissao": 0.0,
+      "taxa": 1.2,
+      "cmv": 8.55,
+      "lucroLiquido": 26.73,
+      "margemLiquida": 55.9
+    },
+    {
+      "data": "2026-12-18",
+      "label": "18/12 (Sexta)",
+      "pedidos": 1,
+      "pedidosCancelados": 0,
+      "bruto": 21.9,
+      "repasse": 2.18,
+      "marketing": 6.99,
+      "comissao": 0.0,
+      "taxa": 0.99,
+      "cmv": 3.92,
+      "lucroLiquido": -1.74,
+      "margemLiquida": -7.9
+    },
+    {
+      "data": "2026-12-17",
+      "label": "17/12 (Quinta)",
+      "pedidos": 1,
+      "pedidosCancelados": 0,
+      "bruto": 72.7,
+      "repasse": 43.67,
+      "marketing": 4.99,
+      "comissao": 0.0,
+      "taxa": 1.82,
+      "cmv": 13.01,
+      "lucroLiquido": 30.66,
+      "margemLiquida": 42.2
+    },
+    {
+      "data": "2026-12-13",
+      "label": "13/12 (Domingo)",
+      "pedidos": 2,
+      "pedidosCancelados": 0,
+      "bruto": 94.7,
+      "repasse": 69.89,
+      "marketing": 0.0,
+      "comissao": -24.81,
+      "taxa": 2.66,
+      "cmv": 16.94,
+      "lucroLiquido": 52.95,
+      "margemLiquida": 55.9
+    },
+    {
+      "data": "2026-12-05",
+      "label": "05/12 (Sábado)",
+      "pedidos": 2,
+      "pedidosCancelados": 0,
+      "bruto": 52.89,
+      "repasse": -21.69,
+      "marketing": 32.98,
+      "comissao": -8.62,
+      "taxa": 1.98,
+      "cmv": 9.46,
+      "lucroLiquido": -31.15,
+      "margemLiquida": -58.9
+    },
+    {
+      "data": "2026-12-03",
+      "label": "03/12 (Quinta)",
+      "pedidos": 1,
+      "pedidosCancelados": 0,
+      "bruto": 66.8,
+      "repasse": 49.3,
+      "marketing": 0.0,
+      "comissao": -17.5,
+      "taxa": 1.67,
+      "cmv": 11.95,
+      "lucroLiquido": 37.35,
+      "margemLiquida": 55.9
+    },
+    {
+      "data": "2026-11-29",
+      "label": "29/11 (Domingo)",
+      "pedidos": 5,
+      "pedidosCancelados": 0,
+      "bruto": 277.1,
+      "repasse": 204.51,
+      "marketing": 0.0,
+      "comissao": -72.59,
+      "taxa": 6.93,
+      "cmv": 49.58,
+      "lucroLiquido": 154.93,
+      "margemLiquida": 55.9
     }
   ]
 }
