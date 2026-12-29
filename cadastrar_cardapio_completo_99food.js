@@ -39,14 +39,14 @@ async function sincronizarCardapioCompleto() {
       app_category_id: 'cat_combos',
       category_name: '⭐ Combos Campeões (Mais Pedidos)',
       app_item_ids: [
-        'combo_solo_classico', 'combo_solo_campeao', 'combo_completo_sobremesa',
+        'combo_solo_classico', 'combo_solo_campeao',
         'combo_solo_tudao', 'combo_casal', 'combo_familia'
       ]
     },
     {
       app_category_id: 'cat_sobremesas',
       category_name: '🍰 Sobremesas no Pote (160ml)',
-      app_item_ids: ['sobremesa_tortinha_limao']
+      app_item_ids: []
     },
     {
       app_category_id: 'cat_bebidas',
@@ -187,7 +187,7 @@ async function sincronizarCardapioCompleto() {
       item_name: 'Combo Completo c/ Sobremesa',
       price: 3990,
       activity_price: 3799,
-      status: 1,
+      status: 2,
       is_sold_separately: true,
       short_desc: '1 Mordidaço em Dobro (No Pão ou No Prato) + 1 Bebida Gelada Lata/Água + 1 Tortinha de Limão no Pote (160ml) + 2 Potes de Maionese da Casa (30ml). A janta completa com sobremesa!',
       app_modifier_group_ids: ['mg_formato', 'mg_refri_1', 'mg_molhos_solo', 'mg_retirar', 'mg_adicionais']
@@ -327,7 +327,7 @@ async function sincronizarCardapioCompleto() {
       app_item_id: 'sobremesa_tortinha_limao',
       item_name: 'Tortinha de Limão no Pote (160ml)',
       price: 1290,
-      status: 1,
+      status: 2,
       is_sold_separately: true,
       short_desc: 'Farofa crocante de biscoito maisena e manteiga, creme aveludado de limão fresco e raspas de limão verde. Acompanha colherzinha lacrada! (~161g).'
     },

@@ -2292,30 +2292,9 @@
     function renderizarUpsellModal(catId, isModoEvento) {
       const upsellGroup = document.getElementById('upsellGroup');
       if (!upsellGroup) return;
-
-      if (catId === 'hotdogs') {
-        upsellGroup.style.display = 'block';
-        const precoDoce = isModoEvento ? '5,00' : '9,00';
-        const valorDoceNum = isModoEvento ? 5.00 : 9.00;
-
-        upsellGroup.innerHTML = `
-          <div style="background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #fde68a; border-radius: 12px; padding: 12px; margin-top: 10px;">
-            <span style="font-size: 12px; font-weight: 900; color: #92400e; text-transform: uppercase; display: block; margin-bottom: 6px;">
-              🔥 Deseja adicionar sobremesa?
-            </span>
-            <div>
-              <!-- SOBREMESA COM DESCONTO -->
-              <label class="check-option" style="cursor: pointer; margin: 0; padding: 10px 12px; font-size: 12.5px; border-radius: 8px; background: #ffffff; border: 1.5px solid #fde68a; display: flex; align-items: center; gap: 8px;">
-                <input type="checkbox" class="check-upsell" data-nome="Tortinha de Limão no Pote (160ml)" data-preco="${valorDoceNum}" onchange="recalcularPrecoModal()">
-                <span><strong>🍋 + 1 Tortinha de Limão no Pote (160ml)</strong> • <strong style="color: #15803d; font-size: 13.5px;">+ R$ ${precoDoce}</strong></span>
-              </label>
-            </div>
-          </div>
-        `;
-      } else {
-        upsellGroup.style.display = 'none';
-        upsellGroup.innerHTML = '';
-      }
+      // Sobremesas pausadas temporariamente
+      upsellGroup.style.display = 'none';
+      upsellGroup.innerHTML = '';
     }
 
     function abrirModalPersonalizacao(item, catId = 'hotdogs') {

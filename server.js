@@ -732,12 +732,13 @@ const CARDAPIO = {
         {
           id: "combo-completo-sobremesa",
           nome: "Combo Completo c/ Sobremesa",
-          descricao: "1 Mordidaço em Dobro (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml + 1 Tortinha de Limão no Pote (160ml) + 2 Potes de Maionese da Casa (30ml). A janta completa com sobremesa!",
+          descricao: "1 Mordidaço em Dobro (escolha No Pão ou No Prato) + 1 Refrigerante Lata 350ml + 1 Tortinha de Limão no Pote (160ml) + 2 Potes de Maionese da Casa (30ml). (⚠️ Sobremesas esgotadas hoje)",
           preco: 32.90,
           adicionalPrato: 2.00,
           permiteFormato: true,
           destaque: true,
           isLanche: true,
+          disponivel: false,
           imagem: "assets/produtos/combo_completo_sobremesa.jpg"
         },
         {
@@ -807,10 +808,11 @@ const CARDAPIO = {
         {
           id: "sobremesa-tortinha-limao",
           nome: "Tortinha de Limão no Pote (160ml)",
-          descricao: "Farofinha crocante amanteigada de biscoito maisena e manteiga sem sal, recheada com creme aveludado de limão fresco (leite condensado, creme de leite e suco natural de limão), finalizada com raspas de limão verde. Equilíbrio perfeito entre o doce e o cítrico! Acompanha colherzinha lacrada! (~161g).",
+          descricao: "Farofinha crocante amanteigada de biscoito maisena e manteiga sem sal, recheada com creme aveludado de limão fresco (leite condensado, creme de leite e suco natural de limão), finalizada com raspas de limão verde. Equilíbrio perfeito entre o doce e o cítrico! Acompanha colherzinha lacrada! (~161g). (⚠️ Esgotado hoje)",
           preco: 10.90,
           destaque: true,
-          isSobremesa: true
+          isSobremesa: true,
+          disponivel: false
         },
         {
           id: "sobremesa-escondidinho-nutella",
