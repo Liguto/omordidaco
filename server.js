@@ -833,9 +833,10 @@ const CARDAPIO = {
         {
           id: "refri-coca-lata",
           nome: "Coca-Cola 350ml Lata (Normal ou Zero)",
-          descricao: "Lata 350ml trincando de gelada. Escolha Normal (Original) ou Zero Açúcar.",
+          descricao: "Lata 350ml trincando de gelada. (⚠️ Esgotado hoje)",
           preco: 6.00,
           imagem: "assets/produtos/coca-normal_lata.jpg",
+          disponivel: false,
           variacoes: [
             { id: "coca-lata-normal", nome: "🔴 Original (Normal)", refriNome: "Coca-Cola Original 350ml (Lata)" },
             { id: "coca-lata-zero", nome: "⚫ Zero Açúcar", refriNome: "Coca-Cola Zero 350ml (Lata)" }
@@ -859,10 +860,11 @@ const CARDAPIO = {
         },
         {
           id: "refri-coca-2500ml",
-          nome: "Coca-Cola 2,5 Litros (Zero Açúcar)",
-          descricao: "Garrafa gigante de 2,5 Litros gelada. (⚠️ Versão Normal esgotada hoje)",
+          nome: "Coca-Cola 2,5 Litros (Normal ou Zero)",
+          descricao: "Garrafa gigante de 2,5 Litros gelada. (⚠️ Esgotado hoje)",
           preco: 15.00,
           imagem: "assets/produtos/coca_cola_2_5_litros.webp",
+          disponivel: false,
           variacoes: [
             { id: "coca-25l-zero", nome: "⚫ Zero Açúcar", refriNome: "Coca-Cola 2,5 Litros (Zero Açúcar)" }
           ]
